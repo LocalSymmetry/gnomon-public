@@ -1,0 +1,208 @@
+{
+  "source": "https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+author%3ALocalSymmetry",
+  "observed_at": "2026-12-01T03:05:49Z",
+  "owner": "LocalSymmetry",
+  "scope": "Public GitHub filings only; neither a checker verdict nor confirmation of the original open statement.",
+  "filings": [
+    {
+      "number": 163485,
+      "unit": "mse-104012",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163485",
+      "created_utc": "2026-11-30T21:19:09Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163603,
+      "unit": "arxiv-2207.01448",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163603",
+      "created_utc": "2026-11-30T21:46:32Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163703,
+      "unit": "mse-1697145",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163703",
+      "created_utc": "2026-11-30T22:05:07Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163737,
+      "unit": "mo-291572",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163737",
+      "created_utc": "2026-11-30T22:11:56Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163743,
+      "unit": "mse-3089560",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163743",
+      "created_utc": "2026-11-30T22:12:13Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163764,
+      "unit": "mse-903936",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163764",
+      "created_utc": "2026-11-30T22:15:16Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163774,
+      "unit": "mo-165108",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163774",
+      "created_utc": "2026-11-30T22:18:21Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163785,
+      "unit": "mo-331279",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163785",
+      "created_utc": "2026-11-30T22:21:22Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163804,
+      "unit": "mse-2076778",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163804",
+      "created_utc": "2026-11-30T22:25:18Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163810,
+      "unit": "arxiv-2107.09726",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163810",
+      "created_utc": "2026-11-30T22:27:05Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163823,
+      "unit": "mse-3626667",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163823",
+      "created_utc": "2026-11-30T22:32:16Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163828,
+      "unit": "mo-334614",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163828",
+      "created_utc": "2026-11-30T22:35:13Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163856,
+      "unit": "arxiv-2410.04024",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163856",
+      "created_utc": "2026-11-30T22:39:54Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163885,
+      "unit": "mo-344252",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163885",
+      "created_utc": "2026-11-30T22:47:41Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 163936,
+      "unit": "mo-218919",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/163936",
+      "created_utc": "2026-11-30T22:58:33Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164101,
+      "unit": "arxiv-2610.17046",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164101",
+      "created_utc": "2026-11-30T23:43:34Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164110,
+      "unit": "mo-309897",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164110",
+      "created_utc": "2026-11-30T23:47:05Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164252,
+      "unit": "mo-486401",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164252",
+      "created_utc": "2026-12-01T00:24:32Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164374,
+      "unit": "aist-optimal-komlos-constant",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164374",
+      "created_utc": "2026-12-01T01:10:39Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164394,
+      "unit": "arxiv-2502.00777",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164394",
+      "created_utc": "2026-12-01T01:17:12Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164425,
+      "unit": "mo-335721",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164425",
+      "created_utc": "2026-12-01T01:24:51Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164499,
+      "unit": "mo-439821",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164499",
+      "created_utc": "2026-12-01T02:25:57Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164529,
+      "unit": "mo-286584",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164529",
+      "created_utc": "2026-12-01T02:39:00Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164552,
+      "unit": "mo-465882",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164552",
+      "created_utc": "2026-12-01T02:48:00Z",
+      "github_state": "open",
+      "merged_utc": null
+    },
+    {
+      "number": 164559,
+      "unit": "mo-146805",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/164559",
+      "created_utc": "2026-12-01T02:50:34Z",
+      "github_state": "open",
+      "merged_utc": null
+    }
+  ]
+}
