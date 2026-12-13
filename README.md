@@ -8,6 +8,8 @@ The deck is a self-contained HTML file. Save it and open it in a browser; use th
 
 ## Research preprints
 
+[How much noise can an equality pattern survive?](preprints/promptable-invariants/) · 13 December 2026. **Proof candidate under review.** Minimum distance, a polynomial-time decoder and a sharp ReLU prompt dimension for indexed triple observations. Includes reproducible finite checks.
+
 [Edge reconstruction at cycle rank three](preprints/edge-reconstruction-rank-three/) · 12 December 2026. **Proof candidate under review.** The paper includes a reproducible Python computation and selected Lean lemmas. The full theorem remains unverified.
 
 ## The leaderboard

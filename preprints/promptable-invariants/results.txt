@@ -1,0 +1,9 @@
+n=5  codewords=51  distance=2  nearest pairs=45
+n=6  codewords=202  distance=4  nearest pairs=330
+n=7  codewords=876  distance=5  nearest pairs=1092
+n=8  codewords=4139  distance=6  nearest pairs=5684
+Seeded boundary cases: 600
+n=6  exhaustive error and erasure cases: 353702
+n=5  prompt dimension=6  signed selector tests=312
+n=6  prompt dimension=10  signed selector tests=2030
+n=7  prompt dimension=14  signed selector tests=12278
