@@ -1,0 +1,24 @@
+k=2 n=6  A=[3, 3]  B=[4, 1, 1]
+  common powers = [6, 18]
+  sample counts agree through order 2
+k=3 n=14  A=[7, 4, 3]  B=[6, 6, 1, 1]
+  common powers = [14, 74, 434]
+  sample counts agree through order 3
+k=4 n=28  A=[7, 7, 7, 3, 2, 2]  B=[8, 6, 6, 5, 1, 1, 1]
+  common powers = [28, 164, 1072, 7316]
+  sample counts agree through order 4
+k=5 n=48  A=[16, 13, 11, 5, 3]  B=[15, 15, 8, 8, 1, 1]
+  common powers = [48, 580, 7776, 109444, 1584288]
+  sample counts agree through order 5
+k=6 n=90  A=[17, 17, 16, 11, 10, 10, 3, 3, 3]  B=[18, 15, 15, 15, 8, 8, 7, 2, 1, 1]
+  common powers = [90, 1182, 17334, 267462, 4250070, 68826102]
+  sample counts agree through order 6
+k=7 n=150  A=[25, 22, 22, 22, 16, 14, 11, 9, 3, 3, 3]  B=[24, 24, 23, 18, 18, 15, 10, 7, 7, 2, 1, 1]
+  common powers = [150, 2758, 56550, 1218790, 27033750, 610892278, 13984714950]
+  sample counts agree through order 7
+k=2 n=5 distinct=7
+k=3 n=13 distinct=101
+k=4 n=27 distinct=3010
+k=5 n=47 distinct=124754
+k=6 n=89 distinct=49995925
+k=7 n=102 distinct=241265379

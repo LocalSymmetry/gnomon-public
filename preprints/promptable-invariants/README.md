@@ -20,6 +20,8 @@ For example, at $n=9$ there are 30 integer partitions. Two extreme shapes give t
 
 The error budget is a worst-case promise. A count of two independent types of damage is convenient because an erasure gives away its position and an undetected flip does not.
 
+For a complementary experiment on what is lost when item identities are discarded, see [How many observations does a prompt need?](moments/README.md). At 90 items even the complete anonymous six-draw law can miss the number of classes.
+
 ## 1. The observation map
 
 On a labeled set $V$ of size $n$, let $P$ be a set partition. Define $T(P)$ on triples by
