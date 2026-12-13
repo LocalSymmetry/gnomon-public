@@ -6,6 +6,10 @@
 
 The deck is a self-contained HTML file. Save it and open it in a browser; use the arrow keys or on-screen controls. It includes an interactive circuit you can evaluate one input at a time.
 
+## Research preprints
+
+[Edge reconstruction at cycle rank three](preprints/edge-reconstruction-rank-three/) · 12 December 2026. **Proof candidate under review.** The paper includes a reproducible Python computation and selected Lean lemmas. The full theorem remains unverified.
+
 ## The leaderboard
 
 At **02:38:32 UTC on December 1, 2026**, LocalSymmetry ranked **#25 of 1,425 by points**, in the top 1.8% of contributors. The board listed **15,011 points across 361 credited proof units**. Those are the project's published scores, including its scoring conventions; they are not a count of independent open problems solved.
