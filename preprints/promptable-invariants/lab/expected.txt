@@ -1,0 +1,21 @@
+Anchored  19683/19683     Pair-total optimum  17037/19683
+Ambiguous pair totals and frequencies of the true triple counts
+12 {8: 1890, 10: 2268}
+16 {14: 756, 20: 1512}
+Order witnesses  k = 1 through 10
+N =  6   profiles =   11   least order = 3
+N =  9   profiles =   30   least order = 3
+N = 12   profiles =   77   least order = 3
+N = 15   profiles =  176   least order = 4
+N = 20   profiles =  627   least order = 4
+N = 25   profiles = 1958   least order = 4
+N = 30   profiles = 5604   least order = 5
+Triple marks n = 4   partitions =    15   distinct tables =    12
+Triple marks n = 5   partitions =    52   distinct tables =    51
+Triple marks n = 6   partitions =   203   distinct tables =   202
+Triple marks n = 7   partitions =   877   distinct tables =   876
+Triple marks n = 8   partitions =  4140   distinct tables =  4139
+Triple marks n = 9   partitions = 21147   distinct tables = 21146
+Square inequality checked for q = 2 through 32 and q = 2 identity
+Grid center equality for 2–20 intervals and dimensions 1, 2 and 3
+Shuffled code tables  300/300. All cut ranks tie for a = 2 and 3.

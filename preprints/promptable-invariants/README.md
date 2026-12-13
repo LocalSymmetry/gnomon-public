@@ -4,6 +4,8 @@
 
 **Status.** Proof candidate for independent review. The proofs below are elementary. The supporting Python tests are exact finite checks. No Lean certificate, independent human review or priority claim is asserted.
 
+[Research guide, interactive lab and open questions](lab/README.md) · [Seventeen model tests](lab/models.md)
+
 ## The question
 
 Imagine that we lose the names of all colors. For every triple of labeled objects we keep one bit, set exactly when two of the three colors agree and the third differs. Some of the bits are wrong and others are missing. How precisely can a fixed circuit answer questions about the original color classes?
