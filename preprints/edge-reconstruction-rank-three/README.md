@@ -15,6 +15,7 @@ The key step compares two restorations. Truncating a rooted tree and then trunca
 ## What Lean checks
 
 * [Graph.lean](Graph.lean) defines the target as `Gnomon.Graph.RankThreeERC`. It proves the order and edge count comparison for nonempty decks, connectedness of the rival in the relevant range, the reduction to connected rivals and the case of at most four vertices, including an explicit connected $K_4$.
+* The same file now proves the edge-subset counting rule of §1. For any two graphs on the same vertex and edge carriers with equal decks, `Gnomon.Graph.Counting.proper_count` gives the same number of selections of any proper edge size satisfying any isomorphism-invariant test. `proper_shape` specializes this to a graph shape padded with isolates. The proof counts each edge subset once, with no factor for automorphisms.
 * [Structural.lean](Structural.lean) proves `ERC.forcedCycle`. Starting with matched truncations, equal inventories on the source orbit, a size decrease, an inequivalent rival and transport between its representatives, it derives both swaps and the ordered three-position cycle. The pointed cycle has period at least three.
 * The graph-to-decoration argument supplying these hypotheses remains to be formalized. So do the cut and restoration arguments, the remaining symmetry cases, the binary marks and the exhaustive boundary check. **Lean does not prove the stated claim in this release.**
 

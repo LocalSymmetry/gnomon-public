@@ -19,7 +19,7 @@ def main():
         raise SystemExit('Use Python 3.10 or later with assertions enabled')
     version = run(['lean', '--version'], base)
     assert 'version 4.33.0,' in version
-    for name, count in [('Graph.lean', 8), ('Structural.lean', 14)]:
+    for name, count in [('Graph.lean', 12), ('Structural.lean', 14)]:
         out = run(['lean', '-j1', name], base)
         rows = re.findall(r'depends on axioms: \[([^\]]+)\]', out)
         assert len(rows) == count and 'warning:' not in out and 'error:' not in out
