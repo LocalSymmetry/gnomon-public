@@ -1,0 +1,52 @@
+Lean 4.33.0 | mathlib v4.33.0 | fresh compilation
+Exchange
+ae4539ea7a62f3bd11d1de158f69c633e62bd1c767f61fc10cab0a5274ed6e91
+'Exchange.rooted_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.arm_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.terminal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+VertexTree
+3e32152308c562276aa5334e9051961742972ded6be3bf31d15bb549718f53fd
+'Reconstruction.vertex_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Centroid
+f9664491246da4f188e05282650399260ef70f7cdd19974031d8eba70b7a71d7
+'Centroid.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centroid.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centroid.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leaf
+d1fd0ab1a93caed5537f2182aa3e7d1c782e516db31210b242596e39b36da178
+'Reconstruction.leaf_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.via_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trim
+3ea4aa95fbc4875bd4332f7b92d65ed7e0f187918b4e9b328efddfe49bc3e354
+'Centroid.stepOfMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centroid.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centroid.two_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Centroid.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp
+bc8ec90b4da44eefb53c7a1ab1833afae6110dceb46e466a368692cd433b66a0
+'Sharp.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.checks' depends on axioms: [propext]
+'Sharp.noPairs' depends on axioms: [propext, Quot.sound]
+'Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radius
+25b03f3e5ce3afe7432e7deea9053922255ad7bc3bb9d6521d8fb6b3170e58f4
+'Reconstruction.extend_if_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.no_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Statement
+de45910fc1c4af5e3669a03e04b8b43d936b113d2c078dee33c022752df76a08
+'ThreeTypes.energies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTypes.exception_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTypes.energy_version' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTypes.single_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six
+6b61d640143afef62afd9d08702ba8266345c2d78710d25f95fca5ba9a756d2a
+'ThreeTypes.classify_double_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTypes.no_support_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeTypes.with_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ten
+f4527cb052820e79ca780e952a7ffa1a3a3b9f17b04bc5a28d6287ee873fc50e
+'Ten.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.three_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 10 modules 30 axiom reports

@@ -8,6 +8,8 @@ The deck is a self-contained HTML file. Save it and open it in a browser; use th
 
 ## Research preprints
 
+[Three vertex-deletion types for a tree](preprints/three-vertex-types/) · 13 December 2026. **Proof candidate under review.** Lean verifies an exact three-type example, the six-vertex ambiguity and a two-card criterion of arbitrary order. The universal bound has a written proof candidate and finite checks through order 20.
+
 [What a prompt can see](preprints/promptable-invariants/lab/) · 13 December 2026. **Research guide and interactive lab.** Includes worked tensor geometry tools, 17 proposed model tests, [anonymous sampling thresholds](preprints/promptable-invariants/moments/), reproducible checks and open questions.
 
 [How much noise can an equality pattern survive?](preprints/promptable-invariants/) · 13 December 2026. **Proof candidate under review.** Minimum distance, a polynomial-time decoder and a sharp ReLU prompt dimension for indexed triple observations. Includes reproducible finite checks.
