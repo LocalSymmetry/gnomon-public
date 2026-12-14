@@ -39,6 +39,15 @@ de45910fc1c4af5e3669a03e04b8b43d936b113d2c078dee33c022752df76a08
 'ThreeTypes.exception_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreeTypes.energy_version' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreeTypes.single_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support
+645fac1f0d01367820f8870dec75f7559baace6767b66a0b3bd6be02bdbaba68
+'Reconstruction.forced_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.matched_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.two_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.unique_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.separated_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.separated_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 Six
 6b61d640143afef62afd9d08702ba8266345c2d78710d25f95fca5ba9a756d2a
 'ThreeTypes.classify_double_star' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -49,4 +58,4 @@ f4527cb052820e79ca780e952a7ffa1a3a3b9f17b04bc5a28d6287ee873fc50e
 'Ten.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.three_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ten.exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS 10 modules 30 axiom reports
+PASS 11 modules 37 axiom reports

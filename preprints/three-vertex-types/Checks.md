@@ -38,3 +38,17 @@ python -X utf8 cert.py
 The last command generates the permutations for the ten-vertex example. The Lean proof checks the stored maps without Python. Generator order can change indices or which valid permutation is returned. Keep the JavaScript limit at 20 because the rooted tree table ends at order ten.
 
 In [bound.log](bound.log), columns 1, 2 and 3 count distinct card types selected for a target. They need not give the minimum possible number. The column `fail` counts surviving ordered nonisomorphic pairs, including the known six-vertex example. The column `equalE` counts survivors with equal sums of squared degrees. In [mirror.log](mirror.log), `rivals` counts all distinct reattachments tested up to isomorphism within each target, excluding the target itself. In [extend.log](extend.log), `rivals` counts surviving pairs only.
+
+## How often the local criteria apply
+
+[criteria.py](criteria.py) enumerates the target trees through order 17, using only their adjacencies to test the hypotheses of [Section 8](Proof.md#8-when-two-cards-force-the-degree-distribution). Run `python -X utf8 criteria.py 17` to reproduce [criteria.log](criteria.log). The columns are nested. Each row counts a target at most once per column.
+
+| Column | Meaning | Targets from 3 to 17 vertices |
+|---|---|---:|
+| trees | All unlabelled trees | 81,135 |
+| moments | A leaf and another deletion satisfy the hypothesis forcing the degree distribution | 80,998 |
+| three | The same condition holds and some card separates former neighbours by residual degree | 33,184 |
+| two | One of the two chosen vertices can also provide that separation | 33,139 |
+| unique_parent | A leaf in the pair can provide that separation | 29,221 |
+
+Thus the two-card degree argument applies to 48,589 of the 48,629 trees at order 17. The remaining 40 fail its hypothesis. They need not have rivals. Likewise, the gap between the three and two columns measures the reach of this particular test. The minimum number of types could be smaller. These tallies overlap the full census and are separate from Lean’s general implications.

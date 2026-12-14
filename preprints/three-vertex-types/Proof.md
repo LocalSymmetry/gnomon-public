@@ -1,6 +1,6 @@
 # Three vertex-deletion types for a tree
 
-**LocalSymmetry / Gnomon · 13 December 2026 · AI-assisted preprint, v1**
+**LocalSymmetry / Gnomon · 13 December 2026 · AI-assisted preprint, v1.1**
 
 **Proof candidate for review.** Sections 1–5 give the written argument for the universal bound. [Statement.lean](Statement.lean) defines the claim as a proposition. The [verification guide](README.md) separates the results proved in Lean from the remaining steps.
 
@@ -158,3 +158,31 @@ Conversely, request deletions of vertices $3,0,2$, in that order. Delete leaf $3
 To prove this, align the first card and call the missing vertex of the rival $c'$ under that alignment. Its degree equals that of $c$. If it acquires a new neighbour $i$, that neighbour was a leaf outside the closed neighbourhood. Now $i$ has degree two. Neither of its neighbours can be a leaf. One is $c'$, and the other had degree at least three before the deletion of $c$, so retained degree at least two. Thus $i$ still has degree two after **any** leaf deletion. This contradicts the second card, whose missing vertex must also be a leaf. There are no new neighbours, and equality of degrees makes the first alignment an isomorphism of trees.
 
 In particular this works if every vertex outside the closed neighbourhood is a leaf, there is no degree-two vertex, and $z$ is adjacent to a vertex of degree at least four. The supporting vertex of a distant leaf cannot itself be a leaf, by connectivity. Only the support of $z$ loses degree when we delete $z$. See [Reconstruction.radius_two and Reconstruction.no_twos](Radius.lean).
+
+## 8. When two cards force the degree distribution
+
+This argument uses only degrees in the surviving forests. It provides a second family for the three-type statement without the centroid analysis. All results in this section are proved for finite simple graphs satisfying the tree hypotheses in [Support.lean](Support.lean).
+
+**Theorem.** Let $z$ be a leaf with parent $a$ of degree $d$. Suppose $w$ has no neighbour of degree $d$. Then the two unmarked types $T-z$ and $T-w$ force the entire degree distribution of any tree supplying them. In particular, two leaf cards with different parent degrees suffice for this conclusion.
+
+**Proof.** For $k\geq0$ put $M_k(T)=|\{u\mid \deg_T(u)>k\}|$. Write $A_k(T,x)$ for the number of neighbours of $x$ having degree $k$ in the card $T-x$. We have
+
+$$
+M_k(T)=\mathbf{1}_{\deg_T(x)>k}+M_k(T-x)+A_k(T,x).
+$$
+
+Only neighbours of $x$ lose a unit of degree, and only a drop from $k+1$ to $k$ changes the count among survivors. A matched deletion in a rival tree $G$ removes a vertex $x'$ of the same degree, since both trees have the same order and the same number of edges. Cancelling the two observable terms gives
+
+$$
+M_k(T)-M_k(G)=A_k(T,x)-A_k(G,x').
+$$
+
+Take $k=d-1$. With $x=z$ the right side is nonnegative, since the target has one such neighbour and the rival leaf has just one neighbour in total. With $x=w$ the right side is nonpositive, since the target has none. Therefore both differences vanish. The parent of the rival's deleted leaf has residual degree $d-1$ too. The two leaf deletions now give the same correction for **every** threshold, so all $M_k$ agree. Equivalently, the degree distributions agree. This also forces equality of the sums of squared degrees. $\square$
+
+**Two-card reconstruction.** If no surviving vertex had degree $d-1$ in the original tree, only $a$ has that degree in $T-z$. The two cards above identify the tree, since we have located the attachment site. For example, start with a vertex supporting three pendant leaves and one path of any positive length. Choose one of the three leaves as $z$ and the degree-four vertex itself as $w$. No degree-three vertex occurs. This gives examples of unbounded diameter.
+
+**Three-card reconstruction.** More generally suppose some $c$ satisfies the following condition. In $T-c$ the degrees of former neighbours of $c$ are disjoint from the degrees of all other surviving vertices. Then $T-c,T-z,T-w$ identify $T$. Indeed, the degree distribution and the card at $c$ now fix every $A_k(T,c)$. In each residual degree class, either all or none of its vertices must be neighbours of the omitted vertex. The card isomorphism therefore preserves the entire missing adjacency list. Extending it to the omitted vertices proves the claim. The roles of $c$ and $w$, or $c$ and $z$, may coincide.
+
+For example, take two degree-three forks each supporting two leaves and join the forks by a path of length two. Choose the middle vertex as $c$, a leaf as $z$, and its fork as $w$. The fork sees degrees $1,1,2$, so it misses degree three. Deleting $c$ gives two three-vertex paths, and the two vertices of residual degree two are exactly the attachment sites. This illustrates a sufficient choice, without claiming minimality.
+
+**Necessary condition for unequal energy.** Suppose every type of $T$ occurs in $G$, yet the sums of squared degrees differ. For every leaf-parent degree $d$ of $T$, **every vertex of $T$ has a neighbour of degree $d$**. Otherwise the first theorem applies. In particular all leaves have the same parent degree, and the vertices of that degree form a total dominating set. The six-vertex double star meets this condition.

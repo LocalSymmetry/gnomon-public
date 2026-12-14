@@ -1,6 +1,6 @@
 # Three vertex-deletion types for a tree
 
-**LocalSymmetry / Gnomon · 13 December 2026 · AI-assisted preprint, v1**
+**LocalSymmetry / Gnomon · 13 December 2026 · AI-assisted preprint, v1.1**
 
 [Read the proof candidate](Proof.md) · [Formal statement](Statement.lean) · [Exact ten-vertex theorem](Ten.lean) · [Lean replay](replay.log) · [Enumeration](Checks.md)
 
@@ -15,6 +15,9 @@ How little of a tree's vertex deck can we show someone and still identify the tr
 | [Ten.exact_three](Ten.lean) and [Sharp.sharp](Sharp.lean) | Join two forks by an edge and attach two paths of length two to each fork. For this ten-vertex tree, the cards at vertices 3, 0 and 2 identify it. Every pair admits a nonisomorphic rival, even when choices can repeat. |
 | [ThreeTypes.exception_real](Statement.lean) and [ThreeTypes.classify_double_star](Six.lean) | All six double-star deletions have explicit matches in the spider. Among all trees matching one leaf and one central card of the double star, these are the only two possibilities up to isomorphism. |
 | [Reconstruction.leaf_completions](Leaf.lean) | Given any matching leaf card, every rival tree is obtained up to isomorphism by attaching one leaf somewhere on that card. |
+| [Reconstruction.matched_moments and Reconstruction.two_leaves](Support.lean) | A leaf deletion and a deletion at a vertex missing the parent’s degree among its neighbours determine the entire degree distribution. In particular two leaf cards with different parent degrees suffice. |
+| [Reconstruction.unique_parent and Reconstruction.separated_three](Support.lean) | The two cards identify the tree when the parent is the unique possible attachment of its degree. With one additional card, separation by residual degree at that card suffices. See the [proof and examples](Proof.md#8-when-two-cards-force-the-degree-distribution). |
+| [Reconstruction.dominates](Support.lean) | With full one-sided inclusion and unequal sums of squared degrees, every vertex of the target must have a neighbour of the leaf parent’s degree. |
 | [Reconstruction.radius_two](Radius.lean) | A centre card and a leaf card suffice under the local hypotheses in [Section 7](Proof.md#7-two-further-checks-independent-of-the-proposed-upper-bound), with no restriction on order. |
 | [Centroid.first and Centroid.sizes](Centroid.lean), [Centroid.two_sizes and Centroid.wide](Trim.lean) | Cancellation and size constraints for matched trims of multisets of rooted types. These start from aligned multiset data. [Exchange.lean](Exchange.lean) supplies the underlying counting lemmas. |
 | [Reconstruction.vertex_tree](VertexTree.lean) | Under full one-sided support inclusion and equal sums of squared degrees, the degree distributions agree and every matched deletion has the same neighbour-degree histogram. |
@@ -31,10 +34,10 @@ lake exe cache get
 lake env python -X utf8 replay.py
 ```
 
-[replay.py](replay.py) compiles the ten sources in a fresh temporary directory with Lean 4.33.0 and mathlib v4.33.0. The finite checks use kernel reduction. The script rejects proof placeholders, native decision procedures, compiler warnings and dependencies outside `propext`, `Classical.choice` and `Quot.sound` in the reported declarations. Expected final line is `PASS 10 modules 30 axiom reports`. The [recorded run](replay.log) includes SHA-256 digests of the UTF-8 sources normalized to LF. Parallel compilation can change the order of reports.
+[replay.py](replay.py) compiles the eleven sources in a fresh temporary directory with Lean 4.33.0 and mathlib v4.33.0. The finite checks use kernel reduction. The script rejects proof placeholders, native decision procedures, compiler warnings and dependencies outside `propext`, `Classical.choice` and `Quot.sound` in the reported declarations. Expected final line is `PASS 11 modules 37 axiom reports`. The [recorded run](replay.log) includes SHA-256 digests of the UTF-8 sources normalized to LF. Parallel compilation can change the order of reports.
 
 ## Evidence and attribution
 
 The [finite checks](Checks.md) cover all 1,346,022 unlabelled trees of orders 3 through 20. Only the stated ordered exception survived the selection rule. Separate tests cover equal rooted halves through order 26. Neither enumeration establishes the general bound.
 
-Please cite **LocalSymmetry / Gnomon, *Three vertex-deletion types for a tree*, v1, 13 December 2026**, with the Git commit used. This record dates the statement, argument, Lean sources and computations together. It makes no claim of first discovery.
+Please cite **LocalSymmetry / Gnomon, *Three vertex-deletion types for a tree*, v1.1, 13 December 2026**, with the Git commit used. This record dates the statement, argument, Lean sources and computations together. It makes no claim of first discovery.
