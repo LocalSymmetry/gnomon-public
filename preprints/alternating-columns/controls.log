@@ -1,0 +1,3 @@
+{"domains":395,"corrections":482,"protections":26924,"maxFix":8,"small":378,"pair":142884,"extra":64680,"reserved":4764760,"balanced":[14],"balancedPairs":2944656,"total":1486}
+{"triples":80,"comparisons":1512,"failuresInCharTwo":232}
+{"shapesTested":26,"vectors":8981}

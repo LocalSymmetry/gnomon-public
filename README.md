@@ -8,6 +8,8 @@ The deck is a self-contained HTML file. Save it and open it in a browser; use th
 
 ## Research preprints
 
+[Alternating tensor columns and the cost of excluding odd graph symmetries](preprints/alternating-columns/) · 16 December 2026. **Working draft under review.** Lean checks the blank-pair criterion, overlap and lifting lemmas. The written argument proposes a single-orbit bound and a conditional 1,486-vertex minimum in the movable-isolates matching branch. Includes replay commands and an import guide.
+
 [Movable isolates and an alternating action on thirteen labels](preprints/movable-isolates/) · 16 December 2026. **Working draft under review.** A conditional tree classification and a degree-three matching argument force an exterior permutation group in one branch of edge reconstruction. Includes two Lean lemmas and finite checks.
 
 [Invisible tensors and graph symmetries](preprints/invisible-tensors/) · 16 December 2026. **Research preprint under review.** Lean verifies the filtered tensor decomposition, exact support distance and terminal rank-one theorem. The written graph arguments distinguish signed deletion kernels from realizable orbit pairs and include seven reproducible finite checks.
