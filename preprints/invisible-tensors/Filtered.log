@@ -1,0 +1,9 @@
+Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+'Gnomon.distance_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.product_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.hidden_iff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.top_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.rigid_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+17C990C13550659B6D40B7C51B2DDB854101002D6851FB6FC7A3C595E8B343C5

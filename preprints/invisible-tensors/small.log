@@ -1,0 +1,25 @@
+m 4 n 4 deg 1223 columns 12 after_identification 3 surviving_states 12 nullity_mod_p 0
+m 4 n 5 deg 11123 columns 60 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 4 n 5 deg 11222 columns 60 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 5 n 5 deg 11224 columns 30 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 5 n 5 deg 11233 columns 60 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 5 n 5 deg 12223 columns 120 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 5 n 6 deg 111124 columns 120 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 5 n 6 deg 111133 columns 90 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 5 n 6 deg 111223 columns 720 after_identification 720 surviving_states 720 nullity_mod_p 0
+m 5 n 6 deg 112222 columns 360 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 5 deg 12234 columns 60 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 5 deg 12333 columns 60 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 6 deg 111225 columns 60 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 6 deg 111234 columns 360 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 6 deg 111333 columns 120 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 6 deg 112224 columns 540 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 6 deg 112233 columns 1440 after_identification 1080 surviving_states 1440 nullity_mod_p 0
+m 6 n 6 deg 122223 columns 1080 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 7 deg 1111125 columns 210 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 7 deg 1111134 columns 420 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 7 deg 1111224 columns 2100 after_identification 0 surviving_states 0 nullity_mod_p 0
+m 6 n 7 deg 1111233 columns 3150 after_identification 0 surviving_states 0 nullity_mod_p 0
+see blocks.py for (1, 1, 1, 2, 2, 2, 3) 8400
+m 6 n 7 deg 1122222 columns 2940 after_identification 0 surviving_states 0 nullity_mod_p 0
+see blocks.py for (1, 1, 1, 1, 2, 2, 2, 2) 5040

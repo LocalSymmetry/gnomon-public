@@ -1,0 +1,11 @@
+5 forced,unforced per hub count [(1, 1), (0, 0)]
+6 forced,unforced per hub count [(4, 0), (1, 0)]
+7 forced,unforced per hub count [(6, 1), (3, 0)]
+8 forced,unforced per hub count [(11, 0), (10, 0)]
+9 forced,unforced per hub count [(17, 0), (24, 0)]
+10 forced,unforced per hub count [(25, 0), (56, 0)]
+11 forced,unforced per hub count [(36, 0), (114, 0)]
+12 forced,unforced per hub count [(50, 0), (224, 0)]
+13 forced,unforced per hub count [(70, 0), (411, 0)]
+14 forced,unforced per hub count [(94, 0), (733, 0)]
+total 5432 Counter({('path', True): 3152, (2, True): 1576, ('excluded', True): 388, (1, True): 314, (1, False): 2})

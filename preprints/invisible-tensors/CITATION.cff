@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research preprint together with the Git commit used."
+title: "Invisible tensors and graph symmetries"
+authors:
+  - name: "LocalSymmetry / Gnomon"
+version: "1.0"
+date-released: 2026-12-16
+repository-code: "https://github.com/LocalSymmetry/gnomon-public"
+url: "https://github.com/LocalSymmetry/gnomon-public/tree/main/preprints/invisible-tensors"
