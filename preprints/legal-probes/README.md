@@ -4,7 +4,9 @@
 
 [Full paper](Gnomon-Legal-Probes.md) · [Allocation proof in Lean](Price.lean) · [Calculator](legal.py) · [Prior kernel theorem](../nonlinear-kernels/) · [Citation](CITATION.cff)
 
-Compute the space of unresolved discrepancies. For a set of measurement families, count the dimensions that only those families can see. That count determines their joint reading budget once errors and erasures are allowed.
+Two instruments each read $+1$ on four of eight runs and $-1$ on the other four. How many times did they agree? The two totals allow zero, two, four, six or eight agreements. If we can multiply the two signs **on each run** and then average, one extra number gives the exact answer.
+
+[Start with the two instruments](Gnomon-Legal-Probes.md#0-what-can-we-learn-from-one-more-number). The opening calculation introduces the data, what a multiplier does, and why a measurement that works perfectly can cost more to protect against errors. Only basic linear algebra is needed to begin.
 
 ## Three starting points
 
@@ -27,7 +29,7 @@ python demo.py
 python margin.py
 ~~~
 
-The [test plan](PLAN.md) records predictions. The [exact checks](verify.log) include all 27,405 four-row deletions. See [graph results](deck.log), [error trials](demo.log), [gain bounds](margin.log) and [calculator controls](test_legal.log). [SHA256SUMS](SHA256SUMS) covers the original paper, implementation and test outputs as stored in Git. Use the original line endings to check hashes.
+The [test plan](PLAN.md) records predictions. The [exact checks](verify.log) include all 27,405 four-row deletions. See [graph results](deck.log), [error trials](demo.log), [gain bounds](margin.log) and [calculator controls](test_legal.log). [SHA256SUMS](SHA256SUMS) covers the paper, implementation and test outputs as stored in Git. Use the original line endings to check hashes.
 
 The proof file uses the pinned mathlib checkout in the sibling [Lake project](../invisible-tensors/lakefile.toml). From the repository root run
 
