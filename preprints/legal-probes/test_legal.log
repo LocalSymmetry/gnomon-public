@@ -1,0 +1,4 @@
+144 small cut instances passed
+Redundant catalog control: true cost 8, disjoint bound 6
+Three readings ambiguous, four protected
+Original-coordinate lift passed. Example protected budget: [3, 3, 3]

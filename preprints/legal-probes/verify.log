@@ -1,0 +1,10 @@
+previous private dimensions: [4, 4, 4, 6, 6]
+ errors 0 minimum 26 allocation [4, 4, 6, 6, 6] defect at 6 each 0
+ errors 1 minimum 34 allocation [6, 6, 6, 8, 8] defect at 6 each 2
+ errors 2 minimum 44 allocation [8, 8, 8, 10, 10] defect at 6 each 4
+redesign private dimensions: [2, 2, 2, 2, 2]
+ errors 0 minimum 26 allocation [2, 6, 6, 6, 6] defect at 6 each 0
+ errors 1 minimum 28 allocation [4, 6, 6, 6, 6] defect at 6 each 0
+ errors 2 minimum 30 allocation [6, 6, 6, 6, 6] defect at 6 each 0
+Two pure families. Candidate pairs, compatible pairs, triples, covering, surviving: 60 84 32 24 0
+Integer determinants: 27405 of 27405 nonzero. Rank 26. Distance 5.

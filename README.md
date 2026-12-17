@@ -8,6 +8,8 @@ The deck is a self-contained HTML file. Save it and open it in a browser; use th
 
 ## Research preprints
 
+[Which legal probes can recover a missing distinction?](preprints/legal-probes/) · 16 December 2026. **Working draft under review.** Exact scalar allocation for fixed measurement families, a protected six-sign bank, and graph deck readouts. Includes Lean proofs of the allocation theorem, the degree classification for a clique plus isolates in writing, and runnable checks.
+
 [What a nonlinear probe can see](preprints/nonlinear-kernels/) · 16 December 2026. **Working draft under review.** Finite activation kernels, complementary multipliers and a one-error parity decoder, with exact counterexamples and replay code.
 
 [Alternating tensor columns and the cost of excluding odd graph symmetries](preprints/alternating-columns/) · 16 December 2026. **Working draft under review.** Lean checks the blank-pair criterion, overlap and lifting lemmas. The written argument proposes a single-orbit bound and a conditional 1,486-vertex minimum in the movable-isolates matching branch. Includes replay commands and an import guide.

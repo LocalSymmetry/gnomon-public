@@ -1,0 +1,17 @@
+All six-edge columns distinct: 21 objects, 15 card types.
+Rank of additive observation matrix: 15
+All 168 triple Walsh values replayed from the edge decks.
+C6 and 2K3, cubic values: 1/5 1 gate difference: 2/5
+A signed deck trade. Bit positions are lexicographic edges on vertices 0 through 5.
+Positive and negative multisets, written as (mask, multiplicity):
+[(123, 6), (238, 1), (246, 3), (615, 1), (655, 3), (5905, 1)]
+[(111, 6), (126, 3), (633, 6)]
+Both sizes: 15 K4 count gap: 1 K4 mask: 615
+Full-rank single-card gates count [122, 617]
+Full-rank single-card gates presence [122, 617]
+Tree edges: [(0, 2), (0, 4), (0, 5), (1, 2), (1, 3)]
+Selected extra cards count [47, 61, 107, 110, 121, 122]
+Selected extra cards presence [47, 61, 107, 110, 121, 617]
+Independent part sizes: [14, 7]
+The one-hinge and quadratic clique formulas pass on all 21 types.
+A six-pair cancellation certificate: [((0, 1), (0, 4)), ((0, 2), (0, 5)), ((0, 3), (1, 4)), ((1, 2), (1, 5)), ((1, 3), (2, 4)), ((2, 3), (2, 5))]

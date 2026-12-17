@@ -1,0 +1,5 @@
+Checked all 64 input modes against the explicit nonlinear measurements.
+Clean/single/double history trials: 435
+Maximum float64 moment error, exact good rows: 3.4972e-15
+Maximum float64 moment error, seeded +/-1e-7 on good rows: 5.55425e-06
+All 435 distinct double faults located and corrected on a dense vector.

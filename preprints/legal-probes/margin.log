@@ -1,0 +1,6 @@
+Computed smallest surviving singular value (numerical only): 0.000102962428
+all missing coefficients lower witness (2, 8, 14, 25) mode 19 gain enclosure in thousandths: 20852294 20857328
+ lower endpoint as a decimal 20852.294 upper 20857.328
+x1*x2*x3 lower witness (5, 11, 22, 28) mode 7 gain enclosure in thousandths: 15929573 15932917
+ lower endpoint as a decimal 15929.573 upper 15932.917
+Certified all 27405 deletions. Signed inputs, exact trusted measurements.
