@@ -8,6 +8,8 @@ The deck is a self-contained HTML file. Save it and open it in a browser; use th
 
 ## Research preprints
 
+[Movable isolates and an alternating action on thirteen labels](preprints/movable-isolates/) · 16 December 2026. **Working draft under review.** A conditional tree classification and a degree-three matching argument force an exterior permutation group in one branch of edge reconstruction. Includes two Lean lemmas and finite checks.
+
 [Invisible tensors and graph symmetries](preprints/invisible-tensors/) · 16 December 2026. **Research preprint under review.** Lean verifies the filtered tensor decomposition, exact support distance and terminal rank-one theorem. The written graph arguments distinguish signed deletion kernels from realizable orbit pairs and include seven reproducible finite checks.
 
 [Three vertex-deletion types for a tree](preprints/three-vertex-types/) · 13 December 2026. **Proof candidate under review.** Lean verifies an exact three-type example, the six-vertex ambiguity and a two-card criterion of arbitrary order. The universal bound has a written proof candidate and finite checks through order 20.
