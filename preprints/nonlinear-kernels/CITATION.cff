@@ -3,7 +3,7 @@ message: "Cite as a working draft and give the Git revision used."
 title: "What a nonlinear probe can see"
 authors:
   - name: "LocalSymmetry / Gnomon"
-version: "0.1.0"
+version: "0.2.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/LocalSymmetry/gnomon-public"
 url: "https://github.com/LocalSymmetry/gnomon-public/tree/main/preprints/nonlinear-kernels"

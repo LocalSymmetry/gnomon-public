@@ -1,0 +1,296 @@
+{
+  "trusted": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    15,
+    16,
+    17,
+    18,
+    20,
+    23,
+    24,
+    27,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    39,
+    40,
+    43,
+    45,
+    46,
+    48,
+    51,
+    53,
+    54,
+    57,
+    58,
+    60,
+    63
+  ],
+  "queries": [
+    {
+      "family": 1,
+      "terms": [
+        33
+      ],
+      "sign_index": 2,
+      "recover": 35,
+      "subtract": []
+    },
+    {
+      "family": 1,
+      "terms": [
+        33
+      ],
+      "sign_index": 3,
+      "recover": 37,
+      "subtract": []
+    },
+    {
+      "family": 1,
+      "terms": [
+        33
+      ],
+      "sign_index": 4,
+      "recover": 41,
+      "subtract": []
+    },
+    {
+      "family": 1,
+      "terms": [
+        33
+      ],
+      "sign_index": 5,
+      "recover": 49,
+      "subtract": []
+    },
+    {
+      "family": 2,
+      "terms": [
+        46
+      ],
+      "sign_index": 1,
+      "recover": 47,
+      "subtract": []
+    },
+    {
+      "family": 2,
+      "terms": [
+        46
+      ],
+      "sign_index": 2,
+      "recover": 44,
+      "subtract": []
+    },
+    {
+      "family": 2,
+      "terms": [
+        46
+      ],
+      "sign_index": 3,
+      "recover": 42,
+      "subtract": []
+    },
+    {
+      "family": 2,
+      "terms": [
+        46
+      ],
+      "sign_index": 4,
+      "recover": 38,
+      "subtract": []
+    },
+    {
+      "family": 2,
+      "terms": [
+        46
+      ],
+      "sign_index": 5,
+      "recover": 62,
+      "subtract": []
+    },
+    {
+      "family": 2,
+      "terms": [
+        46
+      ],
+      "sign_index": 6,
+      "recover": 14,
+      "subtract": []
+    },
+    {
+      "family": 3,
+      "terms": [
+        54
+      ],
+      "sign_index": 1,
+      "recover": 55,
+      "subtract": []
+    },
+    {
+      "family": 3,
+      "terms": [
+        54
+      ],
+      "sign_index": 2,
+      "recover": 52,
+      "subtract": []
+    },
+    {
+      "family": 3,
+      "terms": [
+        54
+      ],
+      "sign_index": 3,
+      "recover": 50,
+      "subtract": []
+    },
+    {
+      "family": 3,
+      "terms": [
+        54
+      ],
+      "sign_index": 6,
+      "recover": 22,
+      "subtract": []
+    },
+    {
+      "family": 4,
+      "terms": [
+        27
+      ],
+      "sign_index": 1,
+      "recover": 26,
+      "subtract": []
+    },
+    {
+      "family": 4,
+      "terms": [
+        27
+      ],
+      "sign_index": 2,
+      "recover": 25,
+      "subtract": []
+    },
+    {
+      "family": 4,
+      "terms": [
+        27
+      ],
+      "sign_index": 3,
+      "recover": 31,
+      "subtract": []
+    },
+    {
+      "family": 4,
+      "terms": [
+        27
+      ],
+      "sign_index": 4,
+      "recover": 19,
+      "subtract": []
+    },
+    {
+      "family": 4,
+      "terms": [
+        27
+      ],
+      "sign_index": 5,
+      "recover": 11,
+      "subtract": []
+    },
+    {
+      "family": 4,
+      "terms": [
+        27
+      ],
+      "sign_index": 6,
+      "recover": 59,
+      "subtract": []
+    },
+    {
+      "family": 5,
+      "terms": [
+        5,
+        60
+      ],
+      "sign_index": 1,
+      "recover": 61,
+      "subtract": [
+        4
+      ]
+    },
+    {
+      "family": 5,
+      "terms": [
+        5,
+        60
+      ],
+      "sign_index": 2,
+      "recover": 7,
+      "subtract": [
+        62
+      ]
+    },
+    {
+      "family": 5,
+      "terms": [
+        5,
+        60
+      ],
+      "sign_index": 3,
+      "recover": 56,
+      "subtract": [
+        1
+      ]
+    },
+    {
+      "family": 5,
+      "terms": [
+        5,
+        60
+      ],
+      "sign_index": 4,
+      "recover": 13,
+      "subtract": [
+        52
+      ]
+    },
+    {
+      "family": 5,
+      "terms": [
+        5,
+        60
+      ],
+      "sign_index": 5,
+      "recover": 21,
+      "subtract": [
+        44
+      ]
+    },
+    {
+      "family": 5,
+      "terms": [
+        5,
+        60
+      ],
+      "sign_index": 6,
+      "recover": 28,
+      "subtract": [
+        37
+      ]
+    }
+  ]
+}

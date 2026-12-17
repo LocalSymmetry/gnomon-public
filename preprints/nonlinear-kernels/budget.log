@@ -1,0 +1,10 @@
+6 0 {"base_independent": 49, "masks": [], "nullity": 3, "omitted": 14, "restricted_ranks": [1], "witness": 15}
+6 1 {"base_independent": 50, "masks": [1], "nullity": 2, "omitted": 12, "restricted_ranks": [1, 1], "witness": 15}
+6 2 {"base_independent": 52, "masks": [2, 1], "nullity": 1, "omitted": 8, "restricted_ranks": [1, 1, 1], "witness": 15}
+6 3 {"base_independent": 56, "masks": [4, 2, 1], "nullity": 0, "omitted": 0, "restricted_ranks": [0, 0, 0, 0], "witness": 0}
+6 2 {"base_independent": 56, "masks": [6, 1], "nullity": 0, "omitted": 0, "restricted_ranks": [0, 0, 0], "witness": 0}
+4 2 {"base_independent": 0, "masks": [1, 4], "nullity": 2, "omitted": 10, "restricted_ranks": [0, 1, 1], "witness": 15}
+3 2 {"base_independent": 2, "masks": [1, 0], "nullity": 1, "omitted": 4, "restricted_ranks": [0, 0, 0], "witness": 4}
+0 0 {"base_independent": 0, "masks": [], "nullity": 0, "omitted": 0, "restricted_ranks": [0], "witness": 0}
+4 1 {"base_independent": 0, "masks": [0], "nullity": 4, "omitted": 15, "restricted_ranks": [0, 0], "witness": 15}
+9 cases verified against 5744 disjoint assignments

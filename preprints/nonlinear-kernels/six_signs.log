@@ -1,0 +1,10 @@
+0 extra pure products: 1 sets, 6 odd, 38 total, 1 optimal sets
+1 extra pure products: 31 sets, 12 odd, 44 total, 16 optimal sets
+2 extra pure products: 465 sets, 18 odd, 50 total, 45 optimal sets
+3 extra pure products: 4495 sets, 24 odd, 56 total, 15 optimal sets
+4 extra pure products: 31465 sets, 26 odd, 58 total, 900 optimal sets
+5 extra pure products: 169911 sets, 30 odd, 62 total, 90 optimal sets
+6 extra pure products: 736281 sets, 32 odd, 64 total, 70 optimal sets
+four products plus chi_13 + 0*chi_3456: rank 61
+four products plus chi_13 + 1*chi_3456: rank 64
+four products plus chi_13 + -1*chi_3456: rank 64
