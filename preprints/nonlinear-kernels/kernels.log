@@ -1,0 +1,45 @@
+states 64   prediction  observed(1e-10,1e-12)
+linear         6 6 6
+square        16 16 16
+ReLU          38 38 38
+tanh          32 32 32
+sigmoid       33 33 33
+SiLU          38 38 38
+GELU          38 38 38
+softplus      38 38 38
+SwiGLU        48 48 48
+paired        64 64 64
+exp           64 64 64
+ELU           64 64 64
+shift_relu    64 64 64
+shift_silu    64 64 64
+double_silu   64 64 64
+double_relu   38 38 38
+split_relu    64 64 64
+SiLU plus first-coordinate multiplier 64
+3-sign witness, single multiplied gate 0.3807970779778824
+states 5   prediction  observed(1e-10,1e-12)
+linear         1 1 1
+square         1 1 1
+ReLU           2 2 2
+tanh           2 2 2
+sigmoid        3 3 3
+SiLU           3 3 3
+GELU           3 3 3
+softplus       4 4 4
+SwiGLU         3 3 3
+paired         4 4 4
+exp            5 5 5
+ELU            4 4 4
+shift_relu     5 5 5
+shift_silu     5 5 5
+double_silu    4 4 4
+double_relu    2 2 2
+split_relu     2 2 2
+SiLU plus first-coordinate multiplier 4
+witness [-1, 2, 0, 0, 0] max responses [ 0.        0.415605  0.271817 95.874624]
+witness [-1, 2, 0, -2, 1] max responses [ 0.        0.        0.       95.890759]
+optimal hinge: equal weights k=2..12, integer-grid breakpoints 4205
+exact hinge moment identity and lower bound passed for orders 2..12
+decoded 155648 / 155648; min gain 7.047732778188865e-06
+probe negative-coordinate masks in syndrome-column order [685, 1334, 0, 2503, 1, 2, 4, 2552, 8, 16, 32, 64, 128, 256, 3584, 512, 1024, 2048]

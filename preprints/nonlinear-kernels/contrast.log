@@ -1,0 +1,4 @@
+ranks: [38, 53, 64, 42, 42, 44, 46]
+weak-gain coefficients verified exactly
+8192 words, distance 3, 155648 distinct radius-one readings
+signed gain numerators: [413558, 408014, 462, -42, -42, 14, 14, -10, -10, 14, 14, -42, -42]
