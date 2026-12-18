@@ -1,0 +1,22 @@
+$ elan run leanprover/lean4:v4.33.0 lean -o build/TwoSignsCore.olean TwoSignsCore.lean
+'Gnomon.TwoSigns.excess_sum_lt_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.prime_field_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.exclude_ge_four_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.plane_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.equality_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.mvpoly_eq_zero_of_eval_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.phiCross_incRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.phiCross_eq_zero_iff_dvd_incRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.phiCross_Y0_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.phiCross_denominator_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.mod_p_residue_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+$ elan run leanprover/lean4:v4.33.0 lean -o build/TwoSignsGeometry.olean TwoSignsGeometry.lean
+EXIT=0
+$ elan run leanprover/lean4:v4.33.0 lean -o build/TwoSignsSyzygy.olean TwoSignsSyzygy.lean
+EXIT=0
+$ elan run leanprover/lean4:v4.33.0 lean -o build/TwoSignsDistance.olean TwoSignsDistance.lean
+'Gnomon.TwoSigns.plane_dual_two_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.plane_dual_min_weight_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.TwoSigns.plane_dual_min_weight_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
