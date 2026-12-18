@@ -1,0 +1,3107 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-18T01:21:35.854149+00:00",
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "blas_threads_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "source_hashes_sha256": {
+      "PREREGISTRATION.md": "dad7786e14b508b247a226df12795e5fdae9cdc151316364aaf175487719c757",
+      "gnomon_neural_round1.py": "11abff5aa1c43adacc19cae046baee022685f5a979414c1e0430590354ba6fac",
+      "neural_discovery_lab.py": "d8c91f6378988e453c4e4b65812d34c5c17b22a1f42890db63f66a552aaab4c5"
+    }
+  },
+  "timings_seconds": {
+    "MULTICUT-DD-01/base": 0.13997009996091947,
+    "MULTICUT-DD-01/target": 0.0532546000322327,
+    "PARITY-DYN-02/base": 0.7856674999929965,
+    "PARITY-DYN-02/anchor": 0.35352529998635873,
+    "SHORTCUT-CAP-03": 0.3868930999888107,
+    "NEURAL-DISTILL-04": 0.812921600008849,
+    "REL-NEURAL-05": 0.4298537999857217,
+    "total_elapsed_seconds": 3.0037885999772698,
+    "runtime_target_under_45s": true
+  },
+  "warnings": [],
+  "experiments": {
+    "MULTICUT-DD-01": {
+      "base": {
+        "local_cuts": [
+          {
+            "r": 0,
+            "draws": 8192,
+            "ks": 0.008685158263689208,
+            "cdf_pass": true,
+            "quantiles_50_95_99": [
+              2.1685782682572485,
+              267.2886701312964,
+              5624.769525093838
+            ],
+            "sample_mean": 9684.95451836286,
+            "theory_mean": "Infinity",
+            "irrelevant_width_diff": 4.996003610813204e-16,
+            "deletions": [
+              {
+                "s": 1,
+                "min_rank": 3,
+                "all_full_rank": false,
+                "post_delete_surplus": -1,
+                "finite_post_delete_mse_theory": false
+              },
+              {
+                "s": 2,
+                "min_rank": 2,
+                "all_full_rank": false,
+                "post_delete_surplus": -2,
+                "finite_post_delete_mse_theory": false
+              }
+            ]
+          },
+          {
+            "r": 1,
+            "draws": 8192,
+            "ks": 0.009998606234524532,
+            "cdf_pass": true,
+            "quantiles_50_95_99": [
+              0.7190063763632999,
+              9.7781310259966,
+              47.869189857166134
+            ],
+            "sample_mean": 17.706660467492163,
+            "theory_mean": "Infinity",
+            "irrelevant_width_diff": 0.0,
+            "deletions": [
+              {
+                "s": 1,
+                "min_rank": 4,
+                "all_full_rank": true,
+                "post_delete_surplus": 0,
+                "finite_post_delete_mse_theory": false
+              },
+              {
+                "s": 2,
+                "min_rank": 3,
+                "all_full_rank": false,
+                "post_delete_surplus": -1,
+                "finite_post_delete_mse_theory": false
+              }
+            ]
+          },
+          {
+            "r": 2,
+            "draws": 8192,
+            "ks": 0.008855498375313409,
+            "cdf_pass": true,
+            "quantiles_50_95_99": [
+              0.4262678924083546,
+              2.850294371659047,
+              9.506619808169301
+            ],
+            "sample_mean": 0.9890323549533778,
+            "theory_mean": 1.0,
+            "irrelevant_width_diff": 1.1102230246251565e-16,
+            "deletions": [
+              {
+                "s": 1,
+                "min_rank": 4,
+                "all_full_rank": true,
+                "post_delete_surplus": 1,
+                "finite_post_delete_mse_theory": false
+              },
+              {
+                "s": 2,
+                "min_rank": 4,
+                "all_full_rank": true,
+                "post_delete_surplus": 0,
+                "finite_post_delete_mse_theory": false
+              }
+            ]
+          },
+          {
+            "r": 4,
+            "draws": 8192,
+            "ks": 0.007618429017475448,
+            "cdf_pass": true,
+            "quantiles_50_95_99": [
+              0.22758493991840717,
+              0.8664258065468738,
+              1.8548220974511762
+            ],
+            "sample_mean": 0.3325556416526523,
+            "theory_mean": 0.3333333333333333,
+            "irrelevant_width_diff": 1.1102230246251565e-16,
+            "deletions": [
+              {
+                "s": 1,
+                "min_rank": 4,
+                "all_full_rank": true,
+                "post_delete_surplus": 3,
+                "finite_post_delete_mse_theory": true
+              },
+              {
+                "s": 2,
+                "min_rank": 4,
+                "all_full_rank": true,
+                "post_delete_surplus": 2,
+                "finite_post_delete_mse_theory": true
+              }
+            ]
+          }
+        ],
+        "two_sided_dd": [
+          {
+            "N": 6,
+            "p": 3,
+            "median": 1.0329649553415337,
+            "q95": 3.50562917930993,
+            "theory_mean": 1.5
+          },
+          {
+            "N": 6,
+            "p": 4,
+            "median": 2.098738581460176,
+            "q95": 9.96215443324301,
+            "theory_mean": 4.0
+          },
+          {
+            "N": 6,
+            "p": 5,
+            "median": 4.702457838685605,
+            "q95": 48.877285283147216,
+            "theory_mean": "Infinity"
+          },
+          {
+            "N": 6,
+            "p": 6,
+            "median": 21.46932997543147,
+            "q95": 1947.9769220837272,
+            "theory_mean": "Infinity"
+          },
+          {
+            "N": 6,
+            "p": 7,
+            "median": 6.284251547682242,
+            "q95": 62.39456436323387,
+            "theory_mean": "Infinity"
+          },
+          {
+            "N": 6,
+            "p": 8,
+            "median": 3.2346973320159993,
+            "q95": 15.197022471717228,
+            "theory_mean": 6.0
+          },
+          {
+            "N": 6,
+            "p": 10,
+            "median": 1.6406982625012592,
+            "q95": 4.0306326513804915,
+            "theory_mean": 2.0
+          }
+        ]
+      },
+      "target_extension": {
+        "catalog": [
+          {
+            "name": "plane-only",
+            "q_star": 1,
+            "expected": 1,
+            "core_mask": "0b11",
+            "pass": true
+          },
+          {
+            "name": "orthogonal-helper-1",
+            "q_star": 2,
+            "expected": 2,
+            "core_mask": "0b11",
+            "pass": true
+          },
+          {
+            "name": "orthogonal-helper-10",
+            "q_star": 2,
+            "expected": 2,
+            "core_mask": "0b11",
+            "pass": true
+          },
+          {
+            "name": "target-line-counterexample",
+            "q_star": 3,
+            "expected": 3,
+            "core_mask": "0b11",
+            "pass": true
+          },
+          {
+            "name": "reducible-global-critical",
+            "q_star": 4,
+            "expected": 4,
+            "core_mask": "0b1",
+            "pass": true
+          },
+          {
+            "name": "parallel-path",
+            "q_star": 2,
+            "expected": 2,
+            "core_mask": "0b1111",
+            "pass": true
+          }
+        ],
+        "cdf_ks": {
+          "parallel_path_chi2_2": 0.002570848655774116,
+          "target_line_chi2_3": 0.00633038570205946,
+          "reducible_chi2_4": 0.004023305130652521,
+          "all_pass_lt_0015": true
+        },
+        "orthogonal_helper": [
+          {
+            "helper_rows": 0,
+            "coupling_max_err": 4.218847493575595e-15,
+            "descriptive_finite_tail_slope": 1.0267417032976083,
+            "quantiles": [
+              7.85625340399886,
+              15.730853522185551,
+              31.32529537088861,
+              75.64370065370349,
+              145.2172657108725
+            ]
+          },
+          {
+            "helper_rows": 1,
+            "coupling_max_err": 5.329070518200751e-15,
+            "descriptive_finite_tail_slope": 1.6062264647454527,
+            "quantiles": [
+              3.4893584810378644,
+              5.38008549681009,
+              8.18950706140002,
+              14.631639162054832,
+              22.53118664291527
+            ]
+          },
+          {
+            "helper_rows": 10,
+            "coupling_max_err": 7.105427357601002e-15,
+            "descriptive_finite_tail_slope": 1.9764471347421924,
+            "quantiles": [
+              2.2796743156174584,
+              3.283577189776496,
+              4.702902016161263,
+              7.262131121985218,
+              10.497726439407819
+            ]
+          }
+        ],
+        "deletion_price_obstruction_A1": [
+          {
+            "s": 0,
+            "worst_q_star": 3,
+            "deletion_allocation": [
+              0,
+              0
+            ]
+          },
+          {
+            "s": 1,
+            "worst_q_star": 2,
+            "deletion_allocation": [
+              0,
+              1
+            ]
+          },
+          {
+            "s": 2,
+            "worst_q_star": 1,
+            "deletion_allocation": [
+              0,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "PARITY-DYN-02": {
+      "base": {
+        "targets": {
+          "H3": {
+            "raw_linear_leakage": 0.0717116622829257,
+            "controlled_linear_leakage": 1.231929154815022e-16,
+            "architectures": {
+              "relu": {
+                "signal_grad": 1.2469160147361374e-16,
+                "gradcheck": 7.74086350574521e-12,
+                "train_r2": -1.9984014443252818e-15,
+                "test_r2": -5.847937518477231e-05,
+                "iterations": 5,
+                "loss": 0.5462347478861679,
+                "optimizer": {
+                  "success": true,
+                  "status": 0,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "nit": 5,
+                  "nfev": 7
+                }
+              },
+              "silu": {
+                "signal_grad": 1.1471535302013472e-16,
+                "gradcheck": 2.027926437886407e-11,
+                "train_r2": -1.5543122344752192e-15,
+                "test_r2": -5.8481268198518066e-05,
+                "iterations": 5,
+                "loss": 0.5462347478861675,
+                "optimizer": {
+                  "success": true,
+                  "status": 0,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "nit": 5,
+                  "nfev": 7
+                }
+              },
+              "hinge": {
+                "signal_grad": 0.08072329962679423,
+                "gradcheck": 1.7866694235202374e-11,
+                "train_r2": 0.9958311838222351,
+                "test_r2": 0.9863679512897008,
+                "iterations": 130,
+                "loss": 0.0023255548349566143,
+                "optimizer": {
+                  "success": false,
+                  "status": 1,
+                  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                  "nit": 130,
+                  "nfev": 148
+                }
+              },
+              "swi": {
+                "signal_grad": 0.3260192200579223,
+                "gradcheck": 6.719104439500967e-12,
+                "train_r2": 0.9995322532008846,
+                "test_r2": 0.9929707559035621,
+                "iterations": 130,
+                "loss": 0.0002934061336698585,
+                "optimizer": {
+                  "success": false,
+                  "status": 1,
+                  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                  "nit": 130,
+                  "nfev": 140
+                }
+              }
+            }
+          },
+          "three_index": {
+            "raw_linear_leakage": 0.07078862483582422,
+            "controlled_linear_leakage": 1.3839077706472958e-16,
+            "architectures": {
+              "relu": {
+                "signal_grad": 1.3985582701456163e-16,
+                "gradcheck": 1.8710978946789858e-11,
+                "train_r2": -2.731148640577885e-14,
+                "test_r2": -4.362973967109163e-05,
+                "iterations": 5,
+                "loss": 0.459034236273792,
+                "optimizer": {
+                  "success": true,
+                  "status": 0,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "nit": 5,
+                  "nfev": 7
+                }
+              },
+              "silu": {
+                "signal_grad": 1.41380098996646e-16,
+                "gradcheck": 1.1104076859391743e-11,
+                "train_r2": -3.197442310920451e-14,
+                "test_r2": -4.3630111760561974e-05,
+                "iterations": 5,
+                "loss": 0.45903423627379336,
+                "optimizer": {
+                  "success": true,
+                  "status": 0,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "nit": 5,
+                  "nfev": 7
+                }
+              },
+              "hinge": {
+                "signal_grad": 0.0648228208104843,
+                "gradcheck": 7.510560749712791e-12,
+                "train_r2": 0.9682130237312914,
+                "test_r2": 0.9278339214156922,
+                "iterations": 130,
+                "loss": 0.014649508435650367,
+                "optimizer": {
+                  "success": false,
+                  "status": 1,
+                  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                  "nit": 130,
+                  "nfev": 139
+                }
+              },
+              "swi": {
+                "signal_grad": 0.08445158730198295,
+                "gradcheck": 2.931144910123251e-11,
+                "train_r2": 0.9990534343534444,
+                "test_r2": 0.9925932516542515,
+                "iterations": 130,
+                "loss": 0.0004798807590966326,
+                "optimizer": {
+                  "success": false,
+                  "status": 1,
+                  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                  "nit": 130,
+                  "nfev": 143
+                }
+              },
+              "cubic": {
+                "signal_grad": 0.42064002149928603,
+                "gradcheck": 2.7938512614511524e-11,
+                "train_r2": 0.9999987334427082,
+                "test_r2": 0.9940319991192156,
+                "iterations": 130,
+                "loss": 2.1024056001088255e-05,
+                "optimizer": {
+                  "success": false,
+                  "status": 1,
+                  "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                  "nit": 130,
+                  "nfev": 142
+                }
+              }
+            }
+          }
+        },
+        "boolean_parity9_deg3_max_corr": 0.0,
+        "csq_lower_bound_d64_k9_tau001": 2754058.4511
+      },
+      "partial_anchor": {
+        "silu_constants": {
+          "c2": 0.3508454443245549,
+          "c31": 0.8673303703856723,
+          "D_sigma": -0.18520596258799227
+        },
+        "curvature_check": {
+          "alpha": 0.7,
+          "finite_diff": -1.473550858658411,
+          "theory": -1.4735508661631302,
+          "abs_err": 7.504719290452044e-09,
+          "leading_hit_time_theory": 3.1252196932835803
+        },
+        "partial_anchor": {
+          "hit_fraction": 1.0,
+          "median_hit": 3.16,
+          "median_final_z": 0.9624461748621804,
+          "median_parent_alignment": 0.7
+        },
+        "orthogonal_frozen": {
+          "hit_fraction": 0.0,
+          "median_hit": "Infinity",
+          "median_final_z": 0.0010000219219162272,
+          "median_parent_alignment": 0.0
+        },
+        "random_joint": {
+          "hit_fraction": 0.0,
+          "median_hit": "Infinity",
+          "median_final_z": 0.0008527670761720601,
+          "median_parent_alignment": -0.012577654566646586
+        },
+        "empirical_pass": true
+      }
+    },
+    "SHORTCUT-CAP-03": {
+      "cases": {
+        "3A": {
+          "baseline_instability": 0.004082009663399468,
+          "arm_meta": {
+            "pooled": {
+              "lambda": 0.0,
+              "rho_bar": 0.9384545454545455,
+              "variance": 0.11730406611570247,
+              "C_env": 0.1193030661157023,
+              "eta_w_ceiling": 0.315033799273356,
+              "gradcheck": null
+            },
+            "balanced": {
+              "lambda": 0.0,
+              "rho_bar": 0.0,
+              "variance": 0.998001,
+              "C_env": 1.0,
+              "eta_w_ceiling": 0.5,
+              "gradcheck": null
+            },
+            "balanced+agreement": {
+              "lambda": 0.25,
+              "rho_bar": 0.0,
+              "variance": 0.998001,
+              "C_env": 1.24950025,
+              "eta_w_ceiling": 0.4001599839615878,
+              "gradcheck": 5.386813217711506e-11
+            }
+          },
+          "arms": {
+            "pooled": {
+              "train_mse": 0.09818134435166449,
+              "shift_mse": 3.6794955630207076,
+              "cos": 0.03160402493094923,
+              "alignment": 0.0012763504831546665,
+              "a": 0.9477729801305452,
+              "norm": 0.040385694098879134,
+              "backtracks": 0,
+              "evaluations": 160,
+              "min_step_scale": 1.0,
+              "trajectory": [
+                {
+                  "step": 1,
+                  "a": 0.7396,
+                  "norm": 0.0401,
+                  "alignment": 0.0034,
+                  "cos": 0.085
+                },
+                {
+                  "step": 10,
+                  "a": 0.9478,
+                  "norm": 0.0399,
+                  "alignment": 0.0035,
+                  "cos": 0.0872
+                },
+                {
+                  "step": 30,
+                  "a": 0.9478,
+                  "norm": 0.0396,
+                  "alignment": 0.0033,
+                  "cos": 0.0826
+                },
+                {
+                  "step": 50,
+                  "a": 0.9478,
+                  "norm": 0.0396,
+                  "alignment": 0.0028,
+                  "cos": 0.0708
+                },
+                {
+                  "step": 80,
+                  "a": 0.9478,
+                  "norm": 0.0404,
+                  "alignment": 0.0013,
+                  "cos": 0.0316
+                }
+              ]
+            },
+            "balanced": {
+              "train_mse": 9.233639987408268e-05,
+              "shift_mse": 0.00017709448560880562,
+              "cos": 0.999976040737008,
+              "alignment": 0.997481002356185,
+              "a": 0.00414651140947537,
+              "norm": 0.997504901838464,
+              "backtracks": 0,
+              "evaluations": 160,
+              "min_step_scale": 1.0,
+              "trajectory": [
+                {
+                  "step": 1,
+                  "a": 0.0679,
+                  "norm": 0.0399,
+                  "alignment": 0.003,
+                  "cos": 0.0754
+                },
+                {
+                  "step": 10,
+                  "a": 0.0945,
+                  "norm": 0.0421,
+                  "alignment": 0.0016,
+                  "cos": 0.0377
+                },
+                {
+                  "step": 30,
+                  "a": 0.1056,
+                  "norm": 0.2911,
+                  "alignment": 0.2507,
+                  "cos": 0.8611
+                },
+                {
+                  "step": 50,
+                  "a": 0.0351,
+                  "norm": 0.9717,
+                  "alignment": 0.9705,
+                  "cos": 0.9988
+                },
+                {
+                  "step": 80,
+                  "a": 0.0041,
+                  "norm": 0.9975,
+                  "alignment": 0.9975,
+                  "cos": 1.0
+                }
+              ]
+            },
+            "balanced+agreement": {
+              "train_mse": 9.1180270744853e-05,
+              "shift_mse": 0.00016756204187125763,
+              "cos": 0.9999762798585681,
+              "alignment": 0.9976277085251466,
+              "a": 0.003956161939928097,
+              "norm": 0.9976513729568126,
+              "backtracks": 0,
+              "evaluations": 160,
+              "min_step_scale": 1.0,
+              "trajectory": [
+                {
+                  "step": 1,
+                  "a": 0.0679,
+                  "norm": 0.0398,
+                  "alignment": 0.003,
+                  "cos": 0.0747
+                },
+                {
+                  "step": 10,
+                  "a": 0.0946,
+                  "norm": 0.0452,
+                  "alignment": 0.0055,
+                  "cos": 0.1213
+                },
+                {
+                  "step": 30,
+                  "a": 0.1321,
+                  "norm": 0.717,
+                  "alignment": 0.6798,
+                  "cos": 0.9482
+                },
+                {
+                  "step": 50,
+                  "a": 0.0115,
+                  "norm": 0.993,
+                  "alignment": 0.9928,
+                  "cos": 0.9999
+                },
+                {
+                  "step": 80,
+                  "a": 0.004,
+                  "norm": 0.9977,
+                  "alignment": 0.9976,
+                  "cos": 1.0
+                }
+              ]
+            }
+          },
+          "primary_pass": true
+        },
+        "3B": {
+          "baseline_instability": 0.012792605524434026,
+          "arm_meta": {
+            "pooled": {
+              "lambda": 0.0,
+              "rho_bar": 0.9225,
+              "variance": 0.005256250000000001,
+              "C_env": 0.14899375000000004,
+              "eta_w_ceiling": 0.3190123378021645,
+              "gradcheck": null
+            },
+            "balanced": {
+              "lambda": 0.0,
+              "rho_bar": 0.9225,
+              "variance": 0.005256250000000001,
+              "C_env": 0.14899375000000004,
+              "eta_w_ceiling": 0.3190123378021645,
+              "gradcheck": null
+            },
+            "balanced+agreement": {
+              "lambda": 152.1997621878716,
+              "rho_bar": 0.9225,
+              "variance": 0.005256250000000001,
+              "C_env": 0.9489937500000004,
+              "eta_w_ceiling": 0.21120773865154419,
+              "gradcheck": 7.641132171443132e-11
+            }
+          },
+          "arms": {
+            "pooled": {
+              "train_mse": 0.14440891503840458,
+              "shift_mse": 3.770438963635719,
+              "cos": 0.92630437324533,
+              "alignment": 0.08675243215199743,
+              "a": 0.91842422385946,
+              "norm": 0.09365434802823848,
+              "backtracks": 0,
+              "evaluations": 160,
+              "min_step_scale": 1.0,
+              "trajectory": [
+                {
+                  "step": 1,
+                  "a": 0.7618,
+                  "norm": 0.0403,
+                  "alignment": 0.0098,
+                  "cos": 0.2433
+                },
+                {
+                  "step": 10,
+                  "a": 0.9249,
+                  "norm": 0.0405,
+                  "alignment": 0.0127,
+                  "cos": 0.3134
+                },
+                {
+                  "step": 30,
+                  "a": 0.9247,
+                  "norm": 0.0429,
+                  "alignment": 0.0214,
+                  "cos": 0.4983
+                },
+                {
+                  "step": 50,
+                  "a": 0.9239,
+                  "norm": 0.0518,
+                  "alignment": 0.0371,
+                  "cos": 0.7156
+                },
+                {
+                  "step": 80,
+                  "a": 0.9184,
+                  "norm": 0.0937,
+                  "alignment": 0.0868,
+                  "cos": 0.9263
+                }
+              ]
+            },
+            "balanced": {
+              "train_mse": 0.14440891503840458,
+              "shift_mse": 3.770438963635719,
+              "cos": 0.92630437324533,
+              "alignment": 0.08675243215199743,
+              "a": 0.91842422385946,
+              "norm": 0.09365434802823848,
+              "backtracks": 0,
+              "evaluations": 160,
+              "min_step_scale": 1.0,
+              "trajectory": [
+                {
+                  "step": 1,
+                  "a": 0.7618,
+                  "norm": 0.0403,
+                  "alignment": 0.0098,
+                  "cos": 0.2433
+                },
+                {
+                  "step": 10,
+                  "a": 0.9249,
+                  "norm": 0.0405,
+                  "alignment": 0.0127,
+                  "cos": 0.3134
+                },
+                {
+                  "step": 30,
+                  "a": 0.9247,
+                  "norm": 0.0429,
+                  "alignment": 0.0214,
+                  "cos": 0.4983
+                },
+                {
+                  "step": 50,
+                  "a": 0.9239,
+                  "norm": 0.0518,
+                  "alignment": 0.0371,
+                  "cos": 0.7156
+                },
+                {
+                  "step": 80,
+                  "a": 0.9184,
+                  "norm": 0.0937,
+                  "alignment": 0.0868,
+                  "cos": 0.9263
+                }
+              ]
+            },
+            "balanced+agreement": {
+              "train_mse": 4.194603162019396e-05,
+              "shift_mse": 0.00013230476617141085,
+              "cos": 0.9999903255473181,
+              "alignment": 0.9976976947013299,
+              "a": 0.004989690473784499,
+              "norm": 0.9977073469738486,
+              "backtracks": 0,
+              "evaluations": 160,
+              "min_step_scale": 1.0,
+              "trajectory": [
+                {
+                  "step": 1,
+                  "a": 0.7618,
+                  "norm": 0.0394,
+                  "alignment": 0.0115,
+                  "cos": 0.2929
+                },
+                {
+                  "step": 10,
+                  "a": 0.9197,
+                  "norm": 0.1266,
+                  "alignment": 0.0981,
+                  "cos": 0.7754
+                },
+                {
+                  "step": 30,
+                  "a": 0.422,
+                  "norm": 0.7774,
+                  "alignment": 0.7484,
+                  "cos": 0.9627
+                },
+                {
+                  "step": 50,
+                  "a": 0.1136,
+                  "norm": 0.9431,
+                  "alignment": 0.942,
+                  "cos": 0.9988
+                },
+                {
+                  "step": 80,
+                  "a": 0.005,
+                  "norm": 0.9977,
+                  "alignment": 0.9977,
+                  "cos": 1.0
+                }
+              ]
+            }
+          },
+          "identical_arm_error": 0.0,
+          "shift_mse_ratio_agr_over_bal": 3.5090016692335845e-05,
+          "primary_pass": true
+        }
+      },
+      "scalar_ode": {
+        "dts": [
+          0.004,
+          0.002,
+          0.001
+        ],
+        "errors": [
+          5.105799114540899e-05,
+          2.5515213041837903e-05,
+          1.2754165324313504e-05
+        ],
+        "refinement_pass": true
+      }
+    },
+    "NEURAL-DISTILL-04": {
+      "teacher_orthonorm_err": 4.440892098500626e-16,
+      "dgps": {
+        "signal": {
+          "num_candidates": 11,
+          "candidate_names": [
+            "spectral-only/network",
+            "spectral-neural/network",
+            "spectral-neural/hinge",
+            "spectral-neural/binding",
+            "spectral-neural/distilled",
+            "random-only/network",
+            "random-neural/network",
+            "random-neural/hinge",
+            "random-neural/binding",
+            "random-neural/distilled",
+            "baseline-trap"
+          ],
+          "empirical_cov_eig_min_max": [
+            0.45279438625790347,
+            1.6489760619491802
+          ],
+          "whitening_identity_err": 3.3306690738754696e-15,
+          "bad_baseline_b2_corr": 0.7347081522776879,
+          "audited_baseline_b2_corr": 0.00011903240190975314,
+          "fold_instability": 0.010861786473399504,
+          "gradchecks": {
+            "random_ridge_binding": 2.0966814395784183e-10
+          },
+          "diagnostics": {
+            "spectral-only": {
+              "cos_w": 0.9925904427869057,
+              "factor_alignment": 0.9923228085299802,
+              "threshold": 0.3007386869308826,
+              "iterations": 0
+            },
+            "spectral-neural": {
+              "cos_w": 0.9999336088953735,
+              "factor_alignment": 0.9999357714539447,
+              "neural_threshold": 0.40237704534485186,
+              "refined_threshold": 0.4023834641065202,
+              "sweep_score": 6706.754867391582,
+              "iterations": 20,
+              "optimizer": {
+                "success": true,
+                "status": 0,
+                "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                "nit": 20,
+                "nfev": 23
+              }
+            },
+            "random-only": {
+              "cos_w": 0.01602000466345712,
+              "factor_alignment": 0.12208790347464672,
+              "threshold": 0.29593226853629573,
+              "iterations": 0
+            },
+            "random-neural": {
+              "cos_w": 0.9999342520655324,
+              "factor_alignment": 0.9999357846165626,
+              "neural_threshold": 0.40234913859859905,
+              "refined_threshold": 0.4023491413512455,
+              "sweep_score": 6706.748575752155,
+              "iterations": 37,
+              "optimizer": {
+                "success": true,
+                "status": 0,
+                "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                "nit": 37,
+                "nfev": 53
+              }
+            }
+          },
+          "dense_diagnostics": null,
+          "shift_centered_r2": {
+            "spectral-only/network": 0.8806571274402444,
+            "spectral-neural/network": 0.9997736806588516,
+            "spectral-neural/hinge": 0.44763504943091725,
+            "spectral-neural/binding": 0.5490504645400356,
+            "spectral-neural/distilled": 0.9997736227537085,
+            "random-only/network": -0.7162353477562702,
+            "random-neural/network": 0.9997746796791318,
+            "random-neural/hinge": 0.4476419368768393,
+            "random-neural/binding": 0.5490515119140553,
+            "random-neural/distilled": 0.9997746247450751,
+            "baseline-trap": -0.09321007052276165
+          },
+          "gates": {
+            "spectral-only/network": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "spectral-neural/network": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "spectral-neural/hinge": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "spectral-neural/binding": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "spectral-neural/distilled": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "random-only/network": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "random-neural/network": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "random-neural/hinge": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "random-neural/binding": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "random-neural/distilled": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "baseline-trap": {
+              "I_IV": [
+                false,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            }
+          },
+          "certs": {
+            "conf_env0": {
+              "spectral-only/network": {
+                "novelty": [
+                  0.9878088861503633,
+                  0.9964378704875322
+                ],
+                "concordance": [
+                  0.8907274493955272,
+                  0.9201844155205607
+                ],
+                "utility": [
+                  0.8247489678469679,
+                  0.8613834145564091
+                ]
+              },
+              "spectral-neural/network": {
+                "novelty": [
+                  0.9880242363722419,
+                  0.9965548661344205
+                ],
+                "concordance": [
+                  0.9335932263169303,
+                  0.9565098453314184
+                ],
+                "utility": [
+                  0.8846830393491378,
+                  0.9149155944104347
+                ]
+              },
+              "spectral-neural/hinge": {
+                "novelty": [
+                  0.5265308294843675,
+                  0.576622254540371
+                ],
+                "concordance": [
+                  0.6334911841536823,
+                  0.6812919773021411
+                ],
+                "utility": [
+                  0.588271798076001,
+                  0.6373339413273478
+                ]
+              },
+              "spectral-neural/binding": {
+                "novelty": [
+                  0.983602070384608,
+                  0.9939958792209883
+                ],
+                "concordance": [
+                  0.7853578156785694,
+                  0.8252406463778372
+                ],
+                "utility": [
+                  0.71064450431663,
+                  0.755207671400358
+                ]
+              },
+              "spectral-neural/distilled": {
+                "novelty": [
+                  0.9880242363722419,
+                  0.9965548661344205
+                ],
+                "concordance": [
+                  0.9335932263169303,
+                  0.9565098453314184
+                ],
+                "utility": [
+                  0.8846830393491378,
+                  0.9149155944104347
+                ]
+              },
+              "random-only/network": {
+                "novelty": [
+                  0.9893296508635143,
+                  0.9972432447894406
+                ],
+                "concordance": [
+                  0.4618511791951341,
+                  0.5121941728170791
+                ],
+                "utility": [
+                  0.3308231148154117,
+                  0.37901733384184516
+                ]
+              },
+              "random-neural/network": {
+                "novelty": [
+                  0.9880242363722419,
+                  0.9965548661344205
+                ],
+                "concordance": [
+                  0.9335932263169303,
+                  0.9565098453314184
+                ],
+                "utility": [
+                  0.8845054950239207,
+                  0.9147603961678773
+                ]
+              },
+              "random-neural/hinge": {
+                "novelty": [
+                  0.5265308294843675,
+                  0.576622254540371
+                ],
+                "concordance": [
+                  0.6355212628234151,
+                  0.6832549159508323
+                ],
+                "utility": [
+                  0.5837283782402668,
+                  0.6328930654999665
+                ]
+              },
+              "random-neural/binding": {
+                "novelty": [
+                  0.983602070384608,
+                  0.9939958792209883
+                ],
+                "concordance": [
+                  0.7853578156785694,
+                  0.8252406463778372
+                ],
+                "utility": [
+                  0.71064450431663,
+                  0.755207671400358
+                ]
+              },
+              "random-neural/distilled": {
+                "novelty": [
+                  0.9880242363722419,
+                  0.9965548661344205
+                ],
+                "concordance": [
+                  0.9335932263169303,
+                  0.9565098453314184
+                ],
+                "utility": [
+                  0.8845054950239207,
+                  0.9147603961678773
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.46583978661596,
+                  0.5161916109058199
+                ],
+                "utility": [
+                  0.4791467410455619,
+                  0.529504808304354
+                ]
+              }
+            },
+            "conf_env1": {
+              "spectral-only/network": {
+                "novelty": [
+                  0.9848468398757483,
+                  0.994746055884459
+                ],
+                "concordance": [
+                  0.8862815246630823,
+                  0.9163117910268606
+                ],
+                "utility": [
+                  0.8214388928336532,
+                  0.8583712812839277
+                ]
+              },
+              "spectral-neural/network": {
+                "novelty": [
+                  0.9891103739037072,
+                  0.9971302601337964
+                ],
+                "concordance": [
+                  0.9356059814294564,
+                  0.9581570881787618
+                ],
+                "utility": [
+                  0.8878810806939129,
+                  0.9177069147474562
+                ]
+              },
+              "spectral-neural/hinge": {
+                "novelty": [
+                  0.5394170726006347,
+                  0.5893579033762645
+                ],
+                "concordance": [
+                  0.6343369931034126,
+                  0.6821099255874519
+                ],
+                "utility": [
+                  0.584401339358972,
+                  0.6335511111764529
+                ]
+              },
+              "spectral-neural/binding": {
+                "novelty": [
+                  0.9827788748867416,
+                  0.993489005360385
+                ],
+                "concordance": [
+                  0.7772405796054045,
+                  0.8177186628268849
+                ],
+                "utility": [
+                  0.7014278558972002,
+                  0.7464557773116081
+                ]
+              },
+              "spectral-neural/distilled": {
+                "novelty": [
+                  0.9891103739037072,
+                  0.9971302601337964
+                ],
+                "concordance": [
+                  0.9356059814294564,
+                  0.9581570881787618
+                ],
+                "utility": [
+                  0.8878810806939129,
+                  0.9177069147474562
+                ]
+              },
+              "random-only/network": {
+                "novelty": [
+                  0.988891815542472,
+                  0.9970165409160844
+                ],
+                "concordance": [
+                  0.46318053651191116,
+                  0.5135268306663565
+                ],
+                "utility": [
+                  0.3242722258801082,
+                  0.3722581625656165
+                ]
+              },
+              "random-neural/network": {
+                "novelty": [
+                  0.988891815542472,
+                  0.9970165409160844
+                ],
+                "concordance": [
+                  0.9356059814294564,
+                  0.9581570881787618
+                ],
+                "utility": [
+                  0.8878810806939129,
+                  0.9177069147474562
+                ]
+              },
+              "random-neural/hinge": {
+                "novelty": [
+                  0.5392496105559428,
+                  0.589192613589951
+                ],
+                "concordance": [
+                  0.6480505772753462,
+                  0.6953492046789387
+                ],
+                "utility": [
+                  0.5832236888552833,
+                  0.6323994997817736
+                ]
+              },
+              "random-neural/binding": {
+                "novelty": [
+                  0.9827788748867416,
+                  0.993489005360385
+                ],
+                "concordance": [
+                  0.7772405796054045,
+                  0.8177186628268849
+                ],
+                "utility": [
+                  0.7014278558972002,
+                  0.7464557773116081
+                ]
+              },
+              "random-neural/distilled": {
+                "novelty": [
+                  0.988891815542472,
+                  0.9970165409160844
+                ],
+                "concordance": [
+                  0.9356059814294564,
+                  0.9581570881787618
+                ],
+                "utility": [
+                  0.8878810806939129,
+                  0.9177069147474562
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.4733227537498108,
+                  0.5236824791667387
+                ],
+                "utility": [
+                  0.46600601344896,
+                  0.5163581359697317
+                ]
+              }
+            },
+            "deploy_env2": {
+              "spectral-only/network": {
+                "novelty": [
+                  0.9869530485899993,
+                  0.9959642128753331
+                ],
+                "concordance": [
+                  0.8790078931609622,
+                  0.9099429661136182
+                ],
+                "utility": [
+                  0.8163915855247903,
+                  0.8537688965516781
+                ]
+              },
+              "spectral-neural/network": {
+                "novelty": [
+                  0.990887512983911,
+                  0.99801068070065
+                ],
+                "concordance": [
+                  0.9317665910438973,
+                  0.9550091980137113
+                ],
+                "utility": [
+                  0.8839729394793088,
+                  0.9142947238546191
+                ]
+              },
+              "spectral-neural/hinge": {
+                "novelty": [
+                  0.5305455130333372,
+                  0.5805936154351765
+                ],
+                "concordance": [
+                  0.6492367286712615,
+                  0.6964923127045204
+                ],
+                "utility": [
+                  0.588103484167704,
+                  0.6371695035530965
+                ]
+              },
+              "spectral-neural/binding": {
+                "novelty": [
+                  0.9861052929330367,
+                  0.9954823176577416
+                ],
+                "concordance": [
+                  0.770858799573813,
+                  0.8117887095444971
+                ],
+                "utility": [
+                  0.6947784853520071,
+                  0.7401278633919579
+                ]
+              },
+              "spectral-neural/distilled": {
+                "novelty": [
+                  0.990887512983911,
+                  0.99801068070065
+                ],
+                "concordance": [
+                  0.9317665910438973,
+                  0.9550091980137113
+                ],
+                "utility": [
+                  0.8839729394793088,
+                  0.9142947238546191
+                ]
+              },
+              "random-only/network": {
+                "novelty": [
+                  0.98674039130802,
+                  0.9958444709487799
+                ],
+                "concordance": [
+                  0.47482002442742993,
+                  0.5251799755725702
+                ],
+                "utility": [
+                  0.3311507934310665,
+                  0.37935515827768845
+                ]
+              },
+              "random-neural/network": {
+                "novelty": [
+                  0.9906622346609668,
+                  0.9979038391378094
+                ],
+                "concordance": [
+                  0.9319491237357183,
+                  0.9551593940591733
+                ],
+                "utility": [
+                  0.8837954466795219,
+                  0.9141394739839439
+                ]
+              },
+              "random-neural/hinge": {
+                "novelty": [
+                  0.5305455130333372,
+                  0.5805936154351765
+                ],
+                "concordance": [
+                  0.6436463122356235,
+                  0.6911019341986899
+                ],
+                "utility": [
+                  0.5854108709947446,
+                  0.6345380897139277
+                ]
+              },
+              "random-neural/binding": {
+                "novelty": [
+                  0.9863165278112578,
+                  0.9956035086192657
+                ],
+                "concordance": [
+                  0.770858799573813,
+                  0.8117887095444971
+                ],
+                "utility": [
+                  0.6947784853520071,
+                  0.7401278633919579
+                ]
+              },
+              "random-neural/distilled": {
+                "novelty": [
+                  0.9906622346609668,
+                  0.9979038391378094
+                ],
+                "concordance": [
+                  0.9319491237357183,
+                  0.9551593940591733
+                ],
+                "utility": [
+                  0.8837954466795219,
+                  0.9141394739839439
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.47448727810278163,
+                  0.5248472181008736
+                ],
+                "utility": [
+                  0.480644889591954,
+                  0.531001426837808
+                ]
+              }
+            }
+          },
+          "num_all_gate_confirmations": 9,
+          "verdicts": {
+            "spectral-neural_primary_pass": true,
+            "random-neural_primary_pass": true,
+            "random_init_r2_gain": 1.716010027435402,
+            "random_init_gain_pass": true
+          }
+        },
+        "null": {
+          "num_candidates": 13,
+          "candidate_names": [
+            "spectral-only/network",
+            "spectral-neural/network",
+            "spectral-neural/hinge",
+            "spectral-neural/binding",
+            "spectral-neural/distilled",
+            "random-only/network",
+            "random-neural/network",
+            "random-neural/hinge",
+            "random-neural/binding",
+            "random-neural/distilled",
+            "dense-Q/full",
+            "dense-Q/rank2",
+            "baseline-trap"
+          ],
+          "empirical_cov_eig_min_max": [
+            0.45028660951249,
+            1.645437791111555
+          ],
+          "whitening_identity_err": 2.886579864025407e-15,
+          "bad_baseline_b2_corr": 0.9936975292373659,
+          "audited_baseline_b2_corr": 8.114104696457492e-05,
+          "fold_instability": 0.002936614533207058,
+          "gradchecks": {
+            "random_ridge_binding": 2.1950143092031027e-11
+          },
+          "diagnostics": {
+            "spectral-only": {
+              "cos_w": 0.22087468155917095,
+              "factor_alignment": 0.10297032876188734,
+              "threshold": 0.2964464644862827,
+              "iterations": 0
+            },
+            "spectral-neural": {
+              "cos_w": 0.14499655055711064,
+              "factor_alignment": 0.15601463425628675,
+              "neural_threshold": 2.015106820782634,
+              "refined_threshold": 2.0289129725083446,
+              "sweep_score": 2.010941931149967,
+              "iterations": 100,
+              "optimizer": {
+                "success": false,
+                "status": 1,
+                "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                "nit": 100,
+                "nfev": 112
+              }
+            },
+            "random-only": {
+              "cos_w": 0.09067449720325471,
+              "factor_alignment": 0.16430752496306644,
+              "threshold": 0.30015408660483334,
+              "iterations": 0
+            },
+            "random-neural": {
+              "cos_w": 0.10413515722638421,
+              "factor_alignment": 0.1399703939875464,
+              "neural_threshold": 2.0698145825726293,
+              "refined_threshold": 2.0696645491378765,
+              "sweep_score": 1.4791780756498052,
+              "iterations": 100,
+              "optimizer": {
+                "success": false,
+                "status": 1,
+                "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+                "nit": 100,
+                "nfev": 116
+              }
+            }
+          },
+          "dense_diagnostics": {
+            "iterations": 10,
+            "rank2_energy_fraction": 0.18911438656521012,
+            "optimizer": {
+              "success": true,
+              "status": 0,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "nit": 10,
+              "nfev": 12
+            }
+          },
+          "shift_centered_r2": {},
+          "gates": {
+            "spectral-only/network": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "spectral-neural/network": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "spectral-neural/hinge": {
+              "I_IV": [
+                false,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "spectral-neural/binding": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "spectral-neural/distilled": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "random-only/network": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "random-neural/network": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "random-neural/hinge": {
+              "I_IV": [
+                false,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "random-neural/binding": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "random-neural/distilled": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "dense-Q/full": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "dense-Q/rank2": {
+              "I_IV": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "baseline-trap": {
+              "I_IV": [
+                false,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            }
+          },
+          "certs": {
+            "conf_env0": {
+              "spectral-only/network": {
+                "novelty": [
+                  0.9409310502678556,
+                  0.9624810313122563
+                ],
+                "concordance": [
+                  0.4898051487158651,
+                  0.540142522012602
+                ],
+                "utility": [
+                  0.22861643856893055,
+                  0.2722563248238072
+                ]
+              },
+              "spectral-neural/network": {
+                "novelty": [
+                  0.6009039840482027,
+                  0.6496581295194871
+                ],
+                "concordance": [
+                  0.47116042795372565,
+                  0.5215190302880313
+                ],
+                "utility": [
+                  0.44806964078445466,
+                  0.49835730422374724
+                ]
+              },
+              "spectral-neural/hinge": {
+                "novelty": [
+                  0.027800041818151447,
+                  0.04682859776140113
+                ],
+                "concordance": [
+                  0.48280928053039973,
+                  0.5331628105656671
+                ],
+                "utility": [
+                  0.4804784174934927,
+                  0.5308351470386208
+                ]
+              },
+              "spectral-neural/binding": {
+                "novelty": [
+                  0.5870936639774847,
+                  0.6361828136338312
+                ],
+                "concordance": [
+                  0.47016259028901514,
+                  0.5205203565653622
+                ],
+                "utility": [
+                  0.4512227517446213,
+                  0.5015264791359144
+                ]
+              },
+              "spectral-neural/distilled": {
+                "novelty": [
+                  0.5975337253902133,
+                  0.6463733554715783
+                ],
+                "concordance": [
+                  0.47116042795372565,
+                  0.5215190302880313
+                ],
+                "utility": [
+                  0.4485674332617108,
+                  0.49885776740727356
+                ]
+              },
+              "random-only/network": {
+                "novelty": [
+                  0.9880242363722419,
+                  0.9965548661344205
+                ],
+                "concordance": [
+                  0.4758183302836956,
+                  0.5261781811053112
+                ],
+                "utility": [
+                  0.09894475480898506,
+                  0.13107079060123566
+                ]
+              },
+              "random-neural/network": {
+                "novelty": [
+                  0.5685993445021441,
+                  0.6180744437617223
+                ],
+                "concordance": [
+                  0.479479643434638,
+                  0.529837409710985
+                ],
+                "utility": [
+                  0.4580302715512686,
+                  0.5083617868846564
+                ]
+              },
+              "random-neural/hinge": {
+                "novelty": [
+                  0.023165680003543788,
+                  0.040816443762448404
+                ],
+                "concordance": [
+                  0.46667094866136816,
+                  0.517024208345429
+                ],
+                "utility": [
+                  0.47731597717613966,
+                  0.5276753012959612
+                ]
+              },
+              "random-neural/binding": {
+                "novelty": [
+                  0.5570165672713067,
+                  0.6066973487889584
+                ],
+                "concordance": [
+                  0.476483923256698,
+                  0.526843595724886
+                ],
+                "utility": [
+                  0.4570337558564811,
+                  0.5073617912190418
+                ]
+              },
+              "random-neural/distilled": {
+                "novelty": [
+                  0.5675915935579826,
+                  0.6170856841761456
+                ],
+                "concordance": [
+                  0.479479643434638,
+                  0.529837409710985
+                ],
+                "utility": [
+                  0.4580302715512686,
+                  0.5083617868846564
+                ]
+              },
+              "dense-Q/full": {
+                "novelty": [
+                  0.8676939731266121,
+                  0.8999612694521746
+                ],
+                "concordance": [
+                  0.4709941147086559,
+                  0.5213525916351515
+                ],
+                "utility": [
+                  0.4179175456637999,
+                  0.46794855924561185
+                ]
+              },
+              "dense-Q/rank2": {
+                "novelty": [
+                  0.6203070300005464,
+                  0.6685215152353977
+                ],
+                "concordance": [
+                  0.4856403488227929,
+                  0.5359885245181204
+                ],
+                "utility": [
+                  0.46351290373314225,
+                  0.513859967237274
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.4829757916545712,
+                  0.533329051338632
+                ],
+                "utility": [
+                  0.47631752083326145,
+                  0.5266772462501894
+                ]
+              }
+            },
+            "conf_env1": {
+              "spectral-only/network": {
+                "novelty": [
+                  0.9483267517510932,
+                  0.9683940932044814
+                ],
+                "concordance": [
+                  0.47215836595039007,
+                  0.5225176036794423
+                ],
+                "utility": [
+                  0.22554778644808937,
+                  0.269002718263699
+                ]
+              },
+              "spectral-neural/network": {
+                "novelty": [
+                  0.6079855349126406,
+                  0.6565521463108768
+                ],
+                "concordance": [
+                  0.4696637090826971,
+                  0.5200209820783122
+                ],
+                "utility": [
+                  0.4520526855980109,
+                  0.502360304730411
+                ]
+              },
+              "spectral-neural/hinge": {
+                "novelty": [
+                  0.032341430125836165,
+                  0.05260130371719472
+                ],
+                "concordance": [
+                  0.46251583553880754,
+                  0.5128605240559105
+                ],
+                "utility": [
+                  0.47631752083326145,
+                  0.5266772462501894
+                ]
+              },
+              "spectral-neural/binding": {
+                "novelty": [
+                  0.5934910279164671,
+                  0.6424300133026238
+                ],
+                "concordance": [
+                  0.47016259028901514,
+                  0.5205203565653622
+                ],
+                "utility": [
+                  0.4557052246267735,
+                  0.5060283073068753
+                ]
+              },
+              "spectral-neural/distilled": {
+                "novelty": [
+                  0.605118536125773,
+                  0.6537623678852283
+                ],
+                "concordance": [
+                  0.4696637090826971,
+                  0.5200209820783122
+                ],
+                "utility": [
+                  0.45221868075587834,
+                  0.5025270614624885
+                ]
+              },
+              "random-only/network": {
+                "novelty": [
+                  0.9854742180627497,
+                  0.995116067507703
+                ],
+                "concordance": [
+                  0.479479643434638,
+                  0.529837409710985
+                ],
+                "utility": [
+                  0.0934829633794236,
+                  0.12488653608051845
+                ]
+              },
+              "random-neural/network": {
+                "novelty": [
+                  0.5845695871322606,
+                  0.6337156151003389
+                ],
+                "concordance": [
+                  0.46617224307004945,
+                  0.5165246582456007
+                ],
+                "utility": [
+                  0.4498950029892543,
+                  0.5001922127812509
+                ]
+              },
+              "random-neural/hinge": {
+                "novelty": [
+                  0.02750868506321748,
+                  0.04645453757490773
+                ],
+                "concordance": [
+                  0.4675021804042801,
+                  0.5178567360886142
+                ],
+                "utility": [
+                  0.4668371894343331,
+                  0.5171907194696005
+                ]
+              },
+              "random-neural/binding": {
+                "novelty": [
+                  0.57011116935501,
+                  0.6195573846669817
+                ],
+                "concordance": [
+                  0.4683334818392416,
+                  0.5186891941407193
+                ],
+                "utility": [
+                  0.4538787860625435,
+                  0.5041944750617469
+                ]
+              },
+              "random-neural/distilled": {
+                "novelty": [
+                  0.583391915656016,
+                  0.6325640246827432
+                ],
+                "concordance": [
+                  0.4663384754791794,
+                  0.516691177733475
+                ],
+                "utility": [
+                  0.45022692339703957,
+                  0.5005257961501934
+                ]
+              },
+              "dense-Q/full": {
+                "novelty": [
+                  0.8728148547417072,
+                  0.9044899744285354
+                ],
+                "concordance": [
+                  0.47382181889468883,
+                  0.5241816697163046
+                ],
+                "utility": [
+                  0.4260262259296238,
+                  0.4761447197653658
+                ]
+              },
+              "dense-Q/rank2": {
+                "novelty": [
+                  0.6252065476729644,
+                  0.6732717914874092
+                ],
+                "concordance": [
+                  0.47265737257194196,
+                  0.5230168527521307
+                ],
+                "utility": [
+                  0.45553917079028156,
+                  0.505861609251081
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.4824762666454443,
+                  0.5328303206562233
+                ],
+                "utility": [
+                  0.47265737257194196,
+                  0.5230168527521307
+                ]
+              }
+            },
+            "deploy_env2": {
+              "spectral-only/network": {
+                "novelty": [
+                  0.9472132161930114,
+                  0.9675113335735764
+                ],
+                "concordance": [
+                  0.46301435708486616,
+                  0.5133602581974193
+                ],
+                "utility": [
+                  0.2223193216069339,
+                  0.26557617504642134
+                ]
+              },
+              "spectral-neural/network": {
+                "novelty": [
+                  0.6032638958410607,
+                  0.6519567404361921
+                ],
+                "concordance": [
+                  0.4724910342445609,
+                  0.522850439181419
+                ],
+                "utility": [
+                  0.4538787860625435,
+                  0.5041944750617469
+                ]
+              },
+              "spectral-neural/hinge": {
+                "novelty": [
+                  0.030431414275062664,
+                  0.050186026129028796
+                ],
+                "concordance": [
+                  0.46667094866136816,
+                  0.517024208345429
+                ],
+                "utility": [
+                  0.4688322961503508,
+                  0.5191886355222696
+                ]
+              },
+              "spectral-neural/binding": {
+                "novelty": [
+                  0.5874302586628672,
+                  0.6365117223209722
+                ],
+                "concordance": [
+                  0.47282371368616904,
+                  0.5231832635360079
+                ],
+                "utility": [
+                  0.4576980884857899,
+                  0.508028466162968
+                ]
+              },
+              "spectral-neural/distilled": {
+                "novelty": [
+                  0.6000613044415397,
+                  0.6488370509784307
+                ],
+                "concordance": [
+                  0.4729900575872302,
+                  0.5233496715330617
+                ],
+                "utility": [
+                  0.4547089435060758,
+                  0.5050280770754129
+                ]
+              },
+              "random-only/network": {
+                "novelty": [
+                  0.98674039130802,
+                  0.9958444709487799
+                ],
+                "concordance": [
+                  0.46949742092166297,
+                  0.5198545183416103
+                ],
+                "utility": [
+                  0.09551002557146465,
+                  0.12718514525829294
+                ]
+              },
+              "random-neural/network": {
+                "novelty": [
+                  0.5891134128458403,
+                  0.6381560849600358
+                ],
+                "concordance": [
+                  0.47432090912060343,
+                  0.5246808351848814
+                ],
+                "utility": [
+                  0.4560373406785379,
+                  0.5063616950399872
+                ]
+              },
+              "random-neural/hinge": {
+                "novelty": [
+                  0.02707205098276882,
+                  0.045893048427111886
+                ],
+                "concordance": [
+                  0.47049519169564624,
+                  0.5208532589544383
+                ],
+                "utility": [
+                  0.4803119481823148,
+                  0.5306688644521199
+                ]
+              },
+              "random-neural/binding": {
+                "novelty": [
+                  0.5756565708874573,
+                  0.6249927905271022
+                ],
+                "concordance": [
+                  0.47432090912060343,
+                  0.5246808351848814
+                ],
+                "utility": [
+                  0.45719983482585846,
+                  0.5075284641428336
+                ]
+              },
+              "random-neural/distilled": {
+                "novelty": [
+                  0.5886084349361094,
+                  0.637662807830297
+                ],
+                "concordance": [
+                  0.47432090912060343,
+                  0.5246808351848814
+                ],
+                "utility": [
+                  0.4560373406785379,
+                  0.5063616950399872
+                ]
+              },
+              "dense-Q/full": {
+                "novelty": [
+                  0.8657539387685473,
+                  0.8982411117231539
+                ],
+                "concordance": [
+                  0.4804784174934927,
+                  0.5308351470386208
+                ],
+                "utility": [
+                  0.42933784429337024,
+                  0.47948813864630757
+                ]
+              },
+              "dense-Q/rank2": {
+                "novelty": [
+                  0.6182804262179582,
+                  0.6665551006070235
+                ],
+                "concordance": [
+                  0.4778152429700301,
+                  0.5281742911962289
+                ],
+                "utility": [
+                  0.4580302715512686,
+                  0.5083617868846564
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.4834753417543996,
+                  0.5338277569299508
+                ],
+                "utility": [
+                  0.4706614965795933,
+                  0.521019705968377
+                ]
+              }
+            }
+          },
+          "num_all_gate_confirmations": 0,
+          "verdicts": {
+            "null_control_pass": true
+          }
+        },
+        "dense": {
+          "num_candidates": 3,
+          "candidate_names": [
+            "dense-Q/full",
+            "dense-Q/rank2",
+            "baseline-trap"
+          ],
+          "empirical_cov_eig_min_max": [
+            0.44890234526190603,
+            1.6501349097081175
+          ],
+          "whitening_identity_err": 2.1094237467877974e-15,
+          "bad_baseline_b2_corr": 0.811471732866339,
+          "audited_baseline_b2_corr": -0.0001635816244828648,
+          "fold_instability": 0.020147184609756796,
+          "gradchecks": {
+            "dense_quadratic": 4.492114458187757e-10
+          },
+          "diagnostics": {},
+          "dense_diagnostics": {
+            "iterations": 13,
+            "rank2_energy_fraction": 0.06680509242503965,
+            "optimizer": {
+              "success": true,
+              "status": 0,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "nit": 13,
+              "nfev": 14
+            }
+          },
+          "shift_centered_r2": {
+            "dense-Q/full": 0.9974076522560659,
+            "dense-Q/rank2": 0.047834846929445396,
+            "baseline-trap": -0.16154551964314945
+          },
+          "gates": {
+            "dense-Q/full": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "all": true
+            },
+            "dense-Q/rank2": {
+              "I_IV": [
+                true,
+                true,
+                true,
+                false
+              ],
+              "all": false
+            },
+            "baseline-trap": {
+              "I_IV": [
+                false,
+                false,
+                true,
+                false
+              ],
+              "all": false
+            }
+          },
+          "certs": {
+            "conf_env0": {
+              "dense-Q/full": {
+                "novelty": [
+                  0.9875941110023663,
+                  0.9963202880619487
+                ],
+                "concordance": [
+                  0.9352397491091158,
+                  0.9578578673767609
+                ],
+                "utility": [
+                  0.8829081742707867,
+                  0.9133630326611516
+                ]
+              },
+              "dense-Q/rank2": {
+                "novelty": [
+                  0.9490699974783341,
+                  0.968981706608787
+                ],
+                "concordance": [
+                  0.5439396292198655,
+                  0.5938196460566172
+                ],
+                "utility": [
+                  0.5078171474591857,
+                  0.5580677272356598
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.4819767667258394,
+                  0.5323315648839274
+                ],
+                "utility": [
+                  0.48464105623613885,
+                  0.5349913057259087
+                ]
+              }
+            },
+            "conf_env1": {
+              "dense-Q/full": {
+                "novelty": [
+                  0.988891815542472,
+                  0.9970165409160844
+                ],
+                "concordance": [
+                  0.9396430747530222,
+                  0.9614399456058833
+                ],
+                "utility": [
+                  0.8839729394793088,
+                  0.9142947238546191
+                ]
+              },
+              "dense-Q/rank2": {
+                "novelty": [
+                  0.943881715333039,
+                  0.9648539060243886
+                ],
+                "concordance": [
+                  0.5352313778002014,
+                  0.5852248022975557
+                ],
+                "utility": [
+                  0.5019763518921836,
+                  0.5522622068727574
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.4789802940316233,
+                  0.5293385034204069
+                ],
+                "utility": [
+                  0.47082780425060433,
+                  0.5211861501952739
+                ]
+              }
+            },
+            "deploy_env2": {
+              "dense-Q/full": {
+                "novelty": [
+                  0.9899921022467657,
+                  0.9975774730194765
+                ],
+                "concordance": [
+                  0.9335932263169303,
+                  0.9565098453314184
+                ],
+                "utility": [
+                  0.8774140254789569,
+                  0.9085421428725654
+                ]
+              },
+              "dense-Q/rank2": {
+                "novelty": [
+                  0.9477697867131611,
+                  0.9679529115999337
+                ],
+                "concordance": [
+                  0.5292071036881596,
+                  0.5792700099845234
+                ],
+                "utility": [
+                  0.49497192292458736,
+                  0.5452910564939244
+                ]
+              },
+              "baseline-trap": {
+                "novelty": [
+                  0.0,
+                  0.0016492197986800114
+                ],
+                "concordance": [
+                  0.47365546105960593,
+                  0.524015275653233
+                ],
+                "utility": [
+                  0.49063831794234836,
+                  0.5409731122581126
+                ]
+              }
+            }
+          },
+          "num_all_gate_confirmations": 1,
+          "verdicts": {
+            "dense_obstruction_pass": true,
+            "full_minus_low": 0.9495728053266205
+          }
+        }
+      }
+    },
+    "REL-NEURAL-05": {
+      "signal": {
+        "gradcheck": 1.8656201583588938e-10,
+        "effective_tensor_error": 0.009800792114728424,
+        "iterations": 120,
+        "pre_optimizer": {
+          "success": false,
+          "status": 1,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "nit": 120,
+          "nfev": 130
+        },
+        "post_optimizer": {
+          "success": false,
+          "status": 1,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "nit": 70,
+          "nfev": 78
+        },
+        "shift_metrics": {
+          "shift_response_var": 2.035036448494831,
+          "pre_pool_clean_mse": 0.0001916748910607688,
+          "distilled_clean_mse": 5.1984559848168796e-05,
+          "post_pool_response_mse": 2.0425407762052417,
+          "theory_post_pool_floor": 2.01
+        },
+        "gates": {
+          "pre-pooling neural": {
+            "I_IV": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "all": true
+          },
+          "attribution": {
+            "I_IV": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "all": true
+          },
+          "temporal": {
+            "I_IV": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "all": true
+          },
+          "distilled joint": {
+            "I_IV": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "all": true
+          },
+          "post-pooling MLP": {
+            "I_IV": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "all": false
+          }
+        },
+        "certs": {
+          "L5_6": {
+            "pre-pooling neural": {
+              "novelty": [
+                0.9904406496342603,
+                0.9982329824738663
+              ],
+              "concordance": [
+                0.967617762823777,
+                0.9843633910094418
+              ],
+              "utility": [
+                0.9378400773907499,
+                0.9618604237731991
+              ]
+            },
+            "attribution": {
+              "novelty": [
+                0.9861551367735575,
+                0.9961432038936688
+              ],
+              "concordance": [
+                0.7278332014746984,
+                0.7755098785524643
+              ],
+              "utility": [
+                0.6272213634511675,
+                0.6797344308455954
+              ]
+            },
+            "temporal": {
+              "novelty": [
+                0.9877304247208335,
+                0.9969594069919983
+              ],
+              "concordance": [
+                0.709936664359428,
+                0.7586794584163723
+              ],
+              "utility": [
+                0.6117978692122732,
+                0.6648216208421798
+              ]
+            },
+            "distilled joint": {
+              "novelty": [
+                0.9912821500486735,
+                0.9985858912006533
+              ],
+              "concordance": [
+                0.9671493945868219,
+                0.9840336873848907
+              ],
+              "utility": [
+                0.9376176826675396,
+                0.9616836992905422
+              ]
+            },
+            "post-pooling MLP": {
+              "novelty": [
+                0.9175725512087634,
+                0.9454081430957033
+              ],
+              "concordance": [
+                0.47620458733861104,
+                0.5313795000109094
+              ],
+              "utility": [
+                0.46702465870139154,
+                0.5221979540157424
+              ]
+            }
+          },
+          "L6_7": {
+            "pre-pooling neural": {
+              "novelty": [
+                0.9924330785432226,
+                0.9990267469445747
+              ],
+              "concordance": [
+                0.9685564410604197,
+                0.9850208378130105
+              ],
+              "utility": [
+                0.9380625260102179,
+                0.9620370940998055
+              ]
+            },
+            "attribution": {
+              "novelty": [
+                0.9872018203681995,
+                0.9966909259948931
+              ],
+              "concordance": [
+                0.7356660786274509,
+                0.7828450858412964
+              ],
+              "utility": [
+                0.6365708923291002,
+                0.6887463438964616
+              ]
+            },
+            "temporal": {
+              "novelty": [
+                0.9872018203681995,
+                0.9966909259948931
+              ],
+              "concordance": [
+                0.7128132227086796,
+                0.7613911484162733
+              ],
+              "utility": [
+                0.6160567288974361,
+                0.6689451620476805
+              ]
+            },
+            "distilled joint": {
+              "novelty": [
+                0.9927271353554391,
+                0.9991304756106993
+              ],
+              "concordance": [
+                0.9687915273962046,
+                0.9851847786567514
+              ],
+              "utility": [
+                0.9400670413609834,
+                0.9636246371462283
+              ]
+            },
+            "post-pooling MLP": {
+              "novelty": [
+                0.9077744092022727,
+                0.937245074083739
+              ],
+              "concordance": [
+                0.48119757970324434,
+                0.5363655699252877
+              ],
+              "utility": [
+                0.47201259668787393,
+                0.5271890783277293
+              ]
+            }
+          },
+          "L8_9_shift": {
+            "pre-pooling neural": {
+              "novelty": [
+                0.9921417607793804,
+                0.9989202113649365
+              ],
+              "concordance": [
+                0.9683215235915114,
+                0.9848567264367419
+              ],
+              "utility": [
+                0.9431944782799369,
+                0.9660847996282618
+              ]
+            },
+            "attribution": {
+              "novelty": [
+                0.9893412919854362,
+                0.9977392021454172
+              ],
+              "concordance": [
+                0.7270092664495247,
+                0.7747371726672566
+              ],
+              "utility": [
+                0.6207237207702176,
+                0.6734588940731314
+              ]
+            },
+            "temporal": {
+              "novelty": [
+                0.9869388867106711,
+                0.996555285993228
+              ],
+              "concordance": [
+                0.7202159216452046,
+                0.768358226908248
+              ],
+              "utility": [
+                0.622753677153739,
+                0.6754205564760438
+              ]
+            },
+            "distilled joint": {
+              "novelty": [
+                0.9898880521333882,
+                0.9979890862548634
+              ],
+              "concordance": [
+                0.9690267848275276,
+                0.9853485467043795
+              ],
+              "utility": [
+                0.9440902300297405,
+                0.9667854933291231
+              ]
+            },
+            "post-pooling MLP": {
+              "novelty": [
+                0.9147353169311719,
+                0.9430566053984251
+              ],
+              "concordance": [
+                0.4780017480943723,
+                0.5331748016799414
+              ],
+              "utility": [
+                0.46702465870139154,
+                0.5221979540157424
+              ]
+            }
+          }
+        },
+        "num_confirmed": 4
+      },
+      "null": {
+        "gradcheck": 2.392641640369675e-11,
+        "effective_tensor_error": 0.009263245806563458,
+        "iterations": 120,
+        "pre_optimizer": {
+          "success": false,
+          "status": 1,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "nit": 120,
+          "nfev": 131
+        },
+        "post_optimizer": {
+          "success": false,
+          "status": 1,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "nit": 70,
+          "nfev": 80
+        },
+        "shift_metrics": {
+          "shift_response_var": 0.01001980683367718,
+          "pre_pool_clean_mse": 0.00016864066305485675,
+          "distilled_clean_mse": 8.318446763619104e-05,
+          "post_pool_response_mse": 0.01003500903000934,
+          "theory_post_pool_floor": 0.01
+        },
+        "gates": {
+          "pre-pooling neural": {
+            "I_IV": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "all": false
+          },
+          "attribution": {
+            "I_IV": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "all": false
+          },
+          "temporal": {
+            "I_IV": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "all": false
+          },
+          "distilled joint": {
+            "I_IV": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "all": false
+          },
+          "post-pooling MLP": {
+            "I_IV": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "all": false
+          }
+        },
+        "certs": {
+          "L5_6": {
+            "pre-pooling neural": {
+              "novelty": [
+                0.5336901386547616,
+                0.5884535743488675
+              ],
+              "concordance": [
+                0.47400854099323414,
+                0.5291847589441949
+              ],
+              "utility": [
+                0.45167907836094795,
+                0.5068080228238446
+              ]
+            },
+            "attribution": {
+              "novelty": [
+                0.1973248198123126,
+                0.2430505662764541
+              ],
+              "concordance": [
+                0.46702465870139154,
+                0.5221979540157424
+              ],
+              "utility": [
+                0.4576547738516833,
+                0.5128072018600225
+              ]
+            },
+            "temporal": {
+              "novelty": [
+                0.26811516925303513,
+                0.31835291185565784
+              ],
+              "concordance": [
+                0.4774026549506409,
+                0.5325764073492049
+              ],
+              "utility": [
+                0.4654290987327073,
+                0.5206002140545218
+              ]
+            },
+            "distilled joint": {
+              "novelty": [
+                0.3856176484693704,
+                0.439948370756794
+              ],
+              "concordance": [
+                0.4790003245801837,
+                0.5341720376504895
+              ],
+              "utility": [
+                0.464631424253275,
+                0.5198012385706104
+              ]
+            },
+            "post-pooling MLP": {
+              "novelty": [
+                0.08664202756734944,
+                0.12022732990611797
+              ],
+              "concordance": [
+                0.4700170918651876,
+                0.5251929582289878
+              ],
+              "utility": [
+                0.4604447874442373,
+                0.5156054630954472
+              ]
+            }
+          },
+          "L6_7": {
+            "pre-pooling neural": {
+              "novelty": [
+                0.5409267596165884,
+                0.5955867992625744
+              ],
+              "concordance": [
+                0.4750066779527589,
+                0.5301824344451103
+              ],
+              "utility": [
+                0.457256270882208,
+                0.5124073798563056
+              ]
+            },
+            "attribution": {
+              "novelty": [
+                0.18887830481595103,
+                0.2339340761058523
+              ],
+              "concordance": [
+                0.4851939521278471,
+                0.5403524472859513
+              ],
+              "utility": [
+                0.4750066779527589,
+                0.5301824344451103
+              ]
+            },
+            "temporal": {
+              "novelty": [
+                0.2525678832860861,
+                0.30196731724322196
+              ],
+              "concordance": [
+                0.4694185261193069,
+                0.5245940364988155
+              ],
+              "utility": [
+                0.45924896174354657,
+                0.5144063138666716
+              ]
+            },
+            "distilled joint": {
+              "novelty": [
+                0.3836415727514815,
+                0.437932823573925
+              ],
+              "concordance": [
+                0.4750066779527589,
+                0.5301824344451103
+              ],
+              "utility": [
+                0.45924896174354657,
+                0.5144063138666716
+              ]
+            },
+            "post-pooling MLP": {
+              "novelty": [
+                0.09536703128195045,
+                0.13026235745667744
+              ],
+              "concordance": [
+                0.4704161576706584,
+                0.5255922174076753
+              ],
+              "utility": [
+                0.46323566318087017,
+                0.5184028622102307
+              ]
+            }
+          },
+          "L8_9_shift": {
+            "pre-pooling neural": {
+              "novelty": [
+                0.5431391163745625,
+                0.5977652285649491
+              ],
+              "concordance": [
+                0.47241175039046507,
+                0.5275882496095351
+              ],
+              "utility": [
+                0.4524756087512708,
+                0.507608142360821
+              ]
+            },
+            "attribution": {
+              "novelty": [
+                0.18945371363597946,
+                0.2345561444492277
+              ],
+              "concordance": [
+                0.46283691387535025,
+                0.5180032865357497
+              ],
+              "utility": [
+                0.45307305280214766,
+                0.5082081857575235
+              ]
+            },
+            "temporal": {
+              "novelty": [
+                0.26364142053852063,
+                0.3136459551106969
+              ],
+              "concordance": [
+                0.48119757970324434,
+                0.5363655699252877
+              ],
+              "utility": [
+                0.4706156971657831,
+                0.5257918404046603
+              ]
+            },
+            "distilled joint": {
+              "novelty": [
+                0.3838391595743097,
+                0.4381343990368792
+              ],
+              "concordance": [
+                0.466426290744427,
+                0.5215988344985347
+              ],
+              "utility": [
+                0.45068351451723687,
+                0.5058077742631235
+              ]
+            },
+            "post-pooling MLP": {
+              "novelty": [
+                0.09611143321131418,
+                0.13111455790226817
+              ],
+              "concordance": [
+                0.4708152410558053,
+                0.525991459006766
+              ],
+              "utility": [
+                0.46363443007471244,
+                0.5188024202967558
+              ]
+            }
+          }
+        },
+        "num_confirmed": 0
+      }
+    }
+  }
+}

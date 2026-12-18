@@ -1,0 +1,202 @@
+{
+  "metadata": {
+    "dataset": "PhysioNet EEGMMIDB v1.0.0 (Discovery dev subjects S001-S010, runs R04/R08/R12; S011-S109 untouched)",
+    "channels": 64,
+    "fs_hz": 160.0,
+    "elapsed_seconds": 9.0,
+    "prereg_sha256": "b0a2fc052a46ac1d1173f8aa6de2edba260edf9eb4d56b647c0ad5971481135d",
+    "script_sha256": "78e6249c0ff4def7e5a687d69a6d26389905a6bac82174aafdff2ad0549c45a7"
+  },
+  "montage_fault_audit": {
+    "target_priced_k5m2": {
+      "del_0": {
+        "total_patterns": 1,
+        "exact_recoverable_count": 1,
+        "exact_recoverable_frac": 1.0,
+        "max_clean_err_when_recoverable": 1.1368683772161603e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.249999999999996,
+        "worst_noise_var_when_recoverable_uV2": 6.249999999999996,
+        "mean_rel_mse_all_patterns": 0.011611410663539419,
+        "worst_rel_mse_all_patterns": 0.011611410663539419
+      },
+      "del_1": {
+        "total_patterns": 16,
+        "exact_recoverable_count": 16,
+        "exact_recoverable_frac": 1.0,
+        "max_clean_err_when_recoverable": 4.192202140984591e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.982421875,
+        "worst_noise_var_when_recoverable_uV2": 7.714843750000004,
+        "mean_rel_mse_all_patterns": 0.012972122850672951,
+        "worst_rel_mse_all_patterns": 0.015199276085965765
+      },
+      "del_2": {
+        "total_patterns": 120,
+        "exact_recoverable_count": 120,
+        "exact_recoverable_frac": 1.0,
+        "max_clean_err_when_recoverable": 1.6964207816272392e-12,
+        "mean_noise_var_when_recoverable_uV2": 7.946259469696969,
+        "worst_noise_var_when_recoverable_uV2": 10.937500000000005,
+        "mean_rel_mse_all_patterns": 0.014762765110670484,
+        "worst_rel_mse_all_patterns": 0.023092580015303708
+      },
+      "vertex_failure_neg_ctrl": {
+        "support_electrodes_tested": 10,
+        "exact_surviving_count": 0
+      }
+    },
+    "star_plus_flanks": {
+      "del_0": {
+        "total_patterns": 1,
+        "exact_recoverable_count": 1,
+        "exact_recoverable_frac": 1.0,
+        "max_clean_err_when_recoverable": 1.4210854715202004e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.25,
+        "worst_noise_var_when_recoverable_uV2": 6.25,
+        "mean_rel_mse_all_patterns": 0.01161141066353942,
+        "worst_rel_mse_all_patterns": 0.01161141066353942
+      },
+      "del_1": {
+        "total_patterns": 16,
+        "exact_recoverable_count": 8,
+        "exact_recoverable_frac": 0.5,
+        "max_clean_err_when_recoverable": 2.2737367544323206e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.25,
+        "worst_noise_var_when_recoverable_uV2": 6.250000000000003,
+        "mean_rel_mse_all_patterns": 0.02704820371115997,
+        "worst_rel_mse_all_patterns": 0.06508736046647118
+      },
+      "del_2": {
+        "total_patterns": 120,
+        "exact_recoverable_count": 28,
+        "exact_recoverable_frac": 0.23333333333333334,
+        "max_clean_err_when_recoverable": 3.126388037344441e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.25,
+        "worst_noise_var_when_recoverable_uV2": 6.25000000000001,
+        "mean_rel_mse_all_patterns": 0.048261244441722854,
+        "worst_rel_mse_all_patterns": 0.2168831267122238
+      },
+      "vertex_failure_neg_ctrl": {
+        "support_electrodes_tested": 10,
+        "exact_surviving_count": 0
+      }
+    },
+    "longitudinal_chain": {
+      "del_0": {
+        "total_patterns": 1,
+        "exact_recoverable_count": 1,
+        "exact_recoverable_frac": 1.0,
+        "max_clean_err_when_recoverable": 3.979039320256561e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.25,
+        "worst_noise_var_when_recoverable_uV2": 6.25,
+        "mean_rel_mse_all_patterns": 0.01161141066353943,
+        "worst_rel_mse_all_patterns": 0.01161141066353943
+      },
+      "del_1": {
+        "total_patterns": 16,
+        "exact_recoverable_count": 8,
+        "exact_recoverable_frac": 0.5,
+        "max_clean_err_when_recoverable": 3.694822225952521e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.250000000000002,
+        "worst_noise_var_when_recoverable_uV2": 6.250000000000008,
+        "mean_rel_mse_all_patterns": 0.048604820195651335,
+        "worst_rel_mse_all_patterns": 0.20261468230496055
+      },
+      "del_2": {
+        "total_patterns": 120,
+        "exact_recoverable_count": 28,
+        "exact_recoverable_frac": 0.23333333333333334,
+        "max_clean_err_when_recoverable": 3.410605131648481e-13,
+        "mean_noise_var_when_recoverable_uV2": 6.250000000000002,
+        "worst_noise_var_when_recoverable_uV2": 6.250000000000011,
+        "mean_rel_mse_all_patterns": 0.08994919451014506,
+        "worst_rel_mse_all_patterns": 0.38680727739944604
+      },
+      "vertex_failure_neg_ctrl": {
+        "support_electrodes_tested": 10,
+        "exact_surviving_count": 0
+      }
+    },
+    "uniform_global_16": {
+      "del_0": {
+        "total_patterns": 1,
+        "exact_recoverable_count": 1,
+        "exact_recoverable_frac": 1.0,
+        "max_clean_err_when_recoverable": 7.105427357601002e-14,
+        "mean_noise_var_when_recoverable_uV2": 23.43750000000001,
+        "worst_noise_var_when_recoverable_uV2": 23.43750000000001,
+        "mean_rel_mse_all_patterns": 0.043542789988272865,
+        "worst_rel_mse_all_patterns": 0.043542789988272865
+      },
+      "del_1": {
+        "total_patterns": 16,
+        "exact_recoverable_count": 8,
+        "exact_recoverable_frac": 0.5,
+        "max_clean_err_when_recoverable": 8.526512829121202e-14,
+        "mean_noise_var_when_recoverable_uV2": 23.437500000000007,
+        "worst_noise_var_when_recoverable_uV2": 23.437500000000007,
+        "mean_rel_mse_all_patterns": 0.07611050740818615,
+        "worst_rel_mse_all_patterns": 0.3898217254882944
+      },
+      "del_2": {
+        "total_patterns": 120,
+        "exact_recoverable_count": 28,
+        "exact_recoverable_frac": 0.23333333333333334,
+        "max_clean_err_when_recoverable": 8.526512829121202e-14,
+        "mean_noise_var_when_recoverable_uV2": 23.437500000000007,
+        "worst_noise_var_when_recoverable_uV2": 23.437500000000007,
+        "mean_rel_mse_all_patterns": 0.12151407198961542,
+        "worst_rel_mse_all_patterns": 0.5453757948604622
+      },
+      "vertex_failure_neg_ctrl": {
+        "support_electrodes_tested": 10,
+        "exact_surviving_count": 0
+      }
+    }
+  },
+  "subject_task_informativeness": {
+    "per_subject": {
+      "S001": {
+        "loro_acc": 0.6222,
+        "n_epochs": 45
+      },
+      "S002": {
+        "loro_acc": 0.8667,
+        "n_epochs": 45
+      },
+      "S003": {
+        "loro_acc": 0.5111,
+        "n_epochs": 45
+      },
+      "S004": {
+        "loro_acc": 0.4889,
+        "n_epochs": 45
+      },
+      "S005": {
+        "loro_acc": 0.6222,
+        "n_epochs": 45
+      },
+      "S006": {
+        "loro_acc": 0.5111,
+        "n_epochs": 45
+      },
+      "S007": {
+        "loro_acc": 1.0,
+        "n_epochs": 45
+      },
+      "S008": {
+        "loro_acc": 0.5556,
+        "n_epochs": 45
+      },
+      "S009": {
+        "loro_acc": 0.6,
+        "n_epochs": 45
+      },
+      "S010": {
+        "loro_acc": 0.7111,
+        "n_epochs": 45
+      }
+    },
+    "mean_acc": 0.64889,
+    "median_acc": 0.6111
+  }
+}

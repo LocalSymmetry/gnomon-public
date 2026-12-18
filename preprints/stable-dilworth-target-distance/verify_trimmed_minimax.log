@@ -1,0 +1,5 @@
+n_vectors        = 243
+trimmed_midrange = 172/243 (0.707819)
+sample_median    = 212/243 (0.872428)
+reduction_pct    = 18.87%
+OK: 1-trimmed midrange matches exact conflict-cover LP optimum 172/243.

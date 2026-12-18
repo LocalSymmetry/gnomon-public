@@ -1,0 +1,13 @@
+$ elan run leanprover/lean4:v4.36.0 lean Recovery.lean
+'IWSP.Family.le_fold_min_iff' does not depend on any axioms
+'IWSP.Family.fold_max_le_iff' does not depend on any axioms
+'IWSP.Family.maxMin_bounds' does not depend on any axioms
+'IWSP.decode_bounds' does not depend on any axioms
+'IWSP.AtMost.union' does not depend on any axioms
+'IWSP.unique_of_deletion' does not depend on any axioms
+'IWSP.two_error_unique' does not depend on any axioms
+'IWSP.decode_exact_of_fits' does not depend on any axioms
+'IWSP.make_common_reading' does not depend on any axioms
+'IWSP.deletion_iff_unique' does not depend on any axioms
+'IWSP.four_iff_two' does not depend on any axioms
+EXIT=0
