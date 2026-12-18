@@ -1,0 +1,57 @@
+=== Five.lean (EXIT=0) ===
+'Witness.domain' does not depend on any axioms
+'Witness.checkFive' does not depend on any axioms
+'Witness.noSix' depends on axioms: [propext, Quot.sound]
+
+=== Count.lean (EXIT=0) ===
+
+
+=== IntegerIncidence.lean (EXIT=0) ===
+'Gnomon.IntegerIncidence.strict_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.IntegerIncidence.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.IntegerIncidence.degree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.IntegerIncidence.threshold' does not depend on any axioms
+'Gnomon.IntegerIncidence.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.IntegerIncidence.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.IntegerIncidence.example_slack' does not depend on any axioms
+'Gnomon.IntegerIncidence.slice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.IntegerIncidence.slice_threshold' does not depend on any axioms
+'Gnomon.IntegerIncidence.by_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== FilteredMinors.lean (EXIT=0) ===
+'Gnomon.Minors.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Koala7078_Bridge511To4099Cert.lean (EXIT=0) ===
+'Koala7078Bridge.twoSlopes_7078_universal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koala7078Bridge.twoSlopes_7078_sharp_at_3497' does not depend on any axioms
+'Koala7078Bridge.twoSlopes_7084_universal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koala7078Bridge.twoSlopes_7084_sharp_at_3589' does not depend on any axioms
+'Koala7078Bridge.twoSlopes_6978_universal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koala7078Bridge.twoSlopes_6978_sharp_at_1941' does not depend on any axioms
+'Koala7078Bridge.band78d_7078_h4050_exact_wide_25_of_25' does not depend on any axioms
+'Koala7078Bridge.band78d_7078_h4050_exact_helper_5_of_5' does not depend on any axioms
+'Koala7078Bridge.band78d_7078_h4050_rebal80_all_30_and_copies_fit' depends on axioms: [propext]
+'Koala7078Bridge.scaled_row4_7078_milestones_and_ceiling' does not depend on any axioms
+'Koala7078Bridge.box5_anchor70_o1_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koala7078Bridge.box5_m400_7078_crosses_2825' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koala7078Bridge.box5_m1000_7078_reaches_3052' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Koala7078Bridge.higher_jet_dp_witness_crossings_arithmetic' depends on axioms: [propext]
+'Koala7078Bridge.koala7078_bridge_511_4099_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== LeanCerts_L_gct_199.lean (EXIT=0) ===
+'Gnomon.Lgct199.Certs.cert_branch3_no_common_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.Lgct199.Certs.cert_branch2b_no_common_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.Lgct199.Certs.cert_branch1ci_inv16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.Lgct199.Certs.cert_branch1cii_O1_par0_inv' depends on axioms: [propext]
+'Gnomon.Lgct199.Certs.cert_branch1cii_O4_par0_inv' depends on axioms: [propext]
+'Gnomon.Lgct199.Certs.cert_branch1cii_O4_par1_inv' depends on axioms: [propext]
+
+=== LeanCerts_L_gct_199_Extra.lean (EXIT=0) ===
+'Gnomon.Lgct199.Extra.right_inv_row_injective' depends on axioms: [propext, Quot.sound]
+'Gnomon.Lgct199.Extra.cert_witness_L4_sharp_dim4' depends on axioms: [propext]
+'Gnomon.Lgct199.Extra.cert_counterexample_LQC_needs_M4' depends on axioms: [propext]
+'Gnomon.Lgct199.Extra.cert_branch1a_M4_5760' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.Lgct199.Extra.cert_branch1cii_partA_root_killed' does not depend on any axioms
+'Gnomon.Lgct199.Extra.cert_branch2b_basis_w12' depends on axioms: [propext]
+'Gnomon.Lgct199.Extra.cert_branch1cii_dr_adj_0' depends on axioms: [propext]
+'Gnomon.Lgct199.Extra.cert_branch1cii_dr_adj_7' depends on axioms: [propext]
