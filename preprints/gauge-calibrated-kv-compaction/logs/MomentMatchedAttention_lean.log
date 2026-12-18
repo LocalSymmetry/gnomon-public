@@ -1,0 +1,22 @@
+=== Lean v4.33.0 + Mathlib Axiom Audit: Vor.Gnomon.MomentMatchedAttention (EXIT=0) ===
+'Vor.Gnomon.MomentMatchedAttention.crossCov_finrank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_virtual_slot_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_anchor_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_anchor_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_weightedMean_key' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_weightedMean_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_crossCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_gauge_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_diagonal_scale_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,77 @@
+=== Lean v4.33.0 + Mathlib Axiom Audit: Vor.Gnomon.All (EXIT=0) ===
+'Vor.Gnomon.EquivariantNullspace.equivariant_iff_residual_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.residual_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.residual_invariance_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.mse_pythagorean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.blue_orthogonality_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.blue_orthogonality_barrier_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.mse_converse_improvement_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.EquivariantNullspace.mse_converse_improvement_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.GraphCutContrast.mem_range_adjoint_iff_ortho_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.GraphCutContrast.incidence_adjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.GraphCutContrast.incidence_eq_zero_iff_const_on_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.GraphCutContrast.range_transpose_zero_sum_on_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.GraphCutContrast.range_transpose_zero_sum_on_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.GraphCutContrast.mem_range_transpose_iff_zero_on_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.GraphCutContrast.mem_range_transpose_iff_zero_sum_on_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.GraphCutContrast.mem_range_transpose_iff_zero_sum_on_clopen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.GraphCutContrast.cycle_zero_cortical_leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.GraphCutContrast.equivariant_graph_corrector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.erasure_survival_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.erasure_survival_recoverable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.erasure_survival_of_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.deletion_decrement_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.deletion_decrement_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.deletion_decrement_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.suppSize_incidence_ge_of_cut_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.suppSize_incidence_indicator_eq_cutSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.TargetErasureDistance.targetErasureDist_incidence_eq_minCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.crossCov_finrank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_virtual_slot_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_anchor_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_anchor_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_weightedMean_key' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_weightedMean_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_simplex_crossCov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_gauge_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vor.Gnomon.MomentMatchedAttention.mma_diagonal_scale_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

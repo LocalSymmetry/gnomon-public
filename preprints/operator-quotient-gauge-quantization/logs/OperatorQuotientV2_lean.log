@@ -1,0 +1,31 @@
+=== Lean v4.33.0 + Mathlib Verification Log: OperatorQuotientV2.lean ===
+OperatorQuotientV2.lean EXIT=0
+'Gnomon.OperatorQuantV2.asymmetric_pa_kronecker_complete_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Gnomon.OperatorQuantV2.asymmetric_pa_kronecker_gptq_2d_exact_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Gnomon.OperatorQuantV2.schur_pivots_sum_ge_det_gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.gl_comp_risk_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.exists_gmd_ortho_2x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.gl_row_vs_comp_am_gm_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.spd_ridge_balanced_metric_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.deltanet_erase_write_energy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.deltanet_state_frobenius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.deltanet_cubic_horizon_sensitivity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Gnomon.OperatorQuantV2.deltanet_softplus_decay_jacobian_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Gnomon.OperatorQuantV2.mode_constrained_scale_refit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.rmsnorm_fanout_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.swiglu_perm_diag_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuantV2.shared_scalar_block_swiglu_gl_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Gnomon.OperatorQuantV2.single_deletion_attention_delta_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Gnomon.OperatorQuantV2.coupled_eb_gqa_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
