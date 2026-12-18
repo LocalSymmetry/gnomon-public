@@ -1,0 +1,10 @@
+Pending modules 0 []
+21:55:23 OMAStatements\S_opg_switching_reconstruction_conjecture.lean
+OMAStatements\S_opg_switching_reconstruction_conjecture.lean:44:8: warning: declaration uses `sorry`
+
+21:55:39 OMAReductions\R_opg_switching_reconstruction_conjecture_R3.lean
+
+21:55:56 opg-switching-reconstruction-conjecture.R3.H2.R1.lean
+'OMA.R_opg_switching_reconstruction_conjecture_R3_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Accepted narrow import substitutions 4.33.1 2fe3ea626616c70fbd0beb8e80491fb775fb826b15af14e3ad107415d0e18832

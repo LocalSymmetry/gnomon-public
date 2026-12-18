@@ -1,0 +1,18 @@
+Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+'Gnomon.SwitchWalsh.imbalance_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.imbalance_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.imbalance_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.imbalance_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.kernel_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.kernel_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.collision_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.parents_in_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.uniform_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.invariant_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.layer_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.layer_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.layer_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.collision_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.collision_four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.SwitchWalsh.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+1E0F3CF1992B49DB1D0038BDECFCFF4E6FFE8A01C03BAE8DD269F4CDD9D21EAF

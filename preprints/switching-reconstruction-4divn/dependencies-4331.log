@@ -1,0 +1,37 @@
+Pending modules 14 ['Mathlib\\Combinatorics\\SimpleGraph\\Init.lean', 'Mathlib\\Data\\Sym\\Sym2\\Init.lean', 'Mathlib\\Data\\Sym\\Sym2.lean', 'Mathlib\\Combinatorics\\SimpleGraph\\Basic.lean', 'Mathlib\\Combinatorics\\SimpleGraph\\Dart.lean', 'Mathlib\\Data\\FunLike\\Fintype.lean', 'Mathlib\\Combinatorics\\SimpleGraph\\Maps.lean', 'Mathlib\\Data\\List\\Sym.lean', 'Mathlib\\Data\\Multiset\\Sym.lean', 'Mathlib\\Data\\Finset\\Sym.lean', 'Mathlib\\Data\\Sym\\Card.lean', 'Mathlib\\Combinatorics\\SimpleGraph\\Finite.lean', 'Mathlib\\Algebra\\BigOperators\\Group\\Finset\\Powerset.lean', 'Mathlib\\Data\\Fintype\\Perm.lean']
+21:41:49 Mathlib\Combinatorics\SimpleGraph\Init.lean
+
+21:42:46 Mathlib\Data\Sym\Sym2\Init.lean
+
+21:42:53 Mathlib\Data\Sym\Sym2.lean
+
+21:45:42 Mathlib\Combinatorics\SimpleGraph\Basic.lean
+
+21:46:05 Mathlib\Combinatorics\SimpleGraph\Dart.lean
+
+21:46:20 Mathlib\Data\FunLike\Fintype.lean
+
+21:46:32 Mathlib\Combinatorics\SimpleGraph\Maps.lean
+
+21:46:50 Mathlib\Data\List\Sym.lean
+
+21:47:05 Mathlib\Data\Multiset\Sym.lean
+
+21:47:17 Mathlib\Data\Finset\Sym.lean
+
+21:47:33 Mathlib\Data\Sym\Card.lean
+
+21:47:47 Mathlib\Combinatorics\SimpleGraph\Finite.lean
+
+21:48:05 Mathlib\Algebra\BigOperators\Group\Finset\Powerset.lean
+
+21:48:19 Mathlib\Data\Fintype\Perm.lean
+
+21:48:34 OMAStatements\S_opg_switching_reconstruction_conjecture.lean
+OMAStatements\S_opg_switching_reconstruction_conjecture.lean:44:8: warning: declaration uses `sorry`
+
+21:54:50 OMAReductions\R_opg_switching_reconstruction_conjecture_R3.lean
+
+21:55:10 opg-switching-reconstruction-conjecture.R3.H2.R1.lean
+failed to load header from current.json: Lean.ModuleSetup.name: expected a `Name`, got '"opg-switching-reconstruction-conjecture.R3.H2.R1"'
+
