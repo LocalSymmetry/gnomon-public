@@ -1,0 +1,2 @@
+connected uncolored graph atlas through seven vertices
+{'eligible cores': 314, 'gap cores': 62, 'gap cards': 534, 'candidate repairs': 882, 'isolated cards': 82, 'isolated alternative repairs': 12, 'gap alternative repairs': 39, 'twin swaps': 41, 'local cards': 213, 'local alternative repairs': 2}

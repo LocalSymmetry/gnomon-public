@@ -1,0 +1,9 @@
+orders and sizes H K C [(22, 42), (23, 44), (24, 46)]
+aut orders H K C [24, 2, 1]
+restoring pairs [['U1', 'V1'], ['U1', 'V3'], ['U2', 'V1'], ['U2', 'V3']]
+parent order and size 25 47
+isomorphic parents False
+leaf 1 of 1 cards match
+marked 2 of 2 cards match
+mixed 2 of 2 cards match
+internal 0 of 42 cards match

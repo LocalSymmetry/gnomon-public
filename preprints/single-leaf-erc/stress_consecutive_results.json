@@ -1,0 +1,430 @@
+{
+  "verified_count": 25,
+  "pairs": [
+    {
+      "label": "A8Q7_descent_n3",
+      "n_vertices": 65,
+      "m_edges": 116,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_descent_n4",
+      "n_vertices": 71,
+      "m_edges": 128,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_descent_n5",
+      "n_vertices": 77,
+      "m_edges": 140,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_descent_n6",
+      "n_vertices": 83,
+      "m_edges": 152,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_descent_n7",
+      "n_vertices": 89,
+      "m_edges": 164,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_gap2_n3",
+      "n_vertices": 84,
+      "m_edges": 150,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 7,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_gap2_n4",
+      "n_vertices": 91,
+      "m_edges": 164,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 7,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_gap2_n5",
+      "n_vertices": 98,
+      "m_edges": 178,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 7,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_gap2_n6",
+      "n_vertices": 105,
+      "m_edges": 192,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 7,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_gap2_n7",
+      "n_vertices": 112,
+      "m_edges": 206,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 7,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_descent_n3",
+      "n_vertices": 49,
+      "m_edges": 81,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 3,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_descent_n4",
+      "n_vertices": 55,
+      "m_edges": 92,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 3,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_descent_n5",
+      "n_vertices": 61,
+      "m_edges": 103,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 3,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_descent_n6",
+      "n_vertices": 67,
+      "m_edges": 114,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 3,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_descent_n7",
+      "n_vertices": 73,
+      "m_edges": 125,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 3,
+      "biv_p": 3,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_gap2_n3",
+      "n_vertices": 55,
+      "m_edges": 93,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 1,
+      "dH_q": 3,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_gap2_n4",
+      "n_vertices": 63,
+      "m_edges": 108,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 1,
+      "dH_q": 3,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_gap2_n5",
+      "n_vertices": 71,
+      "m_edges": 123,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 1,
+      "dH_q": 3,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_gap2_n6",
+      "n_vertices": 79,
+      "m_edges": 138,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 1,
+      "dH_q": 3,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_gap2_n7",
+      "n_vertices": 87,
+      "m_edges": 153,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 1,
+      "dH_q": 3,
+      "biv_p": 4,
+      "biv_q": 1,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_biv42_n3",
+      "n_vertices": 73,
+      "m_edges": 130,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 4,
+      "biv_q": 2,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_biv42_n4",
+      "n_vertices": 80,
+      "m_edges": 144,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 4,
+      "biv_q": 2,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_biv42_n5",
+      "n_vertices": 87,
+      "m_edges": 158,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 4,
+      "biv_q": 2,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_biv42_n6",
+      "n_vertices": 94,
+      "m_edges": 172,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 4,
+      "biv_q": 2,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A9Q8_biv42_n7",
+      "n_vertices": 101,
+      "m_edges": 186,
+      "A": 9,
+      "Q": 8,
+      "dH_p": 5,
+      "dH_q": 6,
+      "biv_p": 4,
+      "biv_q": 2,
+      "B_indep": false,
+      "prior_covered": false,
+      "separating_card_edge": [
+        "U0",
+        "B0:0"
+      ]
+    }
+  ]
+}

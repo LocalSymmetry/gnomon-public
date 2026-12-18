@@ -1,0 +1,5 @@
+$ elan run leanprover/lean4:v4.36.0 lean OrdinaryIsolatedMark.lean
+'OrdinaryIsolatedMark.degCount_eq_of_edgeDeckEq' depends on axioms: [propext, Quot.sound]
+'OrdinaryIsolatedMark.ordinary_isolated_mark_erc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryIsolatedMark.k23Leaf_edge_reconstructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

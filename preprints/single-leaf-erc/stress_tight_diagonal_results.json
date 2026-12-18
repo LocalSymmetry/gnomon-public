@@ -1,0 +1,278 @@
+{
+  "verified_count": 13,
+  "pairs": [
+    {
+      "label": "A8Q7_tri_n3",
+      "V": 38,
+      "E": 70,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 1,
+      "tH_q": 5,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_tri_n4",
+      "V": 44,
+      "E": 82,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 5,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_tri_n5",
+      "V": 50,
+      "E": 94,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 5,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_tri_n6",
+      "V": 56,
+      "E": 106,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 5,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_tri_n7",
+      "V": 62,
+      "E": 118,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 5,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_tri_n3",
+      "V": 38,
+      "E": 65,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 2,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 1,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_tri_n4",
+      "V": 44,
+      "E": 76,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 2,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 1,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_tri_n5",
+      "V": 50,
+      "E": 87,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 2,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 1,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_tri_n6",
+      "V": 56,
+      "E": 98,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 2,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 1,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A5Q4_tri_n7",
+      "V": 62,
+      "E": 109,
+      "A": 5,
+      "Q": 4,
+      "dH_p": 2,
+      "dH_q": 2,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 1,
+      "k33_p": 0,
+      "k33_q": 0,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_k33_n4",
+      "V": 64,
+      "E": 112,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 0,
+      "k33_p": 0,
+      "k33_q": 1,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_k33_n5",
+      "V": 70,
+      "E": 124,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 0,
+      "k33_p": 0,
+      "k33_q": 1,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    },
+    {
+      "label": "A8Q7_k33_n6",
+      "V": 76,
+      "E": 136,
+      "A": 8,
+      "Q": 7,
+      "dH_p": 5,
+      "dH_q": 5,
+      "biv_p": 3,
+      "biv_q": 2,
+      "tH_p": 0,
+      "tH_q": 0,
+      "k33_p": 0,
+      "k33_q": 1,
+      "prior_any": false,
+      "tight_diag_ok": true,
+      "sep": [
+        "U0",
+        "B0:0"
+      ]
+    }
+  ]
+}
