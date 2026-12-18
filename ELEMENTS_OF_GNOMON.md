@@ -8,7 +8,7 @@
 
 | # | Preprint | Primary Books | Lean 4 Verification |
 |---|---|---|---|
-| 1 | [odd-characteristic-plane-distance](preprints/odd-characteristic-plane-distance/) | Book VII | `arxiv-2601.12451.R2.H1.lean` (`OMA.solution : H1`, Lean 4.33.0 + Mathlib `EXIT=0`) + independently refereed `TwoSigns.md` & `AllFlats.md` |
+| 1 | [odd-characteristic-plane-distance](preprints/odd-characteristic-plane-distance/) | Book VII | `TwoSignsCore.lean` (11 Lean 4.33.0 + Mathlib theorems `EXIT=0`) + `arxiv-2601.12451.R2.H1.lean` (`OMA.solution : H1`) + independently refereed `TwoSigns.md` & `AllFlats.md` |
 | 2 | [single-leaf-erc](preprints/single-leaf-erc/) | Book VI-B | `OrdinaryIsolatedMark.lean` (`3,381` L pure Lean 4.36.0 end-to-end graph ERC proof!) + `ConsecutiveClosureAudit.lean` |
 | 3 | [althofer-two-player-3n1](preprints/althofer-two-player-3n1/) | Book IX | 15 pure-`Init` Lean 4.36.0 modules (`199` `.lean` files, `60.61%` cover, `29.90%` descent, `AlthoferTerras`, `AlthoferSeam`) |
 | 4 | [stable-dilworth-target-distance](preprints/stable-dilworth-target-distance/) | Books III–V | `Recovery.lean` (11 axiom-free Lean 4.36.0 theorems) + `Superposition.lean` (17 Lean 4.33.0 + Mathlib theorems) + `MAX-CUT` NP-hardness dichotomy |
