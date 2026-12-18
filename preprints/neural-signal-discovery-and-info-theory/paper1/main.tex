@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Named theorem environment for P.1-P.3 and EEG.1-EEG.9
+\newtheoremstyle{named}%
+  {\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{0.5em}{\thmnote{#3}}
+\theoremstyle{named}
+\newtheorem*{namedtheorem}{Theorem}
+
+% Convenience macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Reff}{R_{\mathrm{eff}}}
+\newcommand{\uV}{\mu\mathrm{V}}
+\newcommand{\uVs}{\mu\mathrm{V}^2}
+\newcommand{\1}{\mathbf{1}}
+
+\title{\textbf{Target-Priced Neural Signal Acquisition: Exact Fault Budgets and Cycle-Equivariant Recovery in Redundant Differential Measurement Networks}}
+
+\author{[To Be Confirmed by Authors]}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Conventional electroencephalography (EEG) acquisition and preprocessing pipelines assume unipolar, full-cap recording followed by post-hoc bad-channel interpolation. When neurotechnology hardware operates under strict wire, power, and channel-count budgets for declared downstream spatial targets (such as bilateral sensorimotor Hjorth Laplacians), an algebraic alternative emerges: designing \emph{redundant differential (bipolar) measurement graphs} priced directly to the target contrast bank and recovering from channel faults exclusively through the graph's cycle nullspace. In this work, we establish a unified mathematical theory of target-priced differential acquisition and cycle-equivariant recovery, back its algebraic core with a machine-verified Lean~4 formalization, and evaluate it in a frozen, single-shot preregistered confirmation on $N = 96$ untouched volunteers from PhysioNet \texttt{EEGMMIDB}.
+
+Theoretically, we prove: (i) exact target-specific erasure thresholds $d_\ell(A)$, exact deletion decrements, and the graph endpoint min-cut identity $d_{e_a - e_b}(B) = \lambda_G(a,b)$ (Theorems~\textbf{P.1--P.3}); (ii) componentwise zero-sum recoverability and Hodge cycle-space factorization $\dim\cC = m - n + c$ (Theorems~\textbf{EEG.1--EEG.2}); (iii) a complete characterization of potential-equivariant nonlinear estimators $f(y) = W_0^\top y + g(Cy)$ with exact signal-independent error, an exact Gaussian BLUE optimality barrier, and an exact Gaussian-mixture Bayes oracle taking the form of a softmax attention circuit over fault hypotheses (Theorems~\textbf{EEG.3--EEG.5}); and (iv) a sharp topological separation between \emph{target survival} and \emph{diagnostic witness survival}: on $n=10$ bilateral sensorimotor electrodes, a $16$-edge disconnected montage $2 \times (K_5 \setminus 2e)$ survives all $120/120$ double erasures yet leaves exactly $24/120$ bridge-creating patterns and $1/70$ cycle-invisible edge spikes via $\|C e_i\|_2^2 = 1 - \Reff(i)$, whereas $20$ edges ($2 \times K_5$) is the provable global minimum for simultaneous $s=1$ erasure and $b=1$ spike recovery with $0/190$ bridges (Theorems~\textbf{EEG.6--EEG.7}). Crucially, we prove two sharp physical boundaries (Theorems~\textbf{EEG.8--EEG.9}): cycle residuals are \emph{algebraically blind} to pre-differencing electrode, ocular, and muscle potentials ($C B(x+a) = 0$), and full-electrode vertex loss cannot be recovered without external spatial smoothness priors.
+
+All human EEG experiments evaluate real PhysioNet \texttt{EEGMMIDB} recordings under \emph{declared simulated post-differencing bipolar acquisition faults}, paired with mandatory negative controls. Across $N = 96/99$ untouched confirmation volunteers ($3$ mechanically excluded for $128\,\mathrm{Hz} \neq 160\,\mathrm{Hz}$), our preregistered study confirms geometric 2-erasure superiority (\textbf{E1}: $91/96$ vs.\ conventional star+flanks, $p = 8.15 \times 10^{-22}$; $75/96$ vs.\ a strong connected $\lambda=3$ comparator, $p = 1.35 \times 10^{-8}$), unanimous cycle-equivariant denoising using a neural corrector trained exclusively on synthetic noise (\textbf{E2}: $96/96$, $14.25 \to 6.63\,\uVs$, within $3.7\%$ of the exact Bayes attention oracle $6.39\,\uVs$), exact clean noninferiority (\textbf{E4}: $96/96$, max drift $0.00\,\uV$), and the $16 \to 20$ edge simultaneous-fault upgrade (\textbf{E5}: $96/96$, $22.45 \to 10.15\,\uVs$). On downstream motor-imagery balanced accuracy (\textbf{E3}, primary 2-filter $8$--$30\,\mathrm{Hz}$ bank), cycle correction recovers $+2.41\%$ ($59$ wins, $23$ losses, $14$ ties; Wilcoxon $p = 2.12 \times 10^{-5}$, non-tied sign $p = 4.36 \times 10^{-5}$, split-ties $p = 1.53 \times 10^{-4}$; exploratory clean responders $n=32$: $+5.59\%$, $p = 9.57 \times 10^{-5}$), while missing the conservative ties-as-non-wins sign gate ($59/96$, $p = 0.01577 > 0.015$) by one tie; a secondary 27-feature bank yields an honest deployment null ($+0.60\%$, $p = 0.344$) despite a $2.10\times$ waveform MSE drop. All three negative controls pass unequivocally, including the \textbf{EEG.8} kill control confirming $10^{14}\times$ cycle annihilation of pre-differencing electrode artifacts ($\max\|Cy_B\|_2 = 2.97 \times 10^{-13}\,\uV$, error ratio $1.0000\times$--$1.0001\times$ vs.\ $36\times$--$123\times$ error drop on matched-energy edge spikes).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Wearable and mobile brain--computer interfaces (BCIs) face an acute hardware tension: scalp electrode contact, differential front-end amplifiers, multiplexer switches, and wireless packets experience intermittent faults, yet portable headsets cannot afford dense 64- or 128-channel unipolar caps~\cite{schalk2004bci2000,bigdelyshamlo2015prep,jas2017autoreject}. In many motor-imagery and clinical neurofeedback tasks, the downstream decoder does not require the entire scalp potential field $x \in \R^n$; instead, it consumes a small, fixed bank of reference-free spatial contrasts $L^\top x \in \R^k$, such as the bilateral sensorimotor Hjorth Laplacians around C3 and C4~\cite{hjorth1975source}.
+
+This observation motivates a principled reformulation of neural front-end design: \emph{target-priced differential signal acquisition}. Rather than acquiring unipolar channels against a single vulnerable reference and attempting to reconstruct every electrode via post-hoc spatial splines~\cite{perrin1989spherical}, one acquires $m$ differential (bipolar) channels along the edges $E$ of a designed measurement graph $G = (V, E)$ with oriented incidence matrix $B \in \R^{m \times n}$:
+\begin{equation}
+  y = B x + \varepsilon \in \R^m,
+  \label{eq:obs_model}
+\end{equation}
+where $x \in \R^n$ denotes instantaneous electrode potentials and $\varepsilon \in \R^m$ denotes \emph{post-differencing} channel noise and acquisition faults (bipolar amplifier saturation, differential burst glitches, ADC dropouts, or broken differential leads). When $m > \rank(B) = n - c$ (where $c$ is the number of connected components of $G$), the measurement vector lies in a redundant edge space whose orthogonal complement to $\im(B)$ is the \emph{cycle space} $\cC = \ker(B^\top)$ of dimension $m - n + c$~\cite{jiang2011hodge}. Any matrix $C \in \R^{(m-n+c) \times m}$ whose rows span $\cC$ satisfies $C B = 0$, annihilating the unknown brain signal $x$ completely and isolating a pure diagnostic residual $C y = C \varepsilon$.
+
+\paragraph{Grand Unifying Principle.}
+A central mathematical lesson of this paper is that \emph{preserving the present signal is not sufficient: a reliable adaptive acquisition system must also preserve the diagnostic witnesses required to recognize and correct its own foreseeable failures.} In redundant differential networks, target identifiability after erasures ($\ell \in \im(B_{-S}^\top)$) and diagnostic witness survival for remaining spikes ($\|C_{-S} e_i\|_2^2 = 1 - \Reff(i) > 0$) obey strictly distinct combinatorial thresholds. Designing solely for 2-erasure target survival on $n=10$ sensorimotor electrodes yields a 16-edge montage $2 \times (K_5 \setminus 2e)$ with $120/120$ exact 2-erasure target recovery, yet leaves $24/120$ ($20\%$) of double erasures with a \emph{bridge edge} on which any subsequent spike is algebraically invisible to every cycle-based detector ($1/70$ of all surviving edge-fault pairs). Eliminating all post-erasure diagnostic blind spots and guaranteeing simultaneous $s=1$ erasure plus $b=1$ spike recovery requires jumping to the exact global minimum of $20$ channels ($2 \times K_5$).
+
+\paragraph{Explicit Physical Scope and Honesty Boundary (Theorem~\textbf{EEG.8}).}
+We state the physical scope of our theory and experiments without ambiguity at the outset:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{What cycle residuals can correct:} Post-differencing edge/channel faults $\varepsilon$ in a redundant differential front-end, with provable zero cortical signal distortion and zero human training data required to train nonlinear cycle correctors.
+  \item \textbf{What cycle residuals cannot correct:} Pre-differencing scalp or electrode-pin potentials $a \in \R^n$ (ocular EOG fields, EMG muscle activity, or single-pin electrode pops coupled identically into every differential wire sharing that pin). Because $y = B(x+a) + \varepsilon$ yields $C y = C \varepsilon$ identically, \emph{every} potential-equivariant cycle estimator is algebraically blind to $a$ (Theorem~\textbf{EEG.8}).
+  \item \textbf{Empirical evaluation boundary:} Because public multi-subject EEG benchmarks record unipolar scalp potentials rather than redundant physical bipolar graphs, our human experiments apply the exact linear incidence operator $B$ to real recorded PhysioNet \texttt{EEGMMIDB} v1.0.0 human waveforms~\cite{schalk2004bci2000,goldberger2000physionet} under \emph{declared simulated post-differencing bipolar acquisition faults}, paired with a mandatory pre-differencing electrode-artifact kill control ($C_{\mathrm{electrode}}$) that empirically verifies Theorem~\textbf{EEG.8} to machine precision ($\max\|C y_B\|_2 = 2.97 \times 10^{-13}\,\uV$).
+\end{enumerate}
+
+\paragraph{Summary of Contributions.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact Target-Priced Fault Theory (\S\ref{sec:pricing}--\S\ref{sec:boundaries}):} Complete, self-contained proofs of Theorems~\textbf{P.1--P.3} (target erasure distance, exact deletion decrement, graph endpoint min-cut identity) and Theorems~\textbf{EEG.1--EEG.9} (zero-sum recoverability, cycle-space factorization, complete equivariant neural architecture, Gaussian BLUE barrier, softmax-attention Bayes posterior oracle, equal-16-edge simultaneous-fault impossibility and 20-edge $2 \times K_5$ optimality, exact $1 - \Reff(i)$ visibility and $24/120$ bridge law, electrode-artifact indistinguishability, and missing-electrode vertex impossibility with patch-contrast bounds).
+  \item \textbf{Machine-Verified Lean~4 Backbone (\S\ref{sec:lean}):} Formal verification in Lean~4 (\texttt{v4.33.0}, Mathlib \texttt{v4.33.0}) of $27$ core theorems spanning \textbf{N.3--N.5}, \textbf{EEG.1--EEG.2}, and \textbf{P.1--P.3} across three dedicated modules (\texttt{Vor.Gnomon.EquivariantNullspace}, \texttt{Vor.Gnomon.GraphCutContrast}, \texttt{Vor.Gnomon.TargetErasureDistance}), audited via \texttt{Vor.Gnomon.All} with zero \texttt{sorry}, zero custom axioms, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. We explicitly distinguish machine-verified results from paper-proved results (\textbf{EEG.5--EEG.9} and continuous Gaussian independence).
+  \item \textbf{Frozen Single-Shot 96-Volunteer Confirmation (\S\ref{sec:experiments}):} Strict discovery/confirmation separation on PhysioNet \texttt{EEGMMIDB} (\texttt{S001--S010} discovery; \texttt{S011--S109} untouched confirmation, SHA-256-frozen preregistration before download, $N_{\mathrm{eval}} = 96/99$ after $3$ mechanical $128\,\mathrm{Hz}$ exclusions), evaluating $5$ Bonferroni-controlled primary endpoints ($\sum \alpha_j = 0.050$), a secondary 27-feature arm, and $3$ mandatory negative controls ($C_{\mathrm{gauss}}$, $C_{\mathrm{electrode}}$, $C_{\mathrm{shift}}$), reported verbatim including the marginal $1$-tie conservative-sign miss on \textbf{E3} and the secondary-arm deployment null.
+\end{itemize}
+
+\section{Relation to Prior Art}
+\label{sec:prior_art}
+
+Our framework sits at the intersection of four classical literatures. We explicitly credit each established foundation so that the boundary of our novel contributions is unambiguous.
+
+\paragraph{Relative-Measurement Sensor Networks and Effective Resistance.}
+Barooah and Hespanha~\cite{barooah2006estimation,barooah2007estimation} established the classical correspondence between best linear unbiased estimation (BLUE) variance in noisy relative-measurement networks ($y_{ij} = x_i - x_j + \varepsilon_{ij}$) and electrical effective resistance $\Reff$ in the corresponding resistor network. Those results characterize \emph{linear Gaussian} estimation variance for global or pairwise node potentials. They do not establish our target-specific erasure distance decrement $d_\ell(A_{-S}) \ge \max\{d_\ell(A)-|S|,0\}$ (\textbf{P.1--P.3}), the exact $16$- vs.\ $20$-edge simultaneous-fault hardware ladder (\textbf{EEG.6}), or the complete nonlinear cycle-equivariant recovery characterization and attention-oracle theorem (\textbf{EEG.3--EEG.5}).
+
+\paragraph{Power-System State Estimation and Bad-Data Detection.}
+Schweppe and Wildes~\cite{schweppe1970power} and Monticelli~\cite{monticelli1999state} pioneered residual-based bad-data detection in power grids, showing that weighted least-squares (WLS) residuals $r = (I - H(H^\top R^{-1} H)^{-1} H^\top R^{-1}) y$ annihilate realizable states and that \emph{critical (bridge) measurements} are unobservable in residual space. We explicitly import the bridge-unobservability principle from power-system state estimation, sharpen it into the exact squared-norm visibility identity $\|C e_i\|_2^2 = 1 - \Reff(i)$ and the exact $24/120$ bridge ($1/70$ invisibility) separation between target survival and remaining-fault observability (\textbf{EEG.7}), and pair it with complete nonlinear potential-equivariant neural architectures (\textbf{EEG.3--EEG.5}).
+
+\paragraph{Combinatorial Hodge Theory.}
+Jiang, Lim, Yao, and Ye~\cite{jiang2011hodge} popularized combinatorial Hodge decomposition of edge flows on graphs and simplicial complexes into orthogonal gradient ($\im B$) and curl/cycle ($\ker B^\top$) components. We cite combinatorial Hodge decomposition directly as the linear-algebraic foundation of Theorem~\textbf{EEG.2} and claim no novelty for the decomposition itself.
+
+\paragraph{EEG Preprocessing, Spatial Interpolation, and Reference Montages.}
+Classical EEG processing assumes unipolar scalp recording referenced to a common or mastoid electrode, applying Hjorth surface Laplacians~\cite{hjorth1975source}, spherical-spline interpolation of faulty channels~\cite{perrin1989spherical}, and automated unipolar cleaning pipelines such as PREP~\cite{bigdelyshamlo2015prep} and Autoreject~\cite{jas2017autoreject}. Recent benchmarks also emphasize that lower channel reconstruction error does not automatically guarantee proportional gains in downstream BCI classification accuracy. Our contribution is complementary: rather than reconstructing unipolar caps post-hoc, we design redundant \emph{differential acquisition topologies} priced directly to declared contrast banks, prove the exact boundary between algebraic cycle recovery and spatial interpolation (\textbf{EEG.8--EEG.9}), and explicitly report where a $2.10\times$ waveform MSE reduction does (primary 2-filter arm) and does not (secondary 27-feature arm) translate into downstream classification accuracy.
+
+\section{Target-Specific Fault Pricing and Graph-Cut Geometry}
+\label{sec:pricing}
+
+We begin with a general linear measurement matrix $A \in \R^{m \times n}$ and a target linear functional $\ell \in \R^n$ (or target bank $L = [\ell_1,\dots,\ell_k] \in \R^{n \times k}$), before specializing to the oriented vertex--edge incidence matrix $B \in \R^{m \times n}$ of a finite graph $G = (V, E)$ with $|V|=n$, $|E|=m$, and $c$ connected components $V = V_1 \sqcup \dots \sqcup V_c$. Throughout, for any subset of erased rows $S \subseteq \{1,\dots,m\}$, $A_{-S} \in \R^{(m-|S|) \times n}$ denotes $A$ with the rows indexed by $S$ deleted, $\supp(z) := \{i : z_i \neq 0\}$, and $\|z\|_0 := |\supp(z)|$.
+
+\begin{definition}[Target Erasure Distance]
+\label{def:target_dist}
+For $A \in \R^{m \times n}$ and $\ell \in \R^n \setminus \{0\}$, the \emph{target erasure distance} of $\ell$ under $A$ is
+\begin{equation}
+  d_\ell(A) := \min \left\{ \|A u\|_0 : u \in \R^n,\ \ell^\top u \neq 0 \right\} \in \{0, 1, \dots, m\}.
+  \label{eq:target_dist}
+\end{equation}
+\end{definition}
+
+Note that $d_\ell(A) = 0$ if and only if there exists $u \in \ker(A)$ with $\ell^\top u \neq 0$, which by finite-dimensional Fredholm duality $\im(A^\top) = (\ker A)^\perp$ holds if and only if $\ell \notin \im(A^\top)$. Thus $\ell$ is linearly recoverable from $y = Ax$ ($\exists w \in \R^m$ with $A^\top w = \ell$) if and only if $d_\ell(A) \ge 1$.
+
+\begin{namedtheorem}[Theorem P.1 (Exact Target Erasure Survival)]
+\label{thm:P1}
+Let $A \in \R^{m \times n}$, $\ell \in \R^n \setminus \{0\}$, and $s \in \{0, 1, \dots, m\}$. Then $\ell \in \im(A_{-S}^\top)$ for every erasure set $S \subseteq \{1,\dots,m\}$ with $|S| \le s$ if and only if $s < d_\ell(A)$.
+\end{namedtheorem}
+
+\begin{proof}
+($\Leftarrow$) Assume $s < d_\ell(A)$ and let $|S| \le s$. By $\im(A_{-S}^\top) = (\ker A_{-S})^\perp$, it suffices to show that every $u \in \ker(A_{-S})$ satisfies $\ell^\top u = 0$. If $A_{-S} u = 0$, then $(Au)_i = 0$ for all $i \notin S$, so $\supp(Au) \subseteq S$ and $\|Au\|_0 \le |S| \le s < d_\ell(A)$. By~\eqref{eq:target_dist}, this forces $\ell^\top u = 0$.
+
+($\Rightarrow$) Conversely, suppose $s \ge d_\ell(A)$. Since $\ell \neq 0$, the minimum in~\eqref{eq:target_dist} is attained by some $u^* \in \R^n$ with $\ell^\top u^* \neq 0$ and $\|Au^*\|_0 = d_\ell(A) \le s$. Choose any $S \subseteq \{1,\dots,m\}$ of size $|S| = s$ containing $\supp(Au^*)$. Then $A_{-S} u^* = 0$ while $\ell^\top u^* \neq 0$, so $u^* \in \ker(A_{-S}) \setminus \ell^\perp$ and hence $\ell \notin \im(A_{-S}^\top)$.
+\end{proof}
+
+\begin{namedtheorem}[Theorem P.2 (Exact Deletion Decrement)]
+\label{thm:P2}
+For any $A \in \R^{m \times n}$, $\ell \in \R^n \setminus \{0\}$, and erasure set $S \subseteq \{1,\dots,m\}$ of cardinality $|S| = s$,
+\begin{equation}
+  d_\ell(A_{-S}) \ge \max\!\left\{ d_\ell(A) - s,\, 0 \right\}.
+  \label{eq:del_dec}
+\end{equation}
+Moreover, equality holds whenever $S \subseteq \supp(Au^*)$ (for $s \le d_\ell(A)$) or $\supp(Au^*) \subseteq S$ (for $s \ge d_\ell(A)$), where $u^*$ attains the minimum in~\eqref{eq:target_dist}.
+\end{namedtheorem}
+
+\begin{proof}
+For every $u \in \R^n$ with $\ell^\top u \neq 0$, we have $\supp(Au) \subseteq \supp(A_{-S} u) \cup S$, whence $d_\ell(A) \le \|Au\|_0 \le \|A_{-S} u\|_0 + |S| = \|A_{-S} u\|_0 + s$. Because $\|A_{-S} u\|_0 \ge 0$, taking the minimum over $\ell^\top u \neq 0$ yields~\eqref{eq:del_dec}. For attainment, let $u^*$ satisfy $\ell^\top u^* \neq 0$ and $\|Au^*\|_0 = d_\ell(A)$. If $s \le d_\ell(A)$ and $S \subseteq \supp(Au^*)$, then $\supp(A_{-S} u^*) = \supp(Au^*) \setminus S$ has cardinality $d_\ell(A) - s$, so $d_\ell(A_{-S}) \le \|A_{-S} u^*\|_0 = d_\ell(A) - s$. If $s \ge d_\ell(A)$ and $\supp(Au^*) \subseteq S$, then $A_{-S} u^* = 0$, giving $d_\ell(A_{-S}) = 0 = \max\{d_\ell(A)-s, 0\}$.
+\end{proof}
+
+For a graph $G = (V, E)$ with oriented incidence matrix $B \in \R^{m \times n}$ (each row $b_e^\top = e_{u_e}^\top - e_{v_e}^\top$ for $e = (u_e, v_e) \in E$) and distinct vertices $a, b \in V$, let $\partial_G(U) := \{e = (u_e, v_e) \in E : |\{u_e, v_e\} \cap U| = 1\}$ be the cut boundary of $U \subseteq V$, and let
+\begin{equation}
+  \lambda_G(a, b) := \min \left\{ |\partial_G(U)| : U \subseteq V,\ a \in U,\ b \notin U \right\}
+\end{equation}
+denote the minimum $a$--$b$ edge-cut size in $G$.
+
+\begin{namedtheorem}[Theorem P.3 (Graph Endpoint Min-Cut Identity)]
+\label{thm:P3}
+For every finite graph $G = (V, E)$ with incidence matrix $B$ and every pair of distinct vertices $a \neq b \in V$,
+\begin{equation}
+  d_{e_a - e_b}(B) = \lambda_G(a, b).
+  \label{eq:mincut}
+\end{equation}
+\end{namedtheorem}
+
+\begin{proof}
+($\le$) For any $U \subseteq V$ with $a \in U$ and $b \notin U$, let $\1_U \in \{0,1\}^n$ be its indicator vector. Then $(e_a - e_b)^\top \1_U = 1 \neq 0$, and for each edge $e = (u_e, v_e) \in E$, $(B \1_U)_e = \1_U(u_e) - \1_U(v_e) \neq 0$ if and only if $e \in \partial_G(U)$. Hence $\|B \1_U\|_0 = |\partial_G(U)|$, and minimizing over $U$ gives $d_{e_a - e_b}(B) \le \lambda_G(a, b)$.
+
+($\ge$) Let $u \in \R^n$ satisfy $(e_a - e_b)^\top u = u_a - u_b \neq 0$, and define the level set $U := \{v \in V : u_v = u_a\}$. Since $u_a \neq u_b$, we have $a \in U$ and $b \notin U$, so $U$ is a valid $a$--$b$ cut. For every edge $e = (u_e, v_e) \in \partial_G(U)$, exactly one endpoint lies in $U$ (potential $u_a$) and the other lies outside $U$ (potential $\neq u_a$), so $(Bu)_e = u_{u_e} - u_{v_e} \neq 0$. Thus $\partial_G(U) \subseteq \supp(Bu)$, whence $\|Bu\|_0 \ge |\partial_G(U)| \ge \lambda_G(a, b)$. Minimizing over $u$ yields $d_{e_a - e_b}(B) \ge \lambda_G(a, b)$.
+\end{proof}
+
+\begin{corollary}[Multi-Vertex Spatial Contrasts]
+\label{cor:multivertex}
+If $\ell \in \R^n \setminus \{0\}$ is supported inside a single connected component $V_r$ and satisfies $\sum_{v \in V_r} \ell_v = 0$, then
+\[
+  \lambda(G[V_r]) \;\le\; \min_{a \neq b \in \supp(\ell)} \lambda_G(a,b) \;\le\; d_\ell(B) \;\le\; \min_{v \in \supp(\ell)} \deg_G(v),
+\]
+where $\lambda(G[V_r])$ is the edge connectivity of the induced subgraph $G[V_r]$.
+\end{corollary}
+
+\begin{proof}
+For the upper bound, any $v \in \supp(\ell)$ gives $\ell^\top e_v = \ell_v \neq 0$ and $\|B e_v\|_0 = \deg_G(v)$. For the lower bound, if $\ell^\top u \neq 0$, then because $\sum_{v \in V_r} \ell_v = 0$, $u$ cannot be constant on $\supp(\ell)$; hence there exist $a, b \in \supp(\ell)$ with $u_a \neq u_b$, and the level-set argument of Theorem~\textbf{P.3} gives $\|Bu\|_0 \ge \lambda_G(a, b) \ge \lambda(G[V_r])$.
+\end{proof}
+
+We now specialize to differential EEG networks and characterize exact target recoverability and cycle-space decoupling.
+
+\begin{namedtheorem}[Theorem EEG.1 (Exact Componentwise Zero-Sum Recoverability)]
+\label{thm:EEG1}
+Let $G = (V, E)$ have connected components $V_1, \dots, V_c$ and incidence matrix $B \in \R^{m \times n}$. Then $\ker(B) = \operatorname{span}\{\1_{V_1}, \dots, \1_{V_c}\}$ has dimension $c$, $\rank(B) = n - c$, and a target contrast $\ell \in \R^n$ is linearly recoverable ($\ell \in \im(B^\top)$) if and only if it sums to zero on every connected component:
+\begin{equation}
+  \ell \in \im(B^\top) \;\Longleftrightarrow\; \sum_{v \in V_r} \ell_v = 0 \quad \forall r \in \{1,\dots,c\}.
+  \label{eq:zerosum}
+\end{equation}
+\end{namedtheorem}
+
+\begin{proof}
+A vector $u \in \R^n$ satisfies $Bu = 0$ if and only if $u_{u_e} = u_{v_e}$ for every edge $e = (u_e, v_e) \in E$. By induction along graph paths, this holds if and only if $u$ is constant on each connected component $V_r$, so $\ker(B) = \operatorname{span}\{\1_{V_1}, \dots, \1_{V_c}\}$. Because the indicator vectors $\1_{V_1},\dots,\1_{V_c}$ have disjoint nonempty supports, they are linearly independent, giving $\dim\ker(B) = c$ and $\rank(B) = n - c$. Finally, by Fredholm duality $\im(B^\top) = (\ker B)^\perp$, we have $\ell \in \im(B^\top) \iff \langle \ell, \1_{V_r} \rangle = \sum_{v \in V_r} \ell_v = 0$ for all $r = 1,\dots,c$.
+\end{proof}
+
+\begin{namedtheorem}[Theorem EEG.2 (Cycle-Space Factorization and Zero Cortical Leakage)]
+\label{thm:EEG2}
+Let $\cC := \ker(B^\top) \subseteq \R^m$ be the cycle space of $G$ (cf.~\cite{jiang2011hodge}). Then
+\begin{equation}
+  \dim(\cC) = m - n + c, \qquad \R^m = \im(B) \oplus_\perp \cC.
+  \label{eq:hodge}
+\end{equation}
+For any full-row-rank matrix $C \in \R^{(m-n+c) \times m}$ whose rows span $\cC$ (so $CB = 0$ and $\ker C = \im B$), the cycle residual satisfies exact cortical invariance:
+\begin{equation}
+  C y = C(B x + \varepsilon) = C \varepsilon \qquad \forall x \in \R^n,\ \forall \varepsilon \in \R^m.
+  \label{eq:zero_leakage}
+\end{equation}
+\end{namedtheorem}
+
+\begin{proof}
+By Theorem~\textbf{EEG.1}, $\rank(B^\top) = \rank(B) = n - c$. Rank--nullity applied to $B^\top : \R^m \to \R^n$ yields $\dim(\cC) = \dim\ker(B^\top) = m - (n - c) = m - n + c$. Orthogonality $\im(B) = (\ker B^\top)^\perp = \cC^\perp$ gives~\eqref{eq:hodge}. Since every row of $C$ lies in $\ker(B^\top)$, we have $B^\top C^\top = 0$, hence $CB = 0$, $\ker(C) = (\im C^\top)^\perp = \cC^\perp = \im(B)$, and $C(Bx + \varepsilon) = (CB)x + C\varepsilon = C\varepsilon$.
+\end{proof}
+
+\begin{remark}[Topological Payoff of Target-Priced Disconnection]
+Because bilateral sensorimotor targets (C3/C4 Hjorth Laplacians and local directional gradients) satisfy~\eqref{eq:zerosum} on $\cV_L$ and $\cV_R$ independently, Theorem~\textbf{EEG.1} shows that inter-hemispheric wires are unnecessary for exact recoverability. By Theorem~\textbf{EEG.2}, splitting $G$ into $c=2$ independent hemispheric components rather than $c=1$ connected network raises the cycle-witness dimension from $\dim\cC = m - n + 1$ to $\dim\cC = m - n + 2$ at identical channel budget ($7 \to 8$ cycles at $m=16, n=10$), while reallocating inter-hemispheric wires into higher local fault redundancy.
+\end{remark}
+
+\section{Complete Equivariant Nonlinear Recovery and Attention Routing}
+\label{sec:equivariant}
+
+We next determine \emph{every} nonlinear estimator that preserves exact cortical potentials without distortion, prove when nonlinearity can and cannot beat the linear BLUE, and derive the exact Bayes-optimal spike corrector.
+
+\begin{definition}[Potential-Equivariant Estimator]
+Let $A \in \R^{m \times n}$ and let $L \in \R^{n \times k}$ be a recoverable target bank ($L = A^\top W_0$ for some fixed linear decoder $W_0 \in \R^{m \times k}$). A map $f : \R^m \to \R^k$ is \emph{potential-equivariant} (target-equivariant under $\im A$) if
+\begin{equation}
+  f(y + A x) = f(y) + L^\top x \qquad \forall y \in \R^m,\ \forall x \in \R^n.
+  \label{eq:equivariance}
+\end{equation}
+\end{definition}
+
+Potential equivariance is a strict physical conservation law: scaling or shifting the brain signal $x$ (including arbitrary common-mode reference offsets) shifts the estimate by the exact true target change $L^\top x$, guaranteeing zero bias for every cortical state $x \in \R^n$.
+
+\begin{namedtheorem}[Theorem EEG.3 (Complete Characterization of Equivariant Architectures; Lean N.3--N.4)]
+\label{thm:EEG3}
+Let $A \in \R^{m \times n}$, $L = A^\top W_0 \in \R^{n \times k}$, and let $R \in \R^{d_R \times m}$ satisfy $\ker(R) = \im(A)$ (for graphs, $A = B$ and $R = C$). A map $f : \R^m \to \R^k$ is potential-equivariant if and only if there exists a unique function $g : \im(R) \to \R^k$ such that
+\begin{equation}
+  f(y) = W_0^\top y + g(R y) \qquad \forall y \in \R^m.
+  \label{eq:equiv_factor}
+\end{equation}
+In the differential EEG setting ($A=B, R=C$ full row rank), every potential-equivariant neural or statistical architecture has the exact form $f(y) = W_0^\top y + g(Cy)$ with $g : \R^{m-n+c} \to \R^k$, and its estimation error is strictly independent of the brain potential $x$:
+\begin{equation}
+  f(Bx + \varepsilon) - L^\top x = W_0^\top \varepsilon + g(C \varepsilon).
+  \label{eq:signal_indep_error}
+\end{equation}
+\end{namedtheorem}
+
+\begin{proof}
+($\Leftarrow$) If $f(y) = W_0^\top y + g(Ry)$, then using $W_0^\top A = L^\top$ and $RA = 0$ (since $\im A = \ker R$),
+\[
+  f(y + Ax) = W_0^\top y + W_0^\top A x + g(Ry + RAx) = W_0^\top y + L^\top x + g(Ry) = f(y) + L^\top x.
+\]
+($\Rightarrow$) Conversely, assume~\eqref{eq:equivariance} and define $h(y) := f(y) - W_0^\top y$. Whenever $R y_1 = R y_2$, we have $y_1 - y_2 \in \ker(R) = \im(A)$, so $y_1 = y_2 + Ax$ for some $x \in \R^n$. Hence
+\[
+  h(y_1) = f(y_2 + Ax) - W_0^\top(y_2 + Ax) = \big(f(y_2) + L^\top x\big) - \big(W_0^\top y_2 + L^\top x\big) = h(y_2).
+\]
+Thus $h$ is constant on every fiber of $R$, so $g(Ry) := h(y)$ defines a unique map $g : \im(R) \to \R^k$ satisfying~\eqref{eq:equiv_factor}. Substituting $y = Bx + \varepsilon$, $W_0^\top B = L^\top$, and $CB = 0$ yields~\eqref{eq:signal_indep_error}.
+\end{proof}
+
+Equation~\eqref{eq:signal_indep_error} has an immediate engineering consequence: any parametric cycle corrector $g_\theta : \R^{m-n+c} \to \R^k$ (such as our \texttt{cycle\_equiv\_mlp}) can be trained to minimize $\E\|g_\theta(C\varepsilon) - (-W_0^\top \varepsilon)\|_2^2$ exclusively on synthetic noise draws $\varepsilon$, with \emph{zero human EEG data in training} and zero risk of overfitting subject-specific cortical topography.
+
+\begin{namedtheorem}[Theorem EEG.4 (Nonlinear Risk Decomposition and Gaussian BLUE Barrier; Lean N.5)]
+\label{thm:EEG4}
+Let $\varepsilon \in \R^m$ be zero-mean noise with finite positive-definite covariance $\Sigma = \E[\varepsilon \varepsilon^\top] \succ 0$, and let $W_0 = \Sigma^{-1} B (B^\top \Sigma^{-1} B)^+ L$ be the $\Sigma$-BLUE linear decoder for recoverable $L \in \R^{n \times k}$. For any square-integrable cycle corrector $g : \R^{m-n+c} \to \R^k$ and $f(y) = W_0^\top y + g(Cy)$, let $g^*(z) := -\E[W_0^\top \varepsilon \mid C\varepsilon = z]$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Uncorrelatedness:} $\Cov(W_0^\top \varepsilon,\, C\varepsilon) = W_0^\top \Sigma C^\top = 0$.
+  \item \textbf{Exact Risk Decomposition:} For every $x \in \R^n$,
+  \begin{align}
+    \E\!\left[\|f(Bx+\varepsilon) - L^\top x\|_2^2\right]
+    &= \E\!\left[\|W_0^\top \varepsilon + g^*(C\varepsilon)\|_2^2\right] + \E\!\left[\|g(C\varepsilon) - g^*(C\varepsilon)\|_2^2\right] \label{eq:bayes_decomp}\\
+    &= \E\!\left[\|W_0^\top \varepsilon\|_2^2\right] + 2\,\E\!\left[\langle W_0^\top \varepsilon,\, g(C\varepsilon)\rangle\right] + \E\!\left[\|g(C\varepsilon)\|_2^2\right]. \label{eq:blue_decomp}
+  \end{align}
+  \item \textbf{Gaussian BLUE Barrier:} If $\E[W_0^\top \varepsilon \mid C\varepsilon] = 0$ a.s.\ (which holds whenever $\varepsilon \sim \mathcal{N}(0, \Sigma)$), then
+  \begin{equation}
+    \E\!\left[\|W_0^\top \varepsilon + g(C\varepsilon)\|_2^2\right] = \E\!\left[\|W_0^\top \varepsilon\|_2^2\right] + \E\!\left[\|g(C\varepsilon)\|_2^2\right] \ge \E\!\left[\|W_0^\top \varepsilon\|_2^2\right],
+    \label{eq:pythagorean}
+  \end{equation}
+  with strict inequality whenever $\Prob(g(C\varepsilon) \neq 0) > 0$. Thus no nonlinear potential-equivariant estimator can outperform the linear BLUE under pure Gaussian noise.
+  \item \textbf{Non-Gaussian Converse:} Conversely, whenever $\Prob(g^*(C\varepsilon) \neq 0) > 0$, choosing $g = g^*$ achieves strict risk reduction
+  \begin{equation}
+    \E\!\left[\|W_0^\top \varepsilon + g^*(C\varepsilon)\|_2^2\right] = \E\!\left[\|W_0^\top \varepsilon\|_2^2\right] - \E\!\left[\|g^*(C\varepsilon)\|_2^2\right] < \E\!\left[\|W_0^\top \varepsilon\|_2^2\right].
+    \label{eq:converse}
+  \end{equation}
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(i) Writing $W_0 = \Sigma^{-1} B M$ with $M = (B^\top \Sigma^{-1} B)^+ L$, we have $W_0^\top \Sigma C^\top = M^\top B^\top \Sigma^{-1} \Sigma C^\top = M^\top (CB)^\top = 0$.
+
+(ii) By~\eqref{eq:signal_indep_error}, $f(Bx+\varepsilon) - L^\top x = W_0^\top \varepsilon + g(C\varepsilon)$, which immediately expands to~\eqref{eq:blue_decomp}. Adding and subtracting $g^*(C\varepsilon) = -\E[W_0^\top \varepsilon \mid C\varepsilon]$ and applying the tower property $\E[\langle W_0^\top \varepsilon + g^*(C\varepsilon),\, g(C\varepsilon) - g^*(C\varepsilon)\rangle \mid C\varepsilon] = 0$ yields~\eqref{eq:bayes_decomp}.
+
+(iii) If $\varepsilon \sim \mathcal{N}(0, \Sigma)$, then $(W_0^\top \varepsilon, C\varepsilon)$ are jointly Gaussian; by (i) they have zero cross-covariance, hence are statistically independent, so $\E[W_0^\top \varepsilon \mid C\varepsilon] = \E[W_0^\top \varepsilon] = 0$ a.s. Conditioning on $C\varepsilon$ annihilates the cross term in~\eqref{eq:blue_decomp}, yielding~\eqref{eq:pythagorean}. If $\Prob(g(C\varepsilon) \neq 0) > 0$, then $\E[\|g(C\varepsilon)\|_2^2] > 0$, giving strict inequality.
+
+(iv) Setting $g = g^*$ in~\eqref{eq:blue_decomp} and noting $\E[\langle W_0^\top \varepsilon,\, g^*(C\varepsilon)\rangle] = \E[\langle -g^*(C\varepsilon),\, g^*(C\varepsilon)\rangle] = -\E[\|g^*(C\varepsilon)\|_2^2]$ directly produces~\eqref{eq:converse}.
+\end{proof}
+
+When edge noise is non-Gaussian---specifically, a mixture of clean Gaussian states and sparse high-variance fault bursts---Theorem~\textbf{EEG.4}(iv) guarantees strict gain, and the exact Bayes-optimal cycle corrector takes an exact attention form.
+
+\begin{namedtheorem}[Theorem EEG.5 (Bayes-Optimal Cycle Corrector as a Softmax Attention Circuit)]
+\label{thm:EEG5}
+Suppose $\varepsilon$ follows an $H$-component zero-mean Gaussian mixture over fault hypotheses $Z \in \{0, 1, \dots, H-1\}$ with priors $\pi_h > 0$ ($\sum_{h=0}^{H-1} \pi_h = 1$) and hypothesis covariances $\Sigma_h \succ 0$: $\varepsilon \mid (Z=h) \sim \mathcal{N}(0, \Sigma_h)$. Let $r := Cy = C\varepsilon \in \R^{d_C}$ ($d_C = m-n+c$) for full-row-rank $C$. Then the unique MMSE potential-equivariant estimator $f^*(y) = W_0^\top y + g^*(r)$ is an exact single-layer softmax attention circuit over fault hypotheses:
+\begin{equation}
+  f^*(y) = W_0^\top y - \sum_{h=0}^{H-1} \alpha_h(r)\, K_h r = \sum_{h=0}^{H-1} \alpha_h(r)\, W_h^\top y,
+  \label{eq:attn_oracle}
+\end{equation}
+where $S_h := C \Sigma_h C^\top \succ 0$, the attention weights are posterior probabilities
+\begin{equation}
+  \alpha_h(r) = \frac{\exp(\ell_h(r))}{\sum_{j=0}^{H-1} \exp(\ell_j(r))}, \qquad \ell_h(r) := \log \pi_h - \frac{1}{2}\log\det(S_h) - \frac{1}{2} r^\top S_h^{-1} r,
+  \label{eq:attn_weights}
+\end{equation}
+the linear value gains are $K_h := W_0^\top \Sigma_h C^\top S_h^{-1}$, and each routed linear branch $W_h^\top := W_0^\top - K_h C$ is precisely the exact $\Sigma_h$-BLUE decoder for hypothesis $h$.
+
+In particular, for an orthonormal cycle basis ($CC^\top = I_{d_C}$), isotropic baseline BLUE $W_0 = (B^+)^\top L$, clean state $\Sigma_0 = \sigma_0^2 I_m$, and single-edge burst hypotheses $\Sigma_h = \sigma_0^2 I_m + \sigma_{\mathrm{burst}}^2 e_h e_h^\top$ ($h=1,\dots,m$) with variance ratio $\rho := \sigma_{\mathrm{burst}}^2 / \sigma_0^2$, edge signature $c_h := C e_h$, and visibility $v_h := \|c_h\|_2^2$, the shifted attention logits and value updates simplify to matched filters:
+\begin{equation}
+  \tilde{\ell}_0(r) = \log \pi_0, \qquad
+  \tilde{\ell}_h(r) = \log \pi_h - \frac{1}{2}\log(1 + \rho v_h) + \frac{\rho}{2\sigma_0^2(1 + \rho v_h)} (c_h^\top r)^2,
+  \label{eq:matched_logit}
+\end{equation}
+\begin{equation}
+  K_0 r = 0, \qquad
+  K_h r = \frac{\rho}{1 + \rho v_h}\, (c_h^\top r)\, (W_0^\top e_h) \qquad (h = 1,\dots,m).
+  \label{eq:matched_val}
+\end{equation}
+\end{namedtheorem}
+
+\begin{proof}
+Conditioned on $Z = h$, $(W_0^\top \varepsilon, C\varepsilon)$ are jointly zero-mean Gaussian with $\Cov(C\varepsilon \mid Z=h) = C \Sigma_h C^\top = S_h$ (invertible since $\Sigma_h \succ 0$ and $C$ has full row rank) and $\Cov(W_0^\top \varepsilon, C\varepsilon \mid Z=h) = W_0^\top \Sigma_h C^\top$. Therefore,
+\[
+  \E[W_0^\top \varepsilon \mid C\varepsilon = r,\, Z=h] = W_0^\top \Sigma_h C^\top S_h^{-1} r = K_h r.
+\]
+By Bayes' rule applied to the marginal Gaussian density $r \mid (Z=h) \sim \mathcal{N}(0, S_h)$, cancelling the common factor $(2\pi)^{-d_C/2}$ gives $\Prob(Z=h \mid C\varepsilon = r) = \alpha_h(r)$ as in~\eqref{eq:attn_weights}. Applying the law of total expectation,
+\[
+  g^*(r) = -\E[W_0^\top \varepsilon \mid C\varepsilon = r] = -\sum_{h=0}^{H-1} \alpha_h(r)\, K_h r,
+\]
+and since $\sum_h \alpha_h(r) = 1$, we obtain $W_0^\top y + g^*(r) = \sum_h \alpha_h(r) (W_0^\top - K_h C) y = \sum_h \alpha_h(r) W_h^\top y$. To verify that $W_h^\top = W_0^\top - K_h C$ is the $\Sigma_h$-BLUE: (a) unbiasedness holds via $W_h^\top B = W_0^\top B - K_h (CB) = L^\top$; and (b) $\Sigma_h$-orthogonality to $\cC$ holds via
+\[
+  W_h^\top \Sigma_h C^\top = W_0^\top \Sigma_h C^\top - W_0^\top \Sigma_h C^\top S_h^{-1} (C\Sigma_h C^\top) = 0,
+\]
+so $\Sigma_h W_h \in (\ker B^\top)^\perp = \im(B)$, uniquely characterizing the $\Sigma_h$-BLUE.
+
+For the rank-1 single-edge model with $CC^\top = I_{d_C}$, $S_h = \sigma_0^2(I_{d_C} + \rho c_h c_h^\top)$. The matrix determinant lemma gives $\det(S_h) = (\sigma_0^2)^{d_C}(1 + \rho v_h)$, and the Sherman--Morrison formula gives $S_h^{-1} = \sigma_0^{-2}\big(I_{d_C} - \frac{\rho}{1 + \rho v_h} c_h c_h^\top\big)$. Subtracting the hypothesis-independent constant $-\frac{1}{2}d_C\log(\sigma_0^2) - \frac{1}{2\sigma_0^2}\|r\|_2^2$ from every $\ell_h(r)$ leaves $\operatorname{softmax}$ unchanged and yields~\eqref{eq:matched_logit}. Finally, because $W_0 = (B^+)^\top L$ satisfies $W_0^\top C^\top = 0$, we have $W_0^\top \Sigma_0 C^\top = 0$ (hence $K_0 = 0$) and $W_0^\top \Sigma_h C^\top = \sigma_{\mathrm{burst}}^2 (W_0^\top e_h) c_h^\top$; multiplying on the right by $S_h^{-1}$ and using $c_h^\top S_h^{-1} = \frac{1}{\sigma_0^2(1 + \rho v_h)} c_h^\top$ yields~\eqref{eq:matched_val}.
+\end{proof}
+
+Notice how~\eqref{eq:matched_logit}--\eqref{eq:matched_val} immediately reveal the vulnerability of bridges: whenever edge $h$ has zero cycle visibility ($v_h = \|c_h\|_2^2 = 0$), $\tilde{\ell}_h(r) = \log \pi_h$ is constant and $K_h r = 0$ identically, forcing even the Bayes-optimal oracle to pass bridge spikes untouched!
+
+\section{Minimal Hardware Ladder, Bridge Blind Spots, and Physical Boundaries}
+\label{sec:boundaries}
+
+We now determine the exact minimum channel counts required for simultaneous erasures and spikes on the $10$-electrode bilateral sensorimotor array $\cV_L = \{\text{C3, FC3, CP3, C1, C5}\}$, $\cV_R = \{\text{C4, FC4, CP4, C2, C6}\}$ ($n = 10$), quantify post-erasure diagnostic witness survival via effective resistance, and prove the two hard physical boundaries of cycle-based recovery.
+
+\begin{namedtheorem}[Theorem EEG.6 (Simultaneous-Fault Threshold, 16-Edge Impossibility, and 20-Edge $2 \times K_5$ Optimality)]
+\label{thm:EEG6}
+Let $G = (V, E)$ be a simple differential graph with incidence matrix $B \in \R^{m \times n}$, and let $\ell \in \R^n \setminus \{0\}$ be a target contrast.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact Simultaneous $(s,b)$ Recovery Condition:} Deterministic unique recovery of $\ell^\top x$ from $y_{-S} = B_{-S} x + z$ against every known erasure set $S \subseteq E$ with $|S| \le s$ and every unknown spike vector $z \in \R^{E \setminus S}$ with $\|z\|_0 \le b$ is possible if and only if
+  \begin{equation}
+    d_\ell(B) \ge s + 2b + 1.
+    \label{eq:sim_sb}
+  \end{equation}
+  \item \textbf{Global Impossibility for $m \le 19$ ($s=1, b=1$) and 20-Edge Optimality:} Suppose $V = \cV_L \sqcup \cV_R$ ($|\cV_L| = |\cV_R| = 5$, $n = 10$) and the target bank includes the bilateral 4-neighbor Hjorth Laplacians $\ell_L, \ell_R$ ($\supp(\ell_L) = \cV_L$, $\supp(\ell_R) = \cV_R$). Then simultaneous $s=1, b=1$ recovery requires $\deg_G(v) \ge 4$ for every $v \in V$, hence $m \ge 20$. In particular, \emph{no} 16-edge graph (connected or disconnected) can guarantee simultaneous $s=1, b=1$ recovery. Conversely, the disconnected clique pair $2 \times K_5$ ($m = 20$, $c = 2$, $\dim\cC = 12$) achieves $d_{\ell_L}(B) = d_{\ell_R}(B) = 4$, attaining the exact global minimum $m = 20$ for simultaneous $s=1, b=1$ (and all $s=3$ triple erasures).
+  \item \textbf{Minimal Three-Rung Hardware Ladder:} On $\cV_L \sqcup \cV_R$ ($n=10$), the minimal channel budgets for separated hemispheric protection are:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item $m = 8$ ($2 \times K_{1,4}$ stars): exact minimum for $s=0, b=0$ ($d_\ell = 1$, $\dim\cC = 0$);
+    \item $m = 16$ ($2 \times (K_5 \setminus 2e)$, two disjoint edges removed per $K_5$): exact minimum among separated hemispheric graphs for $d_\ell = 3$ (all $s=2$ erasures or $b=1$ single spike; $\dim\cC = 8$);
+    \item $m = 20$ ($2 \times K_5$): exact global minimum across all graphs for $d_\ell = 4$ (simultaneous $s=1, b=1$ or $s=3$; $\dim\cC = 12$).
+  \end{itemize}
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(i) Given erasure set $S$ ($|S| \le s$), unique recovery of $\ell^\top x$ against all $b$-sparse spikes fails if and only if there exist $(x_1, z_1)$ and $(x_2, z_2)$ with $\ell^\top x_1 \neq \ell^\top x_2$, $\|z_1\|_0, \|z_2\|_0 \le b$, and $B_{-S} x_1 + z_1 = B_{-S} x_2 + z_2$. Setting $u = x_1 - x_2$, this is equivalent to $B_{-S} u = z_2 - z_1$ with $\ell^\top u \neq 0$ and $\|B_{-S} u\|_0 = \|z_2 - z_1\|_0 \le 2b$, i.e., $d_\ell(B_{-S}) \le 2b$. Hence recovery succeeds for all $|S| \le s$ if and only if $\min_{|S| \le s} d_\ell(B_{-S}) \ge 2b + 1$. By Theorem~\textbf{P.2}, $\min_{|S| \le s} d_\ell(B_{-S}) = \max\{d_\ell(B) - s, 0\}$, which is $\ge 2b+1$ if and only if $d_\ell(B) \ge s + 2b + 1$.
+
+(ii) For $s=1, b=1$,~\eqref{eq:sim_sb} requires $d_{\ell_L}(B) \ge 4$ and $d_{\ell_R}(B) \ge 4$. Every electrode $v \in V$ lies in $\supp(\ell_L) \cup \supp(\ell_R)$, so Corollary~\ref{cor:multivertex} gives $\deg_G(v) \ge \min\{d_{\ell_L}(B), d_{\ell_R}(B)\} \ge 4$ for all $10$ vertices. By the handshaking lemma, $2m = \sum_{v \in V} \deg_G(v) \ge 4 \cdot 10 = 40$, proving $m \ge 20$. For $2 \times K_5$, each $K_5$ is $4$-regular with $m_L = m_R = 10$ edges ($m = 20$ total) and edge connectivity $\lambda(K_5) = 4$ (every $1$-vs-$4$ cut has size $4$ and every $2$-vs-$3$ cut has size $6$). Corollary~\ref{cor:multivertex} therefore yields $d_{\ell_L}(B) = d_{\ell_R}(B) = 4$, achieving exact optimality.
+
+(iii) For $s=0, b=0$, each 5-vertex component needs a spanning tree of at least $4$ edges ($m \ge 8$, attained by $2 \times K_{1,4}$). For $d_\ell = 3$ within separated 5-vertex hemispheres, every vertex in $\cV_L$ needs $\deg \ge 3$, so $\sum_{v \in \cV_L} \deg(v) \ge 15$; because a degree sum must be even, $\sum_{v \in \cV_L} \deg(v) \ge 16$, giving $m_L \ge 8$ and $m = m_L + m_R \ge 16$. Removing two vertex-disjoint non-center edges from $K_5$ yields $H = K_5 \setminus 2e$ ($8$ edges, center degree $4$, four outer vertices of degree $3$), where every $1$-vs-$4$ cut has size $\ge 3$ and every $2$-vs-$3$ cut has size $\ge 6 - 2 = 4$, so $\lambda(H) = 3$ and $d_{\ell_L}(B) = d_{\ell_R}(B) = 3$.
+\end{proof}
+
+\begin{namedtheorem}[Theorem EEG.7 (Effective-Resistance Bridge Invisibility and Exact $24/120$ Separation)]
+\label{thm:EEG7}
+Let $G = (V, E)$ have incidence matrix $B$, graph Laplacian $\cL = B^\top B$, orthonormal cycle basis $C \in \R^{d_C \times m}$ ($CC^\top = I_{d_C}$, $CB = 0$), and unit-conductance effective resistance $\Reff(i) := b_i^\top \cL^+ b_i$ for each edge $i \in E$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact Visibility Identity:} For every edge $i \in E$,
+  \begin{equation}
+    \|C e_i\|_2^2 = 1 - \Reff(i).
+    \label{eq:vis_reff}
+  \end{equation}
+  Consequently, a nonzero spike on edge $i$ is cycle-invisible ($C e_i = 0$) if and only if $\Reff(i) = 1$, which holds if and only if edge $i$ is a \emph{bridge} (cut-edge) of $G$ (cf.~\cite{schweppe1970power,monticelli1999state,barooah2007estimation}).
+  \item \textbf{Exact $24/120$ Bridge and $1/70$ Invisibility Law on $2 \times (K_5 \setminus 2e)$:} Although all $\binom{16}{2} = 120$ double erasures preserve $100\%$ exact target recoverability on $2 \times (K_5 \setminus 2e)$, exactly $24/120$ ($20\%$) of double erasures leave a bridge edge, and across all $120 \times 14 = 1680$ surviving $(2\text{-erasure}, \text{edge})$ pairs, exactly $24/1680 = 1/70 \approx 1.43\%$ have zero cycle visibility.
+  \item \textbf{Strict Diagnostic Floor on $2 \times K_5$:} On $2 \times K_5$, $0/\binom{20}{2} = 0/190$ double erasures leave a bridge, and across all $190 \times 18 = 3420$ surviving $(2\text{-erasure}, \text{edge})$ pairs, cycle visibility is strictly bounded away from zero by
+  \begin{equation}
+    \min_{|S|=2,\; i \notin S} \|C_{-S} e_i\|_2^2 = \frac{2}{5} = 0.40.
+    \label{eq:2k5_floor}
+  \end{equation}
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(i) Because $\R^m = \im(B) \oplus_\perp \cC$ and $CC^\top = I_{d_C}$, the orthogonal projector onto $\cC$ is $C^\top C = I_m - P_{\im(B)} = I_m - B \cL^+ B^\top$. Taking the $(i, i)$ diagonal entry gives
+\[
+  \|C e_i\|_2^2 = e_i^\top C^\top C e_i = 1 - b_i^\top \cL^+ b_i = 1 - \Reff(i).
+\]
+Furthermore, $C e_i = 0 \iff e_i \in \ker(C) = \im(B) \iff \exists u \in \R^n$ with $Bu = e_i$. The condition $Bu = e_i$ states that $u$ is constant on every connected component of $G \setminus \{i\}$ while taking distinct values on the two endpoints $u_i, v_i$ of $i$ ($u_{u_i} - u_{v_i} = 1$), which holds if and only if $u_i$ and $v_i$ belong to distinct connected components of $G \setminus \{i\}$---that is, if and only if $i$ is a bridge.
+
+(ii) In one hemisphere $H = K_5 \setminus 2e$, every $2$-vs-$3$ cut has size $\ge 4$, so the \emph{only} $3$-edge cuts of $H$ are the four trivial vertex cuts around its four degree-$3$ vertices. Deleting $2$ edges leaves a bridge if and only if both erased edges belong to the same $3$-edge cut. Each of the $4$ degree-$3$ vertices has $\binom{3}{2} = 3$ pairs of incident edges; because $H$ is simple, no two distinct vertices share more than one incident edge, so these $4 \times 3 = 12$ pairs are pairwise disjoint and each leaves exactly $1$ bridge (the unique remaining incident edge of that vertex). Across the two disjoint hemispheres $H_L \sqcup H_R$, there are exactly $2 \times 12 = 24$ bridge-leaving patterns among $\binom{16}{2} = 120$ double erasures ($24/120 = 20\%$), and exactly $24$ zero-visibility surviving edges among $120 \times 14 = 1680$ pairs ($24/1680 = 1/70$).
+
+(iii) In $2 \times K_5$, each $K_5$ has $\lambda(K_5) = 4$, so deleting any $2$ edges leaves $\lambda(K_5 \setminus S) \ge 2$ and hence $0/190$ bridges. To attain the maximum effective resistance (minimum visibility) of a surviving edge $i = (u, v)$ after deleting $2$ edges from one $K_5$, note that deleting two edges not incident to $i$ reduces the number of edge-disjoint paths between $u$ and $v$ most strongly when both deleted edges are incident to one endpoint of $i$ (say $u$), lowering $\deg(u)$ from $4$ to $2$. Then $u$ connects to the remaining $K_4$ solely via $i = (u, v)$ and one other edge $(u, w)$. Inside $K_4$, symmetry gives $\Reff^{K_4}(v, w) = 2/4 = 1/2$; placing $(u, w)$ (resistance $1$) in series with $K_4$ yields an alternate path of resistance $1 + 1/2 = 3/2$ in parallel with $i$ (resistance $1$). Hence $\Reff(i) = \frac{1 \cdot (3/2)}{1 + 3/2} = \frac{3}{5} = 0.60$, and by~\eqref{eq:vis_reff}, $\|C_{-S} e_i\|_2^2 = 1 - \frac{3}{5} = \frac{2}{5} = 0.40$. Every other 2-edge deletion configuration in $K_5$ (either deleting 1 edge from $u$ and 1 elsewhere, or deleting 2 disjoint edges in $K_5 \setminus \{u\}$) leaves a strictly higher parallel conductance between $u$ and $v$ (by Rayleigh's monotonicity law), confirming~\eqref{eq:2k5_floor}.
+\end{proof}
+
+Finally, we establish the two hard physical boundaries of differential cycle recovery.
+
+\begin{namedtheorem}[Theorem EEG.8 (Electrode-Artifact Indistinguishability / Cycle-Blindness Boundary)]
+\label{thm:EEG8}
+Let $a \in \R^n$ be any \emph{pre-differencing} scalp or electrode-pin potential perturbation (single-electrode pop, ocular EOG field, muscle EMG field, or reference drift), yielding $y = B(x + a) + \varepsilon$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item $C y = C(B(x + a) + \varepsilon) = C \varepsilon$, identically independent of $a$;
+  \item every potential-equivariant estimator $f(y) = W_0^\top y + g(Cy)$ incurs exact error
+  \begin{equation}
+    f(B(x + a) + \varepsilon) - L^\top x = L^\top a + W_0^\top \varepsilon + g(C\varepsilon).
+    \label{eq:electrode_blind}
+  \end{equation}
+\end{enumerate}
+In particular, when $\varepsilon = 0$ and $g(0) = 0$, every potential-equivariant estimator---whether linear BLUE, Huber IRLS, Bayes attention oracle, or neural CE-MLP---incurs the exact same error $L^\top a$ and achieves zero artifact suppression relative to the linear BLUE.
+\end{namedtheorem}
+
+\begin{proof}
+Immediate from $CB = 0$ and~\eqref{eq:equivariance}: $f(B(x+a) + \varepsilon) = f(Bx + \varepsilon + Ba) = f(Bx+\varepsilon) + L^\top a = L^\top x + L^\top a + W_0^\top \varepsilon + g(C\varepsilon)$.
+\end{proof}
+
+\begin{namedtheorem}[Theorem EEG.9 (Missing-Electrode Vertex Impossibility and Patch-Contrast Bound)]
+\label{thm:EEG9}
+Suppose an entire electrode vertex $v_0 \in V_r$ fails completely, erasing all incident edges $E(v_0) := \{e \in E : v_0 \in e\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Algebraic Impossibility:} For any target $\ell \in \R^n$ with $\ell_{v_0} \neq 0$, $\ell \notin \im(B_{-E(v_0)}^\top)$, $d_\ell(B_{-E(v_0)}) = 0$, and the worst-case estimation error over unconstrained $x \in \R^n$ is $+\infty$.
+  \item \textbf{Patch-Contrast Smoothness Bound:} Suppose $\ell$ satisfies~\eqref{eq:zerosum} and the surviving component $G[V_r \setminus \{v_0\}]$ remains connected (true for every vertex of $K_5 \setminus 2e$ and $K_5$). For any spatial interpolation weight vector $p \in \R^n$ supported on $V_r \setminus \{v_0\}$ with $\sum_{j \in V_r \setminus \{v_0\}} p_j = 1$, define the surrogate contrast $\tilde{\ell} := \ell - \ell_{v_0}(e_{v_0} - p)$. Then $\tilde{\ell} \in \im(B_{-E(v_0)}^\top)$ is exactly recoverable from the surviving differential channels, with exact noiseless approximation bias
+  \begin{equation}
+    \left|(\ell - \tilde{\ell})^\top x\right| = |\ell_{v_0}| \cdot \left|x_{v_0} - \sum_{j \in V_r \setminus \{v_0\}} p_j x_j\right|.
+    \label{eq:patch_bound}
+  \end{equation}
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{proof}
+(i) Every row of $B_{-E(v_0)}$ vanishes in column $v_0$, so $e_{v_0} \in \ker(B_{-E(v_0)})$. Since $\ell^\top e_{v_0} = \ell_{v_0} \neq 0$, Fredholm duality gives $\ell \notin \im(B_{-E(v_0)}^\top)$ and $d_\ell(B_{-E(v_0)}) = 0$. Shifting $x \mapsto x + \tau e_{v_0}$ ($\tau \in \R$) leaves $y_{-E(v_0)}$ invariant while shifting $\ell^\top x$ by $\tau \ell_{v_0}$, making worst-case error unbounded.
+
+(ii) By construction, $\tilde{\ell}_{v_0} = \ell_{v_0} - \ell_{v_0} = 0$, and on $V_r \setminus \{v_0\}$,
+\[
+  \sum_{v \in V_r \setminus \{v_0\}} \tilde{\ell}_v = \sum_{v \in V_r} \ell_v - \ell_{v_0}\!\left(1 - \sum_{j \in V_r \setminus \{v_0\}} p_j\right) = 0 - 0 = 0.
+\]
+Since $G[V_r \setminus \{v_0\}]$ is connected (and other components are unaffected), Theorem~\textbf{EEG.1} guarantees $\tilde{\ell} \in \im(B_{-E(v_0)}^\top)$. Finally, $(\ell - \tilde{\ell})^\top x = \ell_{v_0}(e_{v_0} - p)^\top x = \ell_{v_0}(x_{v_0} - \sum_{j} p_j x_j)$, giving~\eqref{eq:patch_bound}.
+\end{proof}
+
+For the C3 Hjorth Laplacian ($\ell_{C3} = 1$, $\ell_j = -1/4$ on the four neighbors), Theorem~\textbf{EEG.9}(ii) yields a sharp contrast between surround loss and center loss: losing a \emph{neighbor} electrode ($|\ell_{v_0}| = 1/4$) admits the exact 3-neighbor Hjorth surrogate $\tilde{\ell}$ with bias $\frac{1}{4}|x_{v_0} - \bar{x}_{N \setminus \{v_0\}}|$, whereas losing the \emph{center} electrode ($|\ell_{C3}| = 1$) with uniform $p$ gives $\tilde{\ell} = 0$ and error $|\ell^\top x|$ (100\% curvature loss), strictly requiring external wider-cap spline priors~\cite{perrin1989spherical}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_hardware_and_kill_control.pdf}
+  \caption{\textbf{Hardware Montage Ladder and Theorem~EEG.8 Cycle-Blindness Kill Control ($C_{\mathrm{electrode}}$, $N=96$ Confirmation Volunteers).} \emph{Top row (a1--a3):} Competing 10-electrode bilateral sensorimotor differential topologies. Disconnecting the left (C3) and right (C4) hemispheres in \texttt{target\_priced\_k5m2\_16e} (a2) gains an extra cycle dimension ($\dim\cC = 8$ vs.\ $7$ in the equal-wire connected comparator a1); adding $4$ intra-hemispheric chords (green, a3) yields the provable global minimum $2 \times K_5$ ($20$ edges) for simultaneous $s=1$ erasure plus $b=1$ spike recovery. \emph{Bottom row (b1--b2):} Mandatory $C_{\mathrm{electrode}}$ kill control across all $96$ untouched volunteers under matched target error energy ($\sim 7.5\,\uVs$). Post-differencing edge spikes (Case~A) trigger strong cycle residuals (mean $3.61\,\uV$) and $36\times$--$123\times$ MSE suppression, whereas pre-differencing single-electrode artifacts (Case~B) are algebraically annihilated ($\max\|Cy_B\|_2 = 2.97 \times 10^{-13}\,\uV$, $\sim 10^{14}\times$ gap) with exact $1.0000\times$--$1.0001\times$ BLUE parity.}
+  \label{fig:hardware_kill}
+\end{figure}
+
+\section{Machine-Verified Lean 4 Formal Backbone}
+\label{sec:lean}
+
+To eliminate algebraic proof gaps in our core factorization, duality, and graph-cut theorems, we mechanized the algebraic backbone of Theorems~\textbf{P.1--P.3}, \textbf{EEG.1--EEG.2}, and \textbf{EEG.3--EEG.4} (\textbf{N.3--N.5}) in Lean~4 (\texttt{leanprover/lean4:v4.33.0}) using Mathlib (\texttt{v4.33.0}). All declarations compile cleanly under \texttt{lake build Vor.Gnomon.All} with exit status \texttt{0}, \texttt{0} errors, \texttt{0} warnings, \texttt{0} \texttt{sorry}, \texttt{0} custom axioms, and \texttt{0} \texttt{native\_decide}. Running \texttt{\#print axioms} inside \texttt{Vor.Gnomon.All} certifies that every verified theorem depends solely on Lean's standard logical foundation \texttt{[propext, Classical.choice, Quot.sound]}.
+
+Table~\ref{tab:lean_ledger} provides the complete module-by-module verification ledger, explicitly demarcating the $27$ machine-verified declarations supporting this paper (audited alongside $9$ companion attention-module declarations in \texttt{Vor.Gnomon.All} for $36$ total workspace declarations) from the continuous-probabilistic and combinatorial theorems proved on paper in Sections~\ref{sec:equivariant}--\ref{sec:boundaries}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Exact Machine-Verification Ledger (Lean~4 \texttt{v4.33.0}, Mathlib \texttt{v4.33.0}).} All $27$ paper-core declarations compile with zero \texttt{sorry}, zero custom axioms, and exact trust base \texttt{[propext, Classical.choice, Quot.sound]} via \texttt{Vor.Gnomon.All}.}
+\label{tab:lean_ledger}
+\footnotesize
+\begin{tabular}{@{}p{0.25\textwidth}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Lean 4 Module / Status} & \textbf{Paper Scope} & \textbf{Exact Audited Declarations / Boundary} \\
+\midrule
+\texttt{Vor.Gnomon.}\newline\texttt{EquivariantNullspace} \newline ($8$ theorems, VERIFIED) &
+\textbf{EEG.3} (\textbf{N.3--N.4}), \textbf{EEG.4} (\textbf{N.5}) &
+\texttt{equivariant\_\allowbreak iff\_\allowbreak residual\_\allowbreak factorization}, \texttt{residual\_\allowbreak invariance}, \texttt{residual\_\allowbreak invariance\_\allowbreak of\_\allowbreak eq}, \texttt{mse\_\allowbreak pythagorean}, \texttt{blue\_\allowbreak orthogonality\_\allowbreak barrier}, \texttt{blue\_\allowbreak orthogonality\_\allowbreak barrier\_\allowbreak strict}, \texttt{mse\_\allowbreak converse\_\allowbreak improvement\_\allowbreak eq}, \texttt{mse\_\allowbreak converse\_\allowbreak improvement\_\allowbreak strict} \\
+\addlinespace[4pt]
+\texttt{Vor.Gnomon.}\newline\texttt{GraphCutContrast} \newline ($10$ theorems, VERIFIED) &
+\textbf{EEG.1}, \textbf{EEG.2}, graph \textbf{EEG.3} &
+\texttt{mem\_\allowbreak range\_\allowbreak adjoint\_\allowbreak iff\_\allowbreak ortho\_\allowbreak ker}, \texttt{incidence\_\allowbreak adjunction}, \texttt{incidence\_\allowbreak eq\_\allowbreak zero\_\allowbreak iff\_\allowbreak const\_\allowbreak on\_\allowbreak components}, \texttt{range\_\allowbreak transpose\_\allowbreak zero\_\allowbreak sum\_\allowbreak on\_\allowbreak ker}, \texttt{range\_\allowbreak transpose\_\allowbreak zero\_\allowbreak sum\_\allowbreak on\_\allowbreak components}, \texttt{mem\_\allowbreak range\_\allowbreak transpose\_\allowbreak iff\_\allowbreak zero\_\allowbreak on\_\allowbreak ker}, \texttt{mem\_\allowbreak range\_\allowbreak transpose\_\allowbreak iff\_\allowbreak zero\_\allowbreak sum\_\allowbreak on\_\allowbreak components}, \texttt{mem\_\allowbreak range\_\allowbreak transpose\_\allowbreak iff\_\allowbreak zero\_\allowbreak sum\_\allowbreak on\_\allowbreak clopen}, \texttt{cycle\_\allowbreak zero\_\allowbreak cortical\_\allowbreak leakage}, \texttt{equivariant\_\allowbreak graph\_\allowbreak corrector} \\
+\addlinespace[4pt]
+\texttt{Vor.Gnomon.}\newline\texttt{TargetErasureDistance} \newline ($9$ theorems, VERIFIED) &
+\textbf{P.1}, \textbf{P.2}, \textbf{P.3} &
+\texttt{erasure\_\allowbreak survival\_\allowbreak ker}, \texttt{erasure\_\allowbreak survival\_\allowbreak recoverable}, \texttt{erasure\_\allowbreak survival\_\allowbreak of\_\allowbreak dist}, \texttt{deletion\_\allowbreak decrement\_\allowbreak of\_\allowbreak bound}, \texttt{deletion\_\allowbreak decrement\_\allowbreak lower\_\allowbreak bound}, \texttt{deletion\_\allowbreak decrement\_\allowbreak exact}, \texttt{suppSize\_\allowbreak incidence\_\allowbreak ge\_\allowbreak of\_\allowbreak cut\_\allowbreak bound}, \texttt{suppSize\_\allowbreak incidence\_\allowbreak indicator\_\allowbreak eq\_\allowbreak cutSize}, \texttt{targetErasureDist\_\allowbreak incidence\_\allowbreak eq\_\allowbreak minCut} \\
+\addlinespace[4pt]
+\texttt{Vor.Gnomon.All} \newline (Unified Axiom Audit) &
+Build Gate &
+Imports all three EEG/acquisition modules above ($27$ theorems) plus one companion module ($9$ theorems; $36$ total audited); \texttt{\#print axioms} certifies strictly \texttt{[propext, Classical.choice, Quot.sound]}. \\
+\midrule
+\textbf{Proved on Paper} \newline (Not yet mechanized in Lean~4) &
+Continuous \textbf{N.5} step, \textbf{EEG.5--EEG.9} &
+Continuous Gaussian zero-covariance $\Rightarrow$ conditional independence ($\E[W_0^\top \varepsilon \mid C\varepsilon]=0$); Gaussian-mixture softmax-attention oracle and Woodbury rank-1 formula (\textbf{EEG.5}); 16-edge impossibility and $2\times K_5$ optimality (\textbf{EEG.6}); $\|Ce_i\|_2^2 = 1-\Reff(i)$ and $24/120$ bridge / $1/70$ visibility counts (\textbf{EEG.7}); electrode-artifact blindness (\textbf{EEG.8}); vertex impossibility and patch-contrast bound (\textbf{EEG.9}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preregistered Empirical Evaluation on PhysioNet \texttt{EEGMMIDB}}
+\label{sec:experiments}
+
+\subsection{Protocol, Discovery/Confirmation Quarantine, and Cohort Accounting}
+\label{sec:protocol}
+
+We evaluate our framework on PhysioNet \texttt{EEGMMIDB} v1.0.0~\cite{schalk2004bci2000,goldberger2000physionet}, using imagined left- vs.\ right-fist motor-imagery runs \texttt{R04}, \texttt{R08}, and \texttt{R12} across the $10$ sensorimotor electrodes $\cV_L = \{\text{C3, FC3, CP3, C1, C5}\}$ and $\cV_R = \{\text{C4, FC4, CP4, C2, C6}\}$. To eliminate data snooping and researcher degrees of freedom, we enforced a strict \emph{commit-before-look} split:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Discovery Split (\texttt{S001--S010}):} Used exclusively for combinatorial audits, estimator implementation, and feature-bank selection.
+  \item \textbf{Frozen Preregistration:} Before downloading or inspecting any file from \texttt{S011--S109}, the complete protocol, topologies, hyperparameters, stress models, negative controls, and Bonferroni-controlled primary endpoints ($\sum_{j=1}^5 \alpha_j = 0.050$) were frozen and hashed (\texttt{SHA-256}: \texttt{985E4F75C754D656C484DCDA3417A4A9D1757ED608A5475060C3E46A8B3AD4C5}).
+  \item \textbf{Single-Shot Confirmation (\texttt{S011--S109}, $99$ Volunteers):} Executed \emph{once} with zero tuning or re-runs. Mechanical EDF-header inclusion rules (all 3 runs parsed cleanly, $64$ channels containing all $10$ required electrodes, sampling rate $|f_s - 160.0| < 0.5\,\mathrm{Hz}$, $\ge 3$ valid \texttt{T1} and \texttt{T2} $4\,\mathrm{s}$ epochs $[0.5\,\mathrm{s}, 4.0\,\mathrm{s}]$ per run and $\ge 10$ per class overall; zero accuracy-based exclusions) yielded $N_{\mathrm{eval}} = 96/99$ evaluable volunteers. Exactly $3$ subjects were excluded solely for recorded sampling rate $f_s = 128.00\,\mathrm{Hz} \neq 160.0\,\mathrm{Hz}$ across all three runs: \texttt{S088}, \texttt{S092}, and \texttt{S100}.
+\end{itemize}
+
+\paragraph{Montages, Estimators, and Zero-Human-EEG Training.}
+We compare five frozen topologies: \texttt{target\_priced\_k5m2\_16e} ($2\times(K_5\setminus 2e)$, $16$e, $c=2$, $\dim\cC=8$, $d_\ell=3$), \texttt{two\_k5\_20e} ($2\times K_5$, $20$e, $c=2$, $\dim\cC=12$, $d_\ell=4$), strong equal-wire connected comparator \texttt{connected\_lambda3\_16e} ($16$e, $c=1$, $\dim\cC=7$, global $\lambda=3$, with $4$ inter-hemispheric bridges), conventional \texttt{star\_plus\_flanks\_16e} ($16$e, $0$ cycles), and clinical \texttt{longitudinal\_chain\_16e} ($16$e, $0$ cycles). Four strictly potential-equivariant estimators operate on identical observations $y = Bx + \varepsilon$: (1) \texttt{blue\_linear} ($W_0^\top y$); (2) \texttt{kirchhoff\_huber\_irls} (zero-training Huber IRLS, $\delta = 1.5\sigma_0 = 7.5\,\uV$, $12$ iterations initialized at BLUE); (3) \texttt{cycle\_mixture\_attention\_oracle} (exact $17$-hypothesis Theorem~\textbf{EEG.5} softmax attention posterior); and (4) \texttt{cycle\_equiv\_mlp} (Theorem~\textbf{EEG.3} 1-hidden-layer \texttt{tanh} MLP, width $48$, ridge $10^{-5}$, L-BFGS-B \texttt{maxiter=200}, analytic gradient check $\le 4.34 \times 10^{-10}$), trained \emph{once} prior to reading any \texttt{S011--S109} EDF file on $50{,}000$ synthetic noise-only pairs $(C\varepsilon, -W_0^\top\varepsilon)$ (seed \texttt{81014}).
+
+\paragraph{Stress Regimes, Downstream Classifier, and Negative Controls.}
+Each confirmation volunteer $s$ receives an independent deterministic fault seed $90000 + s$ with common random numbers across methods:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $S_{\mathrm{primary}}$ (edge burst stress): i.i.d.\ $\sigma_0 = 5\,\uV$ Gaussian edge noise plus per-sample probability $p_{\mathrm{pop}} = 0.08$ single-edge $\sigma_{\mathrm{burst}} = 80\,\uV$ Gaussian spike (uniform over $h \in \{1,\dots,16\}$).
+  \item $S_{\mathrm{del2}}$ (2-edge erasure): $15$ independent random $2$-edge deletions per volunteer with $5\,\uV$ edge noise across all four $16$-edge montages.
+  \item $S_{\mathrm{sim11}}$ (simultaneous $s=1, b=1$): $15$ independent $(1\text{-erased-edge}, 1\text{-surviving-spiked-edge})$ pairs ($5\,\uV$ base + $80\,\uV$ burst) comparing \texttt{target\_priced\_k5m2\_16e} vs.\ \texttt{two\_k5\_20e} under Huber IRLS.
+  \item \textbf{Downstream Motor-Imagery Classifier:} Leave-one-run-out (LORO) shrinkage LDA ($\text{shrinkage}=0.20$), calibrated strictly on $2$ clean runs and evaluated on the held-out faulted 3rd run. Primary arm (\texttt{2filter\_1band\_8\_30}, $3$ features): C3/C4 Hjorth Laplacian $8$--$30\,\mathrm{Hz}$ log band-powers $(\log P_L, \log P_R, \log P_L - \log P_R)$. Secondary arm (\texttt{6filter\_3band}, $27$ features, same $16$ wires): C3/C4 Laplacians plus orthogonal anterior--posterior and medial--lateral gradients across $8$--$12$, $13$--$20$, and $20$--$30\,\mathrm{Hz}$.
+  \item \textbf{Mandatory Negative Controls:} $C_{\mathrm{gauss}}$ (pure $5\,\uV$ Gaussian, $p_{\mathrm{pop}} = 0$, testing Theorem~\textbf{N.5}); $C_{\mathrm{electrode}}$ (matched target error energy $\sim 7.5\,\uVs$ Case~A edge spike vs.\ Case~B pre-differencing single-electrode artifact, testing Theorem~\textbf{EEG.8}); and $C_{\mathrm{shift}}$ ($100\times$ cortical + common-mode shift, testing Theorem~\textbf{EEG.3}).
+\end{itemize}
+
+\subsection{Exact Combinatorial Verification of the Hardware Ladder (\textbf{EEG.6--EEG.7})}
+\label{sec:comb_verify}
+
+Table~\ref{tab:comb_ladder} and Figure~\ref{fig:bridges}(a--b) verify Theorems~\textbf{EEG.6--EEG.7} exhaustively across every deletion and fault pattern. Both $16$-edge topologies (\texttt{target\_priced\_k5m2\_16e} and \texttt{connected\_lambda3\_16e}) achieve $120/120$ ($100\%$) 2-erasure target survival yet suffer \emph{precisely} $24/120$ ($20\%$) bridge-leaving double erasures and $24/1680 = 1/70$ zero-visibility surviving edges, matching Theorem~\textbf{EEG.7} to numerical precision ($\max\big|\|C_{-S} e_i\|_2^2 - (1-\Reff(i))\big| \le 1.55 \times 10^{-15}$). Under exhaustive $\ell_1$-LP recovery across all $240$ ordered $(1\text{-erasure}, 1\text{-spike})$ pairs, $16$-edge montages fail on $23$--$24$ pairs ($90.4\%$ / $90.0\%$), whereas $2 \times K_5$ ($20$e) achieves $380/380$ ($100\%$) exact simultaneous $s=1,b=1$ recovery, $1140/1140$ ($100\%$) triple-erasure survival, $0/190$ bridges, and exact minimum 2-deletion visibility $0.4000$ across all $3420$ surviving pairs. On the discovery held-out subjects (\texttt{S008--S010}, $18{,}000$ samples), $S_{\mathrm{primary}}$ 2-target MSE drops from $14.30\,\uVs$ (BLUE; $107.47\,\uVs$ on spiked samples) to $6.76$ (Huber), $6.65$ (CE-MLP, $1.030\times$ Oracle), and $6.46\,\uVs$ (Bayes Attention Oracle; $7.72\,\uVs$ on spiked samples), respecting the Bayes lower bound identically.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Exact Combinatorial Hardware Ladder Audit (Theorems~EEG.6--EEG.7).} Analytical BLUE noise variance uses $\sigma_0 = 5\,\uV$ (baseline $\sigma_0^2/4 = 6.25\,\uVs$).}
+\label{tab:comb_ladder}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Montage ($n=10$)} & $m\,/\,c\,/\,\dim\cC$ & \textbf{2-Del Surv.} & \textbf{2-Del Mean / Worst} & \textbf{2-Del Bridges} & \textbf{Min Vis.} & \textbf{Simul.\ $s{=}1,b{=}1$} \\
+ & & \textbf{(Target)} & \textbf{BLUE Var.\ ($\uVs$)} & \textbf{(\& Zero-Vis.)} & $\|C_{-S} e_i\|_2^2$ & \textbf{Exact LP Recov.} \\
+\midrule
+\texttt{connected\_lambda3\_16e} & $16 / 1 / 7$ & $120/120$ & $8.35 / 15.63$ & $24/120$ ($24/1680$) & $0.000$ & $216/240$ ($90.0\%$) \\
+\texttt{target\_priced\_k5m2\_16e} & $16 / 2 / 8$ & $120/120$ & $7.95 / 10.94$ & $24/120$ ($24/1680$) & $0.000$ & $217/240$ ($90.4\%$) \\
+\texttt{two\_k5\_20e} ($2 \times K_5$) & $20 / 2 / 12$ & $190/190^\dagger$ & $7.39 / 10.16$ & $\mathbf{0/190}$ ($\mathbf{0/3420}$) & $\mathbf{0.400}$ & $\mathbf{380/380}$ ($\mathbf{100\%}$) \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\scriptsize $^\dagger$Also survives $1140/1140$ ($100\%$) 3-edge erasures (mean BLUE var.\ $8.16\,\uVs$, worst $17.97\,\uVs$). Max $|\|Ce_i\|^2-(1-\Reff(i))| \le 1.55 \times 10^{-15}$.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_target_vs_witness_bridges.pdf}
+  \caption{\textbf{Target Survival vs.\ Diagnostic Witness Survival (Theorems~EEG.6--EEG.7 and Confirmation Endpoint~E5).} \textbf{(a)} Both $16$-edge graphs achieve $100\%$ 2-erasure target survival ($120/120$) yet leave $24/120$ ($20\%$) bridge patterns and fail simultaneous $s=1,b=1$ on $23$--$24/240$ pairs, whereas $2 \times K_5$ ($20$e) attains $100\%$ on all three criteria. \textbf{(b)} Exact empirical confirmation of $\|C_{-S} e_i\|_2^2 = 1 - \Reff(i)$ across all $1680$ ($16$e) and $3420$ ($20$e) surviving 2-deletion edge pairs, exposing the exact $24/1680 = 1/70$ bridge blind spot vs.\ the $0.40$ visibility floor of $2 \times K_5$. \textbf{(c)} Confirmation Endpoint~\textbf{E5} ($S_{\mathrm{sim11}}$, $N=96$ untouched volunteers): upgrading $16\text{e} \to 20\text{e}$ reduces simultaneous-fault MSE unanimously on $96/96$ volunteers ($22.45 \to 10.15\,\uVs$, $2.21\times$ drop, $p = 1.26 \times 10^{-29}$).}
+  \label{fig:bridges}
+\end{figure}
+
+\subsection{Single-Shot 96-Volunteer Confirmation Results (\textbf{E1--E5} and Negative Controls)}
+\label{sec:confirm_results}
+
+Table~\ref{tab:scorecard} reports the complete preregistered primary scorecard at $N_{\mathrm{eval}} = 96$ (realized exact one-sided binomial critical thresholds: $k_{\mathrm{crit}} = 60/96$ at $\alpha = 0.010$ and $\alpha = 0.015$, where $p(60) = 0.00918$ and $p(59) = 0.01577$; $k_{\mathrm{crit}} = 62/96$ at $\alpha = 0.005$, $p(62) = 0.00279$), and Figure~\ref{fig:mse_confirm} displays the full per-volunteer distributions for \textbf{E1}, \textbf{E2}, and $C_{\mathrm{gauss}}$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Frozen Single-Shot Preregistered Confirmation Scorecard (\texttt{EEG-MI-15}, $N_{\mathrm{eval}} = 96/99$ Untouched Volunteers, $\sum \alpha_j = 0.050$).} All numbers are verbatim from the single-shot confirmation run.}
+\label{tab:scorecard}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.045\textwidth}p{0.20\textwidth}cc>{\centering\arraybackslash}p{0.105\textwidth}>{\centering\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Endpoint / Control} & $\alpha_j$ ($k_{\mathrm{crit}}$) & \textbf{W/L/T} & \textbf{Cons.\ Sign $p$} & \textbf{Wilcoxon / Comp.} & \textbf{Effect Size [95\% CI] \& Verdict} \\
+\midrule
+\textbf{E1} & $S_{\mathrm{del2}}$ vs.\ \texttt{star+flanks} & $0.010$ ($60$) & $91/5/0$ & $8.15\times 10^{-22}$ & $2.21\times 10^{-17}$ & $\log R = +1.179$ [$+1.01,+1.35$] ($38.69\to 8.00\,\uVs$) \textbf{PASS} \\
+\textbf{E1b} & $S_{\mathrm{del2}}$ vs.\ \texttt{conn\_$\lambda$3} & $0.010$ ($60$) & $75/21/0$ & $1.35\times 10^{-8}$ & $1.60\times 10^{-10}$ & $\log R = +0.048$ [$+0.04,+0.06$] ($8.40\to 8.00\,\uVs$) \textbf{PASS} \\
+\textbf{E1c} & $S_{\mathrm{del2}}$ vs.\ \texttt{longit\_chain} & $0.010$ ($60$) & $96/0/0$ & $1.26\times 10^{-29}$ & $8.91\times 10^{-18}$ & $\log R = +1.597$ [$+1.40,+1.79$] ($65.19\to 8.00\,\uVs$) \textbf{PASS} \\
+\textbf{E2} & $S_{\mathrm{primary}}$ MSE (CE-MLP) & $0.010$ ($60$) & $96/0/0$ & $1.26\times 10^{-29}$ & $8.91\times 10^{-18}$ & $\log R = +0.765$ [$+0.76,+0.77$] ($14.25\to 6.63\,\uVs$) \textbf{PASS} \\
+\textbf{E3} & $S_{\mathrm{primary}}$ MI BA (\texttt{2f\_1b}) & $0.015$ ($60$) & $59/23/14$ & $1.58\times 10^{-2}$ & $p_{\mathrm{wilc}}=2.12\times 10^{-5}$\newline $p_{\mathrm{nt}}=4.36\times 10^{-5}$\newline $p_{\mathrm{split}}=1.53\times 10^{-4}$ & $\Delta\mathrm{BA} = +2.41\%$ [$+1.08,+3.82\%$] \textbf{MIXED}$^\ddagger$ \\
+\textbf{E4} & Clean Noninferiority & $0.010$ ($60$) & $96/0/0$ & $1.26\times 10^{-29}$ & $\max|\Delta\mathrm{BA}|=0.00$ & Exact identity ($\max|\Delta\mathrm{wf}|=0.00\,\uV$) \textbf{PASS} \\
+\textbf{E5} & $S_{\mathrm{sim11}}$ ($20\text{e}$ vs.\ $16\text{e}$) & $0.005$ ($62$) & $96/0/0$ & $1.26\times 10^{-29}$ & $8.91\times 10^{-18}$ & $\log R = +0.771$ [$+0.72,+0.82$] ($22.45\to 10.15\,\uVs$) \textbf{PASS} \\
+\midrule
+$C_{\mathrm{gauss}}$ & Pure $5\,\uV$ Gauss (\textbf{N.5}) & $\ge 95\%$ $\ge 0.99$ & $96/96$ & --- & Med: $1.014/1.012/1.002$ & Huber / CE-MLP / Oracle ($100\%$) \textbf{PASS} \\
+$C_{\mathrm{elec}}$ & Pre-diff.\ Art.\ (\textbf{EEG.8}) & $<10^{-11}\,\uV$ & $96/96$ & --- & $\max\|Cy_B\|=2.97\times 10^{-13}$ & Case~B $1.000\times$ vs.\ Case~A $0.008$--$0.028\times$ \textbf{PASS} \\
+$C_{\mathrm{shift}}$ & $100\times$ Shift (\textbf{EEG.3}) & $<10^{-9}\,\uV$ & $96/96$ & --- & Max $7.28\times 10^{-12}\,\uV$ & Identical across all 4 methods \textbf{PASS} \\
+\bottomrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\scriptsize $^\ddagger$Transparent \textbf{E3} reporting: passes paired Wilcoxon ($p=2.12\times 10^{-5}$), non-tied sign ($59/82$, $p=4.36\times 10^{-5}$), and split-ties sign ($66/96$, $p=1.53\times 10^{-4}$), but misses the conservative ties-as-non-wins gate ($60/96$, $p=0.00918$) by $1$ tie ($59/96$, $p=0.01577 > 0.015$).}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_confirm_96volunteers_mse.pdf}
+  \caption{\textbf{Single-Shot 96-Volunteer Confirmation of Waveform Recovery and the Gaussian BLUE Barrier (\textbf{E1}, \textbf{E2}, $C_{\mathrm{gauss}}$).} \textbf{(a) Endpoint~E1 ($S_{\mathrm{del2}}$):} Under $2$-edge erasures, \texttt{target\_priced\_k5m2\_16e} ($8.00\,\uVs$) beats \texttt{longitudinal\_chain} ($65.19\,\uVs$, $96/96$), \texttt{star\_plus\_flanks} ($38.69\,\uVs$, $91/96$), and the strong connected $\lambda=3$ comparator ($8.40\,\uVs$, $75/96$, $p = 1.35\times 10^{-8}$). \textbf{(b) Endpoint~E2 ($S_{\mathrm{primary}}$):} On identical $16$-edge measurements, all three cycle-equivariant methods beat linear BLUE ($14.25\,\uVs$) unanimously ($96/96$): Huber IRLS ($6.66\,\uVs$), zero-human-EEG CE-MLP ($6.63\,\uVs$, within $3.7\%$ of Bayes oracle), and Bayes Attention Oracle ($6.39\,\uVs$, approaching the $6.25\,\uVs$ Gaussian floor). \textbf{(c) Negative Control $C_{\mathrm{gauss}}$:} Under pure $5\,\uV$ Gaussian noise, $96/96$ volunteers stay $\ge 0.99$ with medians slightly above $1.00$ ($1.0142$, $1.0123$, $1.0019$), confirming Theorem~\textbf{N.5}.}
+  \label{fig:mse_confirm}
+\end{figure}
+
+\paragraph{Waveform Geometry, Cycle Denoising, and Hardware Ladder (\textbf{E1}, \textbf{E2}, \textbf{E4}, \textbf{E5}).}
+Every algebraic prediction transfers cleanly to $96$ unseen human brains:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{E1 ($S_{\mathrm{del2}}$ Geometry):} \texttt{target\_priced\_k5m2\_16e} reduces 2-erasure MSE to $8.00\,\uVs$, outperforming \texttt{longitudinal\_chain\_16e} ($65.19\,\uVs$, $8.15\times$ reduction, $96/96$), \texttt{star\_plus\_flanks\_16e} ($38.69\,\uVs$, $4.84\times$ reduction, $91/96$), and the strong equal-wire connected $\lambda=3$ comparator ($8.40\,\uVs$, $75/96$, $p = 1.35 \times 10^{-8}$).
+  \item \textbf{E2 ($S_{\mathrm{primary}}$ Cycle Denoising):} On identical observations, \texttt{cycle\_equiv\_mlp} cuts 2-target MSE from $14.25\,\uVs$ (BLUE) to $6.63\,\uVs$ on $96/96$ volunteers ($p = 1.26 \times 10^{-29}$), tracking zero-training Huber IRLS ($6.66\,\uVs$, $96/96$) and staying within $3.7\%$ of the exact Theorem~\textbf{EEG.5} Bayes Attention Oracle ($6.39\,\uVs$, $96/96$, approaching the $6.25\,\uVs$ spike-free Gaussian floor $\sigma_0^2/4$).
+  \item \textbf{E4 (Clean Noninferiority):} Exact agreement on $96/96$ volunteers ($\max|\Delta\mathrm{BA}| = 0.00$, $\max|\Delta\mathrm{wf}| = 0.00\,\uV$).
+  \item \textbf{E5 ($S_{\mathrm{sim11}}$ Hardware Ladder):} Upgrading from $16$e ($2 \times (K_5\setminus 2e)$) to $20$e ($2 \times K_5$) cuts simultaneous $s=1, b=1$ MSE by $2.21\times$ ($22.45 \to 10.15\,\uVs$) on $96/96$ volunteers ($p = 1.26 \times 10^{-29}$, Figure~\ref{fig:bridges}c).
+\end{itemize}
+
+\paragraph{Downstream Motor-Imagery Deployment (\textbf{E3}, Exploratory Responders, and Secondary Arm Null).}
+Table~\ref{tab:e3_detail} and Figure~\ref{fig:mi_recovery} present the complete downstream BCI decoding results with total transparency. On the primary \texttt{2filter\_1band\_8\_30} bank ($N=96$), $S_{\mathrm{primary}}$ edge spikes depress linear BLUE from $60.12\%$ (clean) to $55.85\%$ ($-4.27\%$). Cycle correction recovers $56.4\%$--$60.2\%$ of the spike collapse: \texttt{cycle\_equiv\_mlp} reaches $58.26\%$ ($\Delta\mathrm{BA} = +2.41\%$, 95\% CI $[+1.08\%, +3.82\%]$, $59$ wins vs.\ $23$ losses = $2.57{:}1$, Wilcoxon $p = 2.12 \times 10^{-5}$, non-tied sign $p = 4.36 \times 10^{-5}$, split-ties sign $p = 1.53 \times 10^{-4}$), closely matched by zero-training Huber IRLS ($58.33\%$, $+2.48\%$, $p_{\mathrm{wilc}} = 7.44 \times 10^{-5}$) and the Attention Oracle ($58.42\%$, $+2.57\%$, $p_{\mathrm{wilc}} = 4.18 \times 10^{-5}$). However, because $14/96$ volunteers (predominantly chance-level subjects across $\sim 45$ discrete epochs) produce exact integer-epoch ties ($\Delta\mathrm{BA} = 0.0$), counting all $14$ ties as non-wins yields $59/96$ ($p = 0.01577$), missing the conservative ties-as-non-wins $\alpha = 0.015$ threshold ($60/96$, $p = 0.00918$) by \emph{one single tie}.
+
+To diagnose this dilution transparently, Table~\ref{tab:e3_detail} also reports an explicitly labeled \emph{exploratory} subgroup of clean motor-imagery responders ($\mathrm{BA}_{\mathrm{clean}} \ge 0.65$, $n = 32/96$): here spikes collapse BLUE by $-11.95\%$ ($78.65\% \to 66.70\%$), and cycle correction recovers $+5.59\%$ to $+6.14\%$ ($23$ wins, $6$ losses, $3$ ties; $p_{\mathrm{wilc}} = 9.57 \times 10^{-5}$ for CE-MLP; $1.04 \times 10^{-4}$ for Oracle). Conversely, on the secondary \texttt{6filter\_3band} arm ($27$ features from the same $16$ wires, $N=96$), despite a large $2.10\times$--$2.22\times$ 6-target waveform MSE reduction ($14.88 \to 6.99$ Huber, $7.08$ CE-MLP, $6.69\,\uVs$ Oracle), downstream LORO BA shows an \emph{honest null} ($\mathrm{clean} = 60.51\%$, $\mathrm{BLUE} = 58.10\%$, $\mathrm{CE\text{-}MLP} = 58.70\%$, $\Delta\mathrm{BA} = +0.60\%$ $[-0.61\%, +1.88\%]$, $42\mathrm{W}/48\mathrm{L}/6\mathrm{T}$, $p_{\mathrm{wilc}} = 0.344$), because $27$ regularized features fit on $\sim 30$ calibration epochs suffer less initial spike degradation ($-2.41\%$ vs.\ $-4.27\%$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Detailed Downstream Motor-Imagery LORO Balanced Accuracy (\textbf{E3}, Exploratory Clean Responders, and Secondary \texttt{6filter\_3band} Arm).}}
+\label{tab:e3_detail}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Arm / Cohort} & \textbf{Estimator} & \textbf{Mean BA} & \textbf{Med.\ BA} & $\Delta\mathbf{BA}$ \textbf{vs.\ BLUE [95\% CI]} & \textbf{W / L / T} & $p_{\mathrm{all}}$ / $p_{\mathrm{nt}}$ & $p_{\mathrm{Wilcoxon}}$ \\
+\midrule
+\textbf{Primary} ($N=96$) & \texttt{clean\_ref} & $60.12\%$ & $56.68\%$ & $+4.27\%$ & --- & --- & --- \\
+\texttt{2filter\_1band} & \texttt{blue\_linear} & $55.85\%$ & $52.57\%$ & $0.00\%$ & --- & --- & --- \\
+($3$ features) & \texttt{kirchhoff\_huber} & $58.33\%$ & $53.51\%$ & $+2.48\%$ [$+1.17, +3.92\%$] & $55 / 26 / 15$ & $9.21\mathrm{e}{-}2$ / $8.44\mathrm{e}{-}4$ & $7.44\mathrm{e}{-}5$ \\
+ & \texttt{attn\_oracle} & $58.42\%$ & $53.16\%$ & $+2.57\%$ [$+1.23, +4.00\%$] & $56 / 28 / 12$ & $6.27\mathrm{e}{-}2$ / $1.49\mathrm{e}{-}3$ & $4.18\mathrm{e}{-}5$ \\
+ & \textbf{\texttt{cycle\_equiv\_mlp}} & $\mathbf{58.26\%}$ & $\mathbf{53.75\%}$ & $\mathbf{+2.41\%}$ [$+1.08, +3.82\%$] & $\mathbf{59 / 23 / 14}$ & $1.58\mathrm{e}{-}2$ / $\mathbf{4.36\mathrm{e}{-}5}$ & $\mathbf{2.12\mathrm{e}{-}5}$ \\
+\midrule
+\textbf{Exploratory} ($n=32$) & \texttt{clean\_ref} & $78.65\%$ & --- & $+11.95\%$ & --- & --- & --- \\
+Clean Responders & \texttt{blue\_linear} & $66.70\%$ & --- & $0.00\%$ & --- & --- & --- \\
+($\mathrm{BA}_{\mathrm{clean}} \ge 65\%$) & \texttt{kirchhoff\_huber} & $72.57\%$ & --- & $+5.86\%$ [$+3.02, +8.91\%$] & $23 / 6 / 3$ & $1.00\mathrm{e}{-}2$ / $1.16\mathrm{e}{-}3$ & $1.87\mathrm{e}{-}4$ \\
+ & \texttt{attn\_oracle} & $72.84\%$ & --- & $+6.14\%$ [$+3.38, +9.18\%$] & $23 / 6 / 3$ & $1.00\mathrm{e}{-}2$ / $1.16\mathrm{e}{-}3$ & $1.04\mathrm{e}{-}4$ \\
+ & \texttt{cycle\_equiv\_mlp} & $72.30\%$ & --- & $+5.59\%$ [$+2.91, +8.54\%$] & $23 / 6 / 3$ & $1.00\mathrm{e}{-}2$ / $1.16\mathrm{e}{-}3$ & $9.57\mathrm{e}{-}5$ \\
+\midrule
+\textbf{Secondary} ($N=96$) & \texttt{clean\_ref} & $60.51\%$ & $59.63\%$ & $+2.41\%$ & --- & --- & --- \\
+\texttt{6filter\_3band} & \texttt{blue\_linear} & $58.10\%$ & $57.11\%$ & $0.00\%$ & --- & --- & --- \\
+($27$ features, Null) & \texttt{kirchhoff\_huber} & $58.64\%$ & $57.11\%$ & $+0.55\%$ [$-0.59, +1.74\%$] & $44 / 44 / 8$ & $0.821$ / $0.542$ & $0.318$ \\
+ & \texttt{attn\_oracle} & $58.52\%$ & $57.02\%$ & $+0.43\%$ [$-0.77, +1.68\%$] & $44 / 45 / 7$ & $0.821$ / $0.584$ & $0.439$ \\
+ & \texttt{cycle\_equiv\_mlp} & $58.70\%$ & $57.11\%$ & $+0.60\%$ [$-0.61, +1.88\%$] & $42 / 48 / 6$ & $0.908$ / $0.770$ & $0.344$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_motor_imagery_recovery.pdf}
+  \caption{\textbf{Downstream Motor-Imagery LORO Balanced Accuracy (\textbf{E3}, Exploratory Clean Responders, and Secondary \texttt{6filter\_3band} Null).} \textbf{(a)} Paired CE-MLP vs.\ BLUE LORO BA on the primary 2-filter $8$--$30\,\mathrm{Hz}$ bank ($N=96$): $59$ wins, $23$ losses, $14$ ties ($\Delta\mathrm{BA} = +2.41\%$, Wilcoxon $p = 2.12\times 10^{-5}$, non-tied $p = 4.36\times 10^{-5}$, conservative ties-as-non-wins $59/96$, $p = 0.0158$, $1$ tie shy of $60/96$). \textbf{(b)} Mean BA ($\pm$ SE) across estimators for the full cohort ($N=96$) and the exploratory clean-responder subgroup ($\mathrm{BA}_{\mathrm{clean}} \ge 65\%$, $n=32$), where spikes drop BLUE by $-11.95\%$ and cycle correction recovers $+5.59\%$--$+6.14\%$. \textbf{(c)} Honest comparison of $\Delta\mathrm{BA}$ (mean and 95\% bootstrap CI) showing strong gains on the primary arm and responders vs.\ an honest deployment null ($+0.60\%$, $p = 0.344$) on the 27-feature secondary arm despite $2.10\times$ waveform denoising.}
+  \label{fig:mi_recovery}
+\end{figure}
+
+\paragraph{Mandatory Negative Controls ($3/3$ PASS).}
+All three negative controls validate our sharp theoretical boundaries without exception:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{$C_{\mathrm{gauss}}$ (Theorem~\textbf{N.5} Gaussian BLUE Barrier, Figure~\ref{fig:mse_confirm}c):} Under pure $5\,\uV$ Gaussian noise ($p_{\mathrm{pop}}=0$), $96/96$ ($100\%$) volunteers yield $\mathrm{MSE}(\text{cycle})/\mathrm{MSE}(\text{BLUE}) \ge 0.99$, with medians $1.0142$ (Huber), $1.0123$ (CE-MLP), and $1.0019$ (Oracle), verifying empirically that no equivariant nonlinearity beats the linear BLUE under Gaussian noise.
+  \item \textbf{$C_{\mathrm{electrode}}$ (Theorem~\textbf{EEG.8} Kill Control, Figure~\ref{fig:hardware_kill}b):} Under matched target error energy ($\sim 7.5\,\uVs$), post-differencing edge spikes (Case~A) produce $\text{mean } \|Cy_A\|_2 = 3.61\,\uV$ and median MSE ratios $0.0278$ (Huber, $36\times$ drop), $0.0206$ (CE-MLP, $49\times$ drop), and $0.0081$ (Oracle, $123\times$ drop). By contrast, pre-differencing single-electrode artifacts (Case~B) yield $\text{mean } \|Cy_B\|_2 = 1.74 \times 10^{-14}\,\uV$ and global $\max \|Cy_B\|_2 = 2.97 \times 10^{-13}\,\uV$ across all $96$ volunteers, with median ratios $1.0000$ (Huber), $1.0000$ (Oracle), and $1.0001$ (CE-MLP). (Discovery \texttt{S008--S010} additionally verified an ocular gradient pre-differencing field with identical exact invariance: $\max\|Cy\|_2 = 4.61 \times 10^{-13}\,\uV$, ratios $1.0000$--$1.0002$.)
+  \item \textbf{$C_{\mathrm{shift}}$ (Theorem~\textbf{EEG.3} Potential Equivariance):} Scaling cortical potentials $100\times$ with common-mode offsets across $48{,}000$ samples yields global maximum drift $7.28 \times 10^{-12}\,\uV$ across all four estimators ($137\times$ below the $10^{-9}\,\uV$ gate).
+\end{enumerate}
+
+\section{Limitations, Design Guidance, and Conclusion}
+\label{sec:discussion}
+
+\paragraph{Limitations and Physical Scope.}
+Three boundaries should guide any hardware deployment:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Simulated post-differencing faults:} While all scalp potentials in Section~\ref{sec:experiments} are real recorded human EEG waveforms from PhysioNet \texttt{EEGMMIDB}, the differential acquisition graph $B$ and edge faults $\varepsilon$ are applied in software. Bench validation on physical multi-channel differential EEG front-end hardware (measuring true cross-lead impedance coupling and multiplexer glitches) is the essential next experimental step.
+  \item \emph{Complementarity with unipolar/temporal artifact removal (\textbf{EEG.8--EEG.9}):} Cycle-equivariant recovery is \emph{not} a replacement for ocular/EMG removal~\cite{bigdelyshamlo2015prep,jas2017autoreject} or spherical-spline interpolation after full electrode lift-off~\cite{perrin1989spherical}. Rather, it acts as a zero-distortion, zero-subject-calibration \emph{first algebraic layer} that eliminates differential front-end channel faults before downstream temporal/spatial pipelines see the signal.
+  \item \emph{Downstream decoding sensitivity:} As shown by the contrast between our primary 2-filter arm ($\Delta\mathrm{BA}=+2.41\%$, $+5.59\%$ in responders, conservative-sign $1$ tie shy of $60/96$) and the secondary 27-feature arm ($+0.60\%$, $p=0.344$), large waveform MSE gains translate into BCI accuracy primarily when the target signal is both present (above-chance responder) and not already diluted across many heavily regularized features.
+\end{enumerate}
+
+\paragraph{Practical Hardware Design Guidance.}
+For a bilateral sensorimotor BCI targeting C3/C4 Laplacians (and arbitrary within-hemisphere zero-sum contrasts) on $10$ electrodes: (i) \emph{do not wire cross-hemispheric differential bridges} unless inter-hemispheric raw differences are explicit targets---disconnecting the two hemispheres gains a free cycle witness and strictly lowers 2-erasure error at $16$ wires; (ii) deploy $2 \times (K_5 \setminus 2e)$ ($16$ channels) when protecting against single-edge bursts or pure erasures ($s \le 2$ or $b \le 1$) and upgrade to $2 \times K_5$ ($20$ channels) whenever simultaneous erasure-plus-spike operation ($s=1, b=1$) or bridge-free post-erasure diagnostics are required; and (iii) pair the graph with either zero-training Huber IRLS (already within $0.5\%$ of neural CE-MLP on MSE and identical on MI BA) or a noise-only trained \texttt{cycle\_equiv\_mlp} / Bayes attention oracle when the burst distribution is characterized.
+
+\paragraph{Conclusion.}
+Target-priced differential measurement networks replace ad-hoc channel redundancy with exact combinatorial fault budgets and provably zero-leakage cycle recovery. By proving where signal survival diverges from diagnostic witness survival, certifying the algebraic backbone in Lean~4, and confirming every primary waveform prediction and negative control in a single-shot 96-volunteer human EEG study, we establish both the reach and the exact physical limits of cycle-equivariant neural acquisition.
+
+\begin{thebibliography}{99}
+
+\bibitem{barooah2006estimation}
+P.~Barooah and J.~P.~Hespanha,
+``Estimation on graphs from relative measurements: Distributed algorithms and fundamental limits,''
+in \emph{Proc.\ IEEE Int.\ Conf.\ on Distributed Computing in Sensor Systems (DCOSS)}, pp.~227--241, 2006.
+
+\bibitem{barooah2007estimation}
+P.~Barooah and J.~P.~Hespanha,
+``Estimation on graphs from relative measurements,''
+\emph{IEEE Control Systems Magazine}, vol.~27, no.~4, pp.~57--74, 2007.
+
+\bibitem{bigdelyshamlo2015prep}
+N.~Bigdely-Shamlo, T.~Mullen, C.~Kothe, K.-M.~Su, and K.~A.~Robbins,
+``The PREP pipeline: Standardized preprocessing for large-scale EEG analysis,''
+\emph{Frontiers in Neuroinformatics}, vol.~9, art.~16, 2015.
+
+\bibitem{goldberger2000physionet}
+A.~L.~Goldberger, L.~A.~N.~Amaral, L.~Glass, J.~M.~Hausdorff, P.~C.~Ivanov, R.~G.~Mark, J.~E.~Mietus, G.~B.~Moody, C.-K.~Peng, and H.~E.~Stanley,
+``PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals,''
+\emph{Circulation}, vol.~101, no.~23, pp.~e215--e220, 2000.
+
+\bibitem{hjorth1975source}
+B.~Hjorth,
+``An on-line transformation of EEG scalp potentials into orthogonal source derivations,''
+\emph{Electroencephalography and Clinical Neurophysiology}, vol.~39, no.~5, pp.~526--530, 1975.
+
+\bibitem{jas2017autoreject}
+M.~Jas, D.~A.~Engemann, Y.~Bekhti, F.~Raimondo, and A.~Gramfort,
+``Autoreject: Automated artifact rejection for MEG and EEG data,''
+\emph{NeuroImage}, vol.~159, pp.~417--429, 2017.
+
+\bibitem{jiang2011hodge}
+X.~Jiang, L.-H.~Lim, Y.~Yao, and Y.~Ye,
+``Statistical ranking and combinatorial Hodge theory,''
+\emph{Mathematical Programming}, vol.~127, no.~1, pp.~203--244, 2011.
+
+\bibitem{monticelli1999state}
+A.~Monticelli,
+\emph{State Estimation in Electric Power Systems: A Generalized Approach}.
+Boston, MA: Kluwer Academic Publishers, 1999.
+
+\bibitem{perrin1989spherical}
+F.~Perrin, J.~Pernier, O.~Bertrand, and J.~F.~Echallier,
+``Spherical splines for scalp potential and current density mapping,''
+\emph{Electroencephalography and Clinical Neurophysiology}, vol.~72, no.~2, pp.~184--187, 1989.
+
+\bibitem{schalk2004bci2000}
+G.~Schalk, D.~J.~McFarland, T.~Hinterberger, N.~Birbaumer, and J.~R.~Wolpaw,
+``BCI2000: A general-purpose brain--computer interface (BCI) system,''
+\emph{IEEE Transactions on Biomedical Engineering}, vol.~51, no.~6, pp.~1034--1043, 2004.
+
+\bibitem{schweppe1970power}
+F.~C.~Schweppe and J.~Wildes,
+``Power system static-state estimation, Part I: Exact model,''
+\emph{IEEE Transactions on Power Apparatus and Systems}, vol.~PAS-89, no.~1, pp.~120--125, 1970.
+
+\end{thebibliography}
+
+\end{document}

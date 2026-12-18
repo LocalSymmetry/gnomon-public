@@ -1,0 +1,145 @@
+{
+  "Q1_shaping_vs_spectral": {
+    "shaping_ceiling_E8_bpw": 0.1086,
+    "shaping_ceiling_Leech24_bpw": 0.1707,
+    "shaping_ceiling_inf_trellis_bpw": 0.2546,
+    "single_side_spectral_correlation_bpw": {
+      "powerlaw_alpha_0.5": 0.1021,
+      "powerlaw_alpha_1.0": 0.5184,
+      "powerlaw_alpha_1.5": 1.3385,
+      "powerlaw_alpha_2.0": 2.4506
+    }
+  },
+  "Q2_kronecker_gptq_and_allocation": {
+    "exact_2d_identity_max_rel_err": 1.2637288201734039e-14,
+    "mean_loss_ratio_2d_vs_1d_gptq": 0.4405,
+    "mean_loss_ratio_2d_vs_rtn": 0.1559,
+    "allocation_inversion": {
+      "Tr_H_A": 64.0,
+      "Tr_H_B": 64.0,
+      "sum_Schur_A": 2.9498,
+      "sum_Schur_B": 64.0,
+      "RTN_Fisher_A": 4.682141,
+      "RTN_Fisher_B": 4.620101,
+      "GPTQ_loss_A2": 0.210125,
+      "GPTQ_loss_B2": 4.620101,
+      "total_loss_RTN_imatrix_choice_A3_B2": 4.658592,
+      "total_loss_Schur_opt_choice_A2_B3": 1.035445,
+      "Schur_vs_imatrix_error_ratio": 0.2223
+    }
+  },
+  "Q3_gl_balanced_hadamard_and_gqq_ladder": {
+    "exact_optimality_max_rel_err": 9.90380754837699e-16,
+    "random_GL_bound_violations_out_of_1000": 0,
+    "hankel_truncation_emp_vs_exact_rel_err": 2.2135438642014358e-14,
+    "ablation_ladder_OOD_test": {
+      "3bit_WO_only_fisher_mse": {
+        "1_raw_RTN": 7.223401,
+        "2_raw_1D_GPTQ": 0.311812,
+        "3_orth_Had_1D_GPTQ_QuaRot": 0.573768,
+        "4_orth_Had_2D_KronGPTQ": 0.260817,
+        "5_GL_BalHad_1D_GPTQ": 0.132022,
+        "6_GNOMON_GQQ_GL_BalHad_2D_KronGPTQ": 0.066258
+      },
+      "3bit_JOINT_WO_plus_KV_fisher_mse": {
+        "1_raw_RTN_plus_raw_KV": 8.518481,
+        "3_orth_Had_1D_GPTQ_plus_Had_KV": 2.444899,
+        "6_GNOMON_GQQ_joint_WO_plus_KV": 0.239644
+      },
+      "3bit_free_bits_GQQ_vs_raw_1D_GPTQ": 1.117,
+      "3bit_free_bits_GQQ_vs_OrthHad_1D_GPTQ": 1.557,
+      "2bit_WO_only_fisher_mse": {
+        "1_raw_RTN": 29.605194,
+        "2_raw_1D_GPTQ": 2.231904,
+        "3_orth_Had_1D_GPTQ_QuaRot": 3.519896,
+        "4_orth_Had_2D_KronGPTQ": 4.031924,
+        "5_GL_BalHad_1D_GPTQ": 0.910729,
+        "6_GNOMON_GQQ_GL_BalHad_2D_KronGPTQ": 0.599327
+      },
+      "2bit_JOINT_WO_plus_KV_fisher_mse": {
+        "1_raw_RTN_plus_raw_KV": 44.719613,
+        "3_orth_Had_1D_GPTQ_plus_Had_KV": 30.782132,
+        "6_GNOMON_GQQ_joint_WO_plus_KV": 2.46841
+      },
+      "2bit_free_bits_GQQ_vs_raw_1D_GPTQ": 0.948,
+      "2bit_free_bits_GQQ_vs_OrthHad_1D_GPTQ": 1.277
+    }
+  },
+  "Q4_marchenko_pastur_inversion": {
+    "4.5x_t112": {
+      "t_over_nref": 0.875,
+      "mit_lstsq_ood_mse": 0.28984,
+      "topk_ood_mse": 0.13032,
+      "pa_am_ood_mse": 0.07134
+    },
+    "8x_t64": {
+      "t_over_nref": 0.5,
+      "mit_lstsq_ood_mse": 0.09203,
+      "topk_ood_mse": 0.20915,
+      "pa_am_ood_mse": 0.08704
+    },
+    "16x_t32": {
+      "t_over_nref": 0.25,
+      "mit_lstsq_ood_mse": 0.11,
+      "topk_ood_mse": 0.33833,
+      "pa_am_ood_mse": 0.1106
+    }
+  },
+  "Q5_gqa_hierarchical_eb_beta": {
+    "memory_overhead_G4_dk128_pct": 1.56,
+    "shared_beta": {
+      "ood_logZ_mse": 0.20383,
+      "ood_val_mse": 0.00321
+    },
+    "uncoupled_beta_naive": {
+      "ood_logZ_mse": 0.18235,
+      "ood_val_mse": 0.00328
+    },
+    "hierarchical_EB_beta_Thm_Q5b": {
+      "ood_logZ_mse": 0.06031,
+      "ood_val_mse": 0.0033
+    },
+    "logZ_reduction_EB_vs_shared_pct": 70.41,
+    "val_reduction_EB_vs_shared_pct": -2.8
+  },
+  "Q6_weight_kv_coupling": {
+    "uncompacted_3bit_K_mse": 0.009361,
+    "uncompacted_3bit_V_mse": 0.002883,
+    "compacted_8x_delta_K_mse": 0.018781,
+    "compacted_8x_delta_V_mse": 0.002028,
+    "K_amplification_under_8x_compaction": 2.01,
+    "V_amplification_under_8x_compaction": 0.7
+  },
+  "Q7_gated_deltanet": {
+    "deltanet_GLxO_max_output_diff": 4.1984918227186144e-13,
+    "decay_rho": 0.998,
+    "decay_tau": 500.0,
+    "horizon_error_sq": {
+      "T_128": {
+        "emp_state_err_sq": 0.467887,
+        "analytic_pred_sq": 0.47179
+      },
+      "T_256": {
+        "emp_state_err_sq": 5.378968,
+        "analytic_pred_sq": 5.467084
+      },
+      "T_512": {
+        "emp_state_err_sq": 45.009522,
+        "analytic_pred_sq": 46.42104
+      },
+      "T_1024": {
+        "emp_state_err_sq": 217.182882,
+        "analytic_pred_sq": 229.441741
+      },
+      "T_2048": {
+        "emp_state_err_sq": 479.951423,
+        "analytic_pred_sq": 521.651162
+      },
+      "T_4096": {
+        "emp_state_err_sq": 562.285505,
+        "analytic_pred_sq": 619.358346
+      }
+    },
+    "imatrix_T256_to_T4096_underpricing_factor": 104.53
+  }
+}

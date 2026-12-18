@@ -1,0 +1,21 @@
+{
+  "exact_Ok_x_GLk_max_diff": 1.2212453270876722e-14,
+  "3bit_all3_MLP_mse": {
+    "raw_GGUF": 0.6202,
+    "diag_AWQ": 0.47484,
+    "orth_Had_Ok": 0.65899,
+    "gnomon_GLk_BalancedHad": 0.03167,
+    "free_bits_vs_raw": 2.146,
+    "free_bits_vs_AWQ": 1.953,
+    "free_bits_vs_OrthHad": 2.189
+  },
+  "2bit_all3_MLP_mse": {
+    "raw_GGUF": 3.77679,
+    "diag_AWQ": 2.78522,
+    "orth_Had_Ok": 3.86058,
+    "gnomon_GLk_BalancedHad": 0.21827,
+    "free_bits_vs_raw": 2.056,
+    "free_bits_vs_AWQ": 1.837,
+    "free_bits_vs_OrthHad": 2.072
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "L1_asymmetric_complete_square_rel_err": 1.2914802158070018e-16,
+  "L2_Q8_gmd": {
+    "R_gmd_ortho_err": 1.2212453270876722e-15,
+    "S_comp_equalization_rel_err": 4.241359950139311e-12,
+    "S_bgmd_equalization_rel_err": 2.3939637700278565e-14,
+    "J_row_Q3_opt": 1239.266993,
+    "J_comp_Q8_opt_theory": 143.108351,
+    "J_comp_balanced_hadamard": 557.111324,
+    "J_comp_balanced_gmd": 421.128787,
+    "J_comp_full_gmd": 143.108351,
+    "J_comp_full_vs_theory_rel_err": 7.328440820385489e-14,
+    "AM_GM_sq_ratio": 8.6596,
+    "bal_gmd_vs_bal_had_ratio": 1.3229
+  },
+  "L3_Q9_deltanet": {
+    "max_step_energy_excess": 0.0,
+    "random_Z_frob": 25.5769,
+    "cubic_upper_bound_frob": 697.6933,
+    "orth_write_Z_sq_over_tau3": 0.124277,
+    "softplus_max_violation": -1.0305144302520945e-09
+  },
+  "Paley_Hadamards": {
+    "H20_ortho_err": 2.220446049250313e-16,
+    "H20_flatness_err": 0.0,
+    "H76_ortho_err": 1.1102230246251565e-15,
+    "H76_flatness_err": 0.0
+  },
+  "Mode_Constrained_Scale_Refit": {
+    "subspace_err_before": 0.161223,
+    "subspace_err_after_fp64": 4.2730842228344706e-16,
+    "subspace_err_after_fp16_scales": 0.000133,
+    "bulk_fro_ratio_after_vs_before": 1.1765
+  },
+  "Q4_wishart_variance_check": {
+    "mc_E_frob_sq": 8.3728,
+    "corrected_formula_TrC2_plus_d2_over_N": 8.359,
+    "old_buggy_TrC2_plus_d_over_N": 0.609
+  },
+  "Coupled_EB_GQA_KKT": {
+    "kkt_B0_err": 2.5372338958577585e-14,
+    "kkt_ug_max_err": 1.695981177630789e-14
+  }
+}

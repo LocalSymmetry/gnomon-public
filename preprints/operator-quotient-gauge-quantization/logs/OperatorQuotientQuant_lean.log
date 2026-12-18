@@ -1,0 +1,20 @@
+$ elan run leanprover/lean4:v4.33.0 lean -o build/OperatorQuotientQuant.olean OperatorQuotientQuant.lean
+'Gnomon.OperatorQuant.kronecker_gptq_2d_exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.exists_balanced_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.gl_row_risk_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.gl_chan_risk_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.gl_balanced_hadamard_achieves_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.diag_scaling_leaves_chan_risk_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.orth_vs_balanced_strict_gap_2x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.hankel_truncation_exact_mse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.gqa_vo_gl_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.deltanet_trajectory_gl_ortho_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.deltanet_horizon_sensitivity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.hierarchical_eb_nullspace_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+$ elan run leanprover/lean4:v4.33.0 lean -o build/OperatorQuotientExtras.olean OperatorQuotientExtras.lean
+'Gnomon.OperatorQuant.invCholCorr2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.compensation_shadow_allocation_inversion_2x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.rope_2d_conformal_dotProduct_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.OperatorQuant.radial_block_swiglu_gl_ortho_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

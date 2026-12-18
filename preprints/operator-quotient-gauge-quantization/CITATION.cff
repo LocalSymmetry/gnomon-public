@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite as a working draft and give the Git revision used."
+title: "Gnomon Operator-Quotient Gauge Theory for Sub-4-Bit Quantization and Coupled EB-GQA KV Compaction"
+authors:
+  - name: "LocalSymmetry / Gnomon"
+version: 0.2.0
+date-released: 2026-12-18
+repository-code: "https://github.com/LocalSymmetry/gnomon-public"
+url: "https://github.com/LocalSymmetry/gnomon-public/tree/main/preprints/operator-quotient-gauge-quantization"

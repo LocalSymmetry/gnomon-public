@@ -1,0 +1,178 @@
+{
+  "six": {
+    "base": 38,
+    "five_pure": 62,
+    "missed": [
+      7,
+      56
+    ],
+    "five_mixed": 64,
+    "extra": 26,
+    "six_pure": 64,
+    "one_odd": 64
+  },
+  "ternary": {
+    "codes": [
+      0,
+      16,
+      32,
+      4,
+      20,
+      36,
+      8,
+      24,
+      40,
+      1,
+      17,
+      33,
+      5,
+      21,
+      37,
+      9,
+      25,
+      41,
+      2,
+      18,
+      34,
+      6,
+      22,
+      38,
+      10,
+      26,
+      42
+    ],
+    "base": 26,
+    "kernel": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      -1,
+      1
+    ],
+    "extra": 1,
+    "rank": 27
+  },
+  "position": {
+    "calculator": {
+      "nullity": 0,
+      "witness": 0,
+      "restricted_ranks": [
+        0,
+        0
+      ],
+      "masks": [
+        3
+      ],
+      "base_independent": 12,
+      "omitted": 0
+    },
+    "used_mask": 12
+  },
+  "erc": {
+    "labeled": 210,
+    "columns": [
+      "C",
+      "P",
+      "S",
+      "T",
+      "F",
+      "W"
+    ],
+    "D": [
+      [
+        4,
+        2,
+        0,
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "mask": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "trade": [
+      1,
+      -2,
+      0,
+      1,
+      1,
+      -1
+    ],
+    "after_mask": [
+      0,
+      0,
+      1,
+      -1
+    ],
+    "unrestricted": {
+      "nullity": 0,
+      "witness": 0,
+      "restricted_ranks": [
+        0,
+        0
+      ],
+      "masks": [
+        3
+      ],
+      "base_independent": 60,
+      "omitted": 0
+    }
+  },
+  "jets": {
+    "start_rank": 2,
+    "free_rank": 3,
+    "scalar_rank": 2
+  }
+}

@@ -1,0 +1,265 @@
+% paper2_theory_backbone.tex — Complete Theorem, Proof, and Lean 4 Backbone for Paper 2
+% (Merged into main.tex once all preregistered GPT-2, Pythia-160M, and Qwen3-4B empirical tables land)
+
+\section{Mathematical Theory of Gauge-Calibrated and Prior-Anchored Attention Compaction}
+\label{sec:theory}
+
+Let a single causal attention head (or physical grouped-query attention KV head) hold a prefix segment of $L$ key--value pairs $\{(k_i, v_i)\}_{i=1}^{L}$ with $k_i \in \R^{d_k}$ (already scaled by $d_k^{-1/2}$) and $v_i \in \R^{d_v}$. Given any future query $q \in \R^{d_k}$, the segment's exact unnormalized partition mass and conditional attention output are
+\begin{equation}
+  Z(q) := \sum_{i=1}^{L} e^{q^\top k_i},
+  \qquad
+  \pi_i(q) := \frac{e^{q^\top k_i}}{Z(q)},
+  \qquad
+  F(q) := \sum_{i=1}^{L} \pi_i(q)\, v_i.
+  \label{eq:exact_attn}
+\end{equation}
+When the prefix segment is embedded inside a full causal sequence containing protected sink and recent tokens with aggregate mass $Z_{\mathrm{prot}}(q)$, reproducing \emph{both} $F(q)$ and the log-partition function $\log Z(q)$ is necessary and sufficient to preserve the exact full-head attention output for every future query $q$.
+
+A \emph{biased virtual KV cache} of budget $b \ll L$ consists of tuples $\{(k'_j, v'_j, \gamma_j)\}_{j=1}^{b}$ with $k'_j \in \R^{d_k}$, $v'_j \in \R^{d_v}$, and scalar additive logit biases $\gamma_j \in \R$, inducing
+\begin{equation}
+  \widehat{Z}(q) := \sum_{j=1}^{b} e^{q^\top k'_j + \gamma_j},
+  \qquad
+  \widehat{\pi}_j(q) := \frac{e^{q^\top k'_j + \gamma_j}}{\widehat{Z}(q)},
+  \qquad
+  \widehat{F}(q) := \sum_{j=1}^{b} \widehat{\pi}_j(q)\, v'_j.
+  \label{eq:virtual_attn}
+\end{equation}
+Fix an anchor query $q_0 \in \R^{d_k}$, and let $\pi_i := \pi_i(q_0)$ denote the anchor attention distribution on the original block, with weighted moments
+\begin{equation}
+  \bar{k} := \sum_{i=1}^{L} \pi_i k_i,
+  \qquad
+  \bar{v} := \sum_{i=1}^{L} \pi_i v_i,
+  \qquad
+  C := \Cov_{\pi}(v, k) = \sum_{i=1}^{L} \pi_i (v_i - \bar{v})(k_i - \bar{k})^\top,
+  \qquad
+  H := \Cov_{\pi}(k, k) = \sum_{i=1}^{L} \pi_i (k_i - \bar{k})(k_i - \bar{k})^\top.
+  \label{eq:moments}
+\end{equation}
+Standard exponential-family differentiation yields the exact local derivatives at $q_0$:
+\begin{equation}
+  \nabla \log Z(q_0) = \bar{k},
+  \qquad
+  \nabla^2 \log Z(q_0) = H,
+  \qquad
+  J_F(q_0) = C.
+  \label{eq:exp_family_derivs}
+\end{equation}
+
+\subsection{Virtual-Slot Rank Barrier and Exact Scale-Equivariant Gauge Invariance}
+\label{sec:rank_gauge}
+
+\begin{namedtheorem}[Theorem MMA.2 (Virtual-Slot Cross-Covariance Rank Lower Bound; Lean~4 Verified)]
+\label{thm:mma2}
+For any $b \ge 1$ virtual slots with normalized anchor weights $\sum_{j=1}^b \widehat{\pi}_j = 1$, the centered cross-covariance matrix
+\[
+  \widehat{C} := \sum_{j=1}^{b} \widehat{\pi}_j (v'_j - \bar{v}')(k'_j - \bar{k}')^\top
+\]
+satisfies $\rank(\widehat{C}) \le b - 1$. Consequently, any $b$-slot virtual cache that reproduces a target Jacobian $C = J_F(q_0)$ identically must satisfy $b \ge 1 + \rank(C)$.
+\end{namedtheorem}
+\begin{proof}
+For every $x \in \R^{d_k}$,
+\[
+  \widehat{C} x = \sum_{j=1}^{b} \big((k'_j - \bar{k}')^\top x\big)\, u_j,
+  \qquad
+  u_j := \widehat{\pi}_j (v'_j - \bar{v}').
+\]
+Thus $\im(\widehat{C}) \subseteq \operatorname{span}\{u_1, \dots, u_b\}$. Because $\sum_{j=1}^{b} \widehat{\pi}_j = 1$, we have the linear dependence $\sum_{j=1}^{b} u_j = \sum_{j=1}^{b} \widehat{\pi}_j v'_j - (\sum_{j=1}^{b} \widehat{\pi}_j)\bar{v}' = 0$. Hence $u_1 = -\sum_{j=2}^{b} u_j \in \operatorname{span}\{u_2, \dots, u_b\}$, so $\dim\im(\widehat{C}) \le b - 1$. Matching $\widehat{C} = C$ therefore forces $\rank(C) \le b - 1$, i.e., $b \ge 1 + \rank(C)$.
+\end{proof}
+
+To realize rank-$r$ moment matching with $b \ge r + 1$ slots, let $\{s_j\}_{j=1}^{b} \subset \R^r$ be any \emph{centered isotropic simplex frame}, satisfying
+\begin{equation}
+  \frac{1}{b}\sum_{j=1}^{b} s_j = 0,
+  \qquad
+  \frac{1}{b}\sum_{j=1}^{b} s_j s_j^\top = I_r.
+  \label{eq:simplex_frame}
+\end{equation}
+Given factor matrices $B_k \in \R^{d_k \times r}$ and $B_v \in \R^{d_v \times r}$ with $B_v B_k^\top = C_r$ (the rank-$r$ truncated SVD of $C$), define
+\begin{equation}
+  k'_j := \bar{k} + B_k s_j,
+  \qquad
+  v'_j := \bar{v} + B_v s_j,
+  \qquad
+  \gamma_j := \log Z(q_0) - \log b - q_0^\top k'_j.
+  \label{eq:mma_construction}
+\end{equation}
+
+\begin{namedtheorem}[Theorem MMA.2b (Exact Scale-Equivariant Gauge Invariance \& Finite-Displacement Law; Lean~4 Verified for Gauge Invariance)]
+\label{thm:mma2b}
+Let $\{s_j\}_{j=1}^{b}$ satisfy~\eqref{eq:simplex_frame}, and let $D \in \mathrm{GL}_r(\R)$ be any invertible gauge matrix with inverse $D^{-1}$. Replacing $(B_k, B_v)$ by $(B'_k, B'_v) := (B_k D^{-\top}, B_v D)$ with biases~\eqref{eq:mma_construction} preserves identically at $q_0$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item anchor partition mass $\widehat{Z}'(q_0) = Z(q_0)$ and uniform anchor weights $\widehat{\pi}'_j(q_0) = 1/b$;
+  \item anchor mean key $\bar{k}' = \bar{k}$ and anchor mean value $\bar{v}' = \bar{v}$;
+  \item anchor cross-covariance / local Jacobian $\widehat{C}' = B'_v (B'_k)^\top = B_v D D^{-1} B_k^\top = B_v B_k^\top = \widehat{C}$.
+\end{enumerate}
+For $r = 1$ ($b = 2$ slots $s = \{\pm 1\}$) with symmetric SVD factors $C_1 = a k^\top$ and scalar gauge $\alpha > 0$ ($k'_\pm = \bar{k} \pm \alpha^{-1} k$, $v'_\pm = \bar{v} \pm \alpha a$), writing $t := k^\top \delta$ for any finite displacement $\delta := q - q_0$ yields the exact closed-form global response
+\begin{equation}
+  \widehat{F}_\alpha(q_0 + \delta) = \bar{v} + \alpha a \tanh\!\left(\frac{t}{\alpha}\right),
+  \qquad
+  \log \widehat{Z}_\alpha(q_0 + \delta) = \log Z(q_0) + \bar{k}^\top \delta + \log\cosh\!\left(\frac{t}{\alpha}\right),
+  \label{eq:mma2b_exact}
+\end{equation}
+with Taylor expansions $\widehat{F}_\alpha(q_0 + \delta) = \bar{v} + a t - \frac{a t^3}{3\alpha^2} + O(t^5/\alpha^4)$ and $\log\widehat{Z}_\alpha(q_0+\delta) = \log Z(q_0) + \bar{k}^\top \delta + \frac{t^2}{2\alpha^2} - \frac{t^4}{12\alpha^4} + O(t^6/\alpha^6)$.
+\end{namedtheorem}
+\begin{proof}
+At $q_0$, $q_0^\top k'_j + \gamma_j = \log(Z(q_0)/b)$ for all $j$, so $\widehat{Z}'(q_0) = Z(q_0)$ and $\widehat{\pi}'_j(q_0) = 1/b$. Centering~\eqref{eq:simplex_frame} immediately yields $\frac{1}{b}\sum_j k'_j = \bar{k}$ and $\frac{1}{b}\sum_j v'_j = \bar{v}$. Isotropicity yields $\widehat{C}' = \frac{1}{b}\sum_j (B'_v s_j)(B'_k s_j)^\top = B'_v (\frac{1}{b}\sum_j s_j s_j^\top)(B'_k)^\top = B_v D (B_k D^{-\top})^\top = B_v D D^{-1} B_k^\top = B_v B_k^\top$. For $r = 1$, $q^\top k'_\pm + \gamma_\pm = \log(Z(q_0)/2) + \bar{k}^\top \delta \pm t/\alpha$; factoring out $Z(q_0) e^{\bar{k}^\top \delta}$ gives $\widehat{Z}_\alpha = Z(q_0) e^{\bar{k}^\top\delta} \cosh(t/\alpha)$ and normalized difference $(e^{t/\alpha} - e^{-t/\alpha})/(e^{t/\alpha} + e^{-t/\alpha}) = \tanh(t/\alpha)$, yielding~\eqref{eq:mma2b_exact}.
+\end{proof}
+
+\begin{remark}[Why Uncalibrated Symmetric SVD Fails on Real Transformers]
+Theorem~\ref{thm:mma2b} exposes a hidden failure mode of naive symmetric SVD ($\alpha = 1$). Under a rescaling of values $v_i \mapsto c v_i$, the true attention weights and $\log Z(q)$ are completely invariant, yet symmetric SVD scales $k \mapsto \sqrt{c}\,k$, distorting both $\log\cosh(t/\alpha)$ and the saturation radius of $\tanh(t/\alpha)$! Small $\alpha$ creates excessive key dispersion that inflates $\log\cosh(t/\alpha)$ and causes a compressed block to steal softmax mass from other blocks; conversely, $\alpha \to \infty$ removes second-order log-partition curvature and turns $\widehat{F}_\alpha$ into an unbounded linear extrapolator $\bar{v} + a t$ that can exit the convex hull of the original values.
+\end{remark}
+
+\subsection{Optimal Fourth-Moment Curvature Gauge and Simultaneous Covariance Preservation}
+\label{sec:curvature_gauge}
+
+Writing $\rho := \alpha^{-2} \ge 0$, the exact second-order log-partition curvature of the original block is $\nabla^2 \log Z(q_0) = H$, whereas the two-slot approximation has $\nabla^2 \log \widehat{Z}_\alpha(q_0) = \rho k k^\top$.
+
+\begin{namedtheorem}[Theorem MMA.2c (Optimal Directional-Curvature Gauge)]
+\label{thm:mma2c}
+Let future query perturbations $\delta = q - q_0$ have finite fourth moment with $\E[(k^\top \delta)^4] > 0$, and define the second-order log-partition curvature risk
+\[
+  \cL_Z(\rho) := \E_{\delta}\!\left[\big(\delta^\top H \delta - \rho (k^\top \delta)^2\big)^2\right].
+\]
+Then $\cL_Z$ is strictly convex on $\rho \ge 0$ with unique global minimizer
+\begin{equation}
+  \rho_Z^* = \frac{\E\big[(\delta^\top H \delta)(k^\top \delta)^2\big]}{\E\big[(k^\top \delta)^4\big]},
+  \qquad
+  \alpha_Z^* = (\rho_Z^*)^{-1/2}.
+  \label{eq:mma2c_rho}
+\end{equation}
+Moreover, $\rho_Z^*$ is exact scale-equivariant under value unit rescaling $v_i \mapsto c v_i$: $\rho_Z^* \mapsto \rho_Z^*/c$, leaving virtual keys $k'_\pm = \bar{k} \pm \sqrt{\rho_Z^*}\,k$ strictly invariant and scaling virtual values $v'_\pm = \bar{v} \pm (\rho_Z^*)^{-1/2} a$ linearly by $c$.
+\end{namedtheorem}
+\begin{proof}
+Let $h := \delta^\top H \delta \ge 0$ and $t := k^\top \delta$. Then $\cL_Z(\rho) = \E[h^2] - 2\rho \E[h t^2] + \rho^2 \E[t^4]$, whose derivative $\cL'_Z(\rho) = 2(\rho \E[t^4] - \E[h t^2])$ vanishes uniquely at $\rho_Z^* = \E[h t^2]/\E[t^4] \ge 0$ because $H \succeq 0$ implies $h t^2 \ge 0$. Under $v_i \mapsto c v_i$, $H$ is unchanged while symmetric SVD gives $a \mapsto \sqrt{c}\,a$ and $k \mapsto \sqrt{c}\,k$, so $t \mapsto \sqrt{c}\,t$, $\rho_Z^* \mapsto \rho_Z^* / c$, $\sqrt{\rho_Z^*}\,k$ is invariant, and $a/\sqrt{\rho_Z^*} \mapsto c\,a/\sqrt{\rho_Z^*}$.
+\end{proof}
+
+\begin{namedtheorem}[Obstruction MMA.2d \& Theorem MMA.4b (Transverse Curvature Obstruction and Covariance-Consistent Multi-Slot Matching)]
+\label{thm:mma4b}
+\emph{(i)} For any symmetric two-slot MMA block and every $\alpha > 0$, $\nabla^2 \widehat{F}_\alpha(q_0) = 0$; hence symmetric two-slot blocks cannot match nonzero second-order value curvature $\E_\pi[(v_i - \bar{v})((k_i - \bar{k})^\top \delta)^2]$.
+\emph{(ii)} For general $r \le \rank(H)$ and any column-orthonormal $U_r \in \R^{d_k \times r}$ inside $\im(H)$, setting $B_k := H^{1/2} U_r$ and $B_v := C H^{\dagger/2} U_r$ inside~\eqref{eq:mma_construction} yields virtual key covariance $\widehat{H} = B_k B_k^\top = H^{1/2} U_r U_r^\top H^{1/2}$ obeying the Loewner bound $0 \preceq \widehat{H} \preceq H$. When $r = \rank(H)$, $b = 1 + \rank(H)$ slots simultaneously preserve $Z(q_0)$, $\bar{k}$, $\bar{v}$, the full Jacobian $C = C H^\dagger H$, and the full Hessian $H$, and $1 + \rank(H)$ is the exact minimum slot count.
+\end{namedtheorem}
+\begin{proof}
+(i) Differentiating~\eqref{eq:mma2b_exact} twice at $t=0$ gives $\tanh''(0) = 0$. (ii) Since $U_r U_r^\top \preceq I$, conjugating by $H^{1/2}$ gives $0 \preceq \widehat{H} \preceq H$. Because $\im(C^\top) \subseteq \im(H)$, when $U_r U_r^\top = P_{\im(H)}$ we have $B_k B_k^\top = H$ and $B_v B_k^\top = C H^\dagger H = C$. Minimality follows from $\rank(\widehat{H}) \le b - 1$ by the identical linear-dependence argument of Theorem~\ref{thm:mma2}.
+\end{proof}
+
+\subsection{Shift-Invariant Smooth vs.\ Tropical Regime Geometry}
+\label{sec:regime_geometry}
+
+Raw Euclidean bounds such as $\|\delta\|\|K\|$ fail as regime diagnostics because shifting every key by a constant vector $k_i \mapsto k_i + c$ leaves attention weights invariant while making $\|K\|$ arbitrarily large. The exact quotient-invariant geometric coordinate of a block $g$ under query perturbation $\delta$ is its \emph{logit span}:
+\begin{equation}
+  R_g(\delta) := \max_{i \in g} \delta^\top k_i - \min_{i \in g} \delta^\top k_i.
+  \label{eq:logit_span}
+\end{equation}
+
+\begin{namedtheorem}[Theorem MMA.8 (Exact Smooth-Block Response and Log-Partition Bounds)]
+\label{thm:mma8}
+Let $D_v := \max_{i,j \in g}\|v_i - v_j\|_2$. For any block $g$ and query perturbation $\delta = q - q_0$,
+\begin{align}
+  \operatorname{TV}\!\big(\pi_g(q_0 + \delta), \pi_g(q_0)\big) &\le \tanh\!\left(\frac{R_g(\delta)}{4}\right),
+  \label{eq:mma8_tv} \\
+  \|F_g(q_0 + \delta) - \bar{v}_g\|_2 &\le D_v \tanh\!\left(\frac{R_g(\delta)}{4}\right),
+  \label{eq:mma8_val} \\
+  0 \le \log Z_g(q_0 + \delta) - \log Z_g(q_0) - \bar{k}_g^\top \delta &\le \frac{R_g(\delta)^2}{8}.
+  \label{eq:mma8_lse}
+\end{align}
+\end{namedtheorem}
+\begin{proof}
+Let $r_i := e^{\delta^\top k_i} / \E_\pi[e^{\delta^\top k}]$ be the likelihood ratio, with $m := \min_i r_i$, $M := \max_i r_i$, $\E_\pi[r] = 1$, and $M/m \le e^{R_g(\delta)}$. By convexity of $r \mapsto |r - 1|$ on $[m, M]$ subject to fixed mean $1$, the maximum of $\frac{1}{2}\E_\pi|r - 1|$ is achieved by the two-point law supported on $\{m, M\}$ with weight $(1-m)/(M-m)$ on $M$, giving $\operatorname{TV} \le (M-1)(1-m)/(M-m)$. Maximizing over $m > 0$, $M \le m e^{R_g}$ yields $(e^{R_g/2} - 1)/(e^{R_g/2} + 1) = \tanh(R_g/4)$. Inequality~\eqref{eq:mma8_val} follows immediately from optimal coupling of $\pi_g(q_0+\delta)$ and $\pi_g(q_0)$ bounded by $D_v$. Finally, $\log Z_g(q_0+\delta) - \log Z_g(q_0) - \bar{k}_g^\top \delta = \log \E_\pi[e^{\delta^\top(k - \bar{k}_g)}]$ is nonnegative by Jensen's inequality and bounded above by $R_g(\delta)^2/8$ by Hoeffding's lemma on a zero-mean variable of range $R_g(\delta)$.
+\end{proof}
+
+Theorem~\ref{thm:mma8} provides a zero-cost, shift-invariant, causal router: heads whose median block logit span $R_g(\delta_{\mathrm{pref}})$ over prefix perturbations is small lie in the \emph{smooth-kernel regime} where virtual moment matching approximates the entire discarded background faithfully; heads with large $R_g(\delta_{\mathrm{pref}})$ (notably sharp RoPE induction/copy heads) enter the \emph{tropical regime} where attention acts as discrete hard retrieval and exact retained-support approximations govern performance:
+
+\begin{namedtheorem}[Theorem MMA.9 (Exact Retained-Support Error Decomposition)]
+\label{thm:mma9}
+For any retained key subset $S \subset \{1,\dots,L\}$ with discarded mass $\epsilon_S(q) := \sum_{i \notin S} \pi_i(q)$, retained conditional mean $F_S(q)$, and discarded conditional mean $F_{\bar{S}}(q)$,
+\[
+  F(q) - F_S(q) = \epsilon_S(q)\big(F_{\bar{S}}(q) - F_S(q)\big),
+  \qquad
+  \|F(q) - F_S(q)\|_2 \le D_v\,\epsilon_S(q).
+\]
+\end{namedtheorem}
+\begin{proof}
+Write $F = (1 - \epsilon_S) F_S + \epsilon_S F_{\bar{S}}$ and subtract $F_S$.
+\end{proof}
+
+\subsection{The Reference Nullspace Obstruction, Prior-Anchored Attention Matching, and NBAC}
+\label{sec:pa_am_nbac}
+
+Attention Matching (AM)~\cite{zweiger2026attentionmatching} selects $t$ retained keys $K_{\mathrm{sel}}$ and fits positive mass multipliers $B = e^\beta \in \R_+^t$ and replacement values $V' \in \R^{t \times d_v}$ to match reference-query outputs $Y_{\mathrm{ref}} = P_{\mathrm{full}} V$ via least-squares solves $M B \approx y$ and $X V' \approx Y_{\mathrm{ref}}$, where $X \in \R^{n_{\mathrm{ref}} \times t}$ is the compacted reference attention matrix. Auditing the public reference implementation of~\cite{zweiger2026attentionmatching} (\texttt{HighestAttentionKeysCompaction}) reveals that both linear systems use unconstrained \texttt{lstsq} (or zero-centered ridge $(X^\top X + \lambda I)^{-1} X^\top Y_{\mathrm{ref}}$) and clamp $B$ toward a small positive floor ($10^{-12}$ default, $0.05$ in QA demo).
+
+\begin{namedtheorem}[Theorem MMA.10 (Reference-Query Rank-Deficiency Obstruction)]
+\label{thm:mma10}
+Let $X \in \R^{n_{\mathrm{ref}} \times t}$ be the compacted reference attention matrix and $p_* \in \R^{1 \times t}$ a future query's compacted attention row. Assuming $X V' = Y_{\mathrm{ref}}$ is feasible, the future output $p_* V'$ is uniquely determined by the reference constraints if and only if $p_* \in \operatorname{row}(X)$. Whenever $n_{\mathrm{ref}} < t$ or $X$ is numerically rank-deficient (e.g., online causal prefix windows or unseen user questions), any minimum-norm least-squares or zero-centered ridge solver $(X^\top X + \lambda I)^{-1} X^\top Y_{\mathrm{ref}}$ shrinks every component in $\ker(X)$ toward \emph{zero} ($V' \to 0$, $B \to 0 \implies \beta \to -\infty$), silently zeroing out retained tokens needed by unseen future queries.
+\end{namedtheorem}
+\begin{proof}
+All exact fits take the form $V' = V_{\mathrm{ref}} + N$ with $X N = 0$. They yield identical future outputs $p_* V'$ for all $N \in \ker(X)$ iff $p_* N = 0$ for all $N \in \ker(X)$, i.e., $p_* \in (\ker X)^\perp = \operatorname{row}(X)$. For any $\lambda \ge 0$, every column of $X^\top (X X^\top + \lambda I)^{-1} Y_{\mathrm{ref}}$ (and of $X^\dagger Y_{\mathrm{ref}}$) lies strictly inside $\im(X^\top) = \operatorname{row}(X)$, so its orthogonal projection onto $\ker(X)$ vanishes identically.
+\end{proof}
+
+\begin{namedtheorem}[Theorem MMA.10b (Prior-Anchored Dual-Ridge Attention Matching, PA-AM)]
+\label{thm:mma10b}
+Let $K_{\mathrm{sel}}, V_{\mathrm{sel}}$ be the $t$ retained keys and original values, and let $M_{\mathrm{norm}} \in [0,1]^{n_{\mathrm{ref}} \times t}$ be the scale-invariant row-normalized retained attention matrix $M_{\mathrm{norm}}[r, j] := \pi_{\mathrm{full}}(q_r, \mathrm{sel}_j)$ (so $1 - M_{\mathrm{norm}}\1 \in [0, 1]^{n_{\mathrm{ref}}}$ is the exact missing mass fraction per reference query). Define the \emph{Prior-Anchored Dual-Ridge} estimators around the unmodified retained-token prior $(B_0 = \1, V_0 = V_{\mathrm{sel}})$:
+\begin{align}
+  \widehat{B} &= \1 + \arg\min_{\Delta B \in \R^t} \left\{\|M_{\mathrm{norm}}\Delta B - (\1 - M_{\mathrm{norm}}\1)\|_2^2 + \lambda_B \|\Delta B\|_2^2\right\}
+               = \1 + M_{\mathrm{norm}}^\top (M_{\mathrm{norm}} M_{\mathrm{norm}}^\top + \lambda_B I)^{-1}(\1 - M_{\mathrm{norm}}\1),
+  \label{eq:pa_am_b} \\
+  \widehat{V} &= V_{\mathrm{sel}} + \arg\min_{\Delta V \in \R^{t \times d_v}} \left\{\|X \Delta V - (Y_{\mathrm{ref}} - X V_{\mathrm{sel}})\|_F^2 + \lambda_V \|\Delta V\|_F^2\right\}
+               = V_{\mathrm{sel}} + X^\top (X X^\top + \lambda_V I)^{-1}(Y_{\mathrm{ref}} - X V_{\mathrm{sel}}),
+  \label{eq:pa_am_v}
+\end{align}
+with $\widehat{\beta} = \log(\operatorname{clip}(\widehat{B}, b_{\min}, b_{\max}))$ and $X = \operatorname{softmax}(Q_{\mathrm{ref}} K_{\mathrm{sel}}^\top + \1 \widehat{\beta}^\top)$. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Exact nullspace safety:} For every unidentifiable direction $u \in \ker(M_{\mathrm{norm}})$ and $w \in \ker(X)$, $u^\top \widehat{B} = u^\top \1$ and $w^\top \widehat{V} = w^\top V_{\mathrm{sel}}$; on completely unseen future queries supported in $\ker(M_{\mathrm{norm}}) \cap \ker(X)$, PA-AM reduces \emph{identically} to exact unmodified top-$k$ attention ($B = 1, \beta = 0, V = V_{\mathrm{sel}}$) rather than zero-collapsing.
+  \item \textbf{Scale invariance:} Unlike unnormalized $M B = \sum e^{s_i}$ solves, $M_{\mathrm{norm}} \in [0,1]^{n_{\mathrm{ref}}\times t}$ is invariant to per-query logit shifts and magnitudes, so a single fixed $(\lambda_B, \lambda_V)$ transfers across layers, heads, and architectures without spectral-norm tuning.
+  \item \textbf{Strictly reduced out-of-nullspace risk:} Writing $V^* = V_{\mathrm{sel}} + \Delta^*$ for the ground-truth value target, the squared error of~\eqref{eq:pa_am_v} on any future row $p_* = p_\parallel + p_\perp$ ($p_\perp \in \ker X$) equals $\|p_\perp \Delta^*\|_2^2$ under PA-AM versus $\|p_\perp (V_{\mathrm{sel}} + \Delta^*)\|_2^2$ under zero-centered ridge, avoiding the $\|p_\perp V_{\mathrm{sel}}\|_2^2$ baseline erasure penalty whenever retained values are near-correct ($\|\Delta^*\| \ll \|V_{\mathrm{sel}}\|$).
+\end{enumerate}
+\end{namedtheorem}
+\begin{proof}
+Equations~\eqref{eq:pa_am_b}--\eqref{eq:pa_am_v} follow immediately from the Woodbury/push-through identity $(A^\top A + \lambda I)^{-1} A^\top = A^\top (A A^\top + \lambda I)^{-1}$ applied to the shifted residuals $r_B = \1 - M_{\mathrm{norm}}\1$ and $R_V = Y_{\mathrm{ref}} - X V_{\mathrm{sel}}$. Since $\Delta \widehat{B} \in \im(M_{\mathrm{norm}}^\top) = \ker(M_{\mathrm{norm}})^\perp$ and $\Delta \widehat{V} \in \im(X^\top) = \ker(X)^\perp$, inner products against any $u \in \ker(M_{\mathrm{norm}})$ or $w \in \ker(X)$ annihilate the updates identically, yielding claim~(1) and the orthogonal decomposition in claim~(3). Claim~(2) follows because $\pi_{\mathrm{full}}$ is softmax-normalized per row.
+\end{proof}
+
+Finally, to unify discrete needle preservation with smooth background summarization on low-$R_g$ heads, we partition each head's middle tokens into exact needles $S$ and background $B = \bar{S}$, with background mass ratio $r(q) := Z_B(q)/(Z_S(q)+Z_B(q))$ and compressed background $(\widehat{Z}_B, \widehat{F}_B)$.
+
+\begin{namedtheorem}[Theorem MMA.11 (Exact Hybrid Needle--Background Error Decomposition)]
+\label{thm:mma11}
+Let $\widehat{F}(q) = (1 - \widehat{r}(q)) F_S(q) + \widehat{r}(q) \widehat{F}_B(q)$ with $\widehat{r}(q) = \widehat{Z}_B(q)/(Z_S(q) + \widehat{Z}_B(q))$, and let $\Delta_B(q) := \log \widehat{Z}_B(q) - \log Z_B(q)$. Then
+\begin{equation}
+  F(q) - \widehat{F}(q) = r(q)\big(F_B(q) - \widehat{F}_B(q)\big) + \big(r(q) - \widehat{r}(q)\big)\big(\widehat{F}_B(q) - F_S(q)\big),
+  \label{eq:mma11_exact}
+\end{equation}
+and consequently
+\begin{equation}
+  \|F(q) - \widehat{F}(q)\|_2 \le r(q)\|F_B(q) - \widehat{F}_B(q)\|_2 + \tanh\!\left(\frac{|\Delta_B(q)|}{4}\right)\|\widehat{F}_B(q) - F_S(q)\|_2.
+  \label{eq:mma11_bound}
+\end{equation}
+\end{namedtheorem}
+\begin{proof}
+Subtracting $\widehat{F} = F_S + \widehat{r}(\widehat{F}_B - F_S)$ from $F = F_S + r(F_B - F_S)$ yields $F - \widehat{F} = r(F_B - \widehat{F}_B) + (r - \widehat{r})(\widehat{F}_B - F_S)$. Since $r = \sigma(\log Z_B - \log Z_S)$ and $\widehat{r} = \sigma(\log Z_B - \log Z_S + \Delta_B)$ where $\sigma(u) = (1 + e^{-u})^{-1}$, the maximum of $|\sigma(u + \Delta_B) - \sigma(u)|$ over $u \in \R$ occurs at $u = -\Delta_B/2$, equaling $\sigma(|\Delta_B|/2) - \sigma(-|\Delta_B|/2) = \tanh(|\Delta_B|/4)$.
+\end{proof}
+
+Theorem~\ref{thm:mma11} dictates our unified architecture \textbf{RG-PA-NBAC}: on tropical heads ($R_g(\delta_{\mathrm{pref}}) > 8$), route directly to \textbf{PA-AM} (Theorem~\ref{thm:mma10b}); on smooth heads ($R_g(\delta_{\mathrm{pref}}) \le 8$), preserve $85\%$ exact RMS-scored needles, compress the entire discarded background into $15\%$ curvature-calibrated \textbf{MMA.2c} virtual slots (controlling $\Delta_B$ directly via Theorem~\ref{thm:mma2c} with a $4\times$ norm-cap centroid safeguard), and apply prior-anchored value refinement (Theorem~\ref{thm:mma10b}) around the NBAC virtual values.
+
+\section{Machine-Verified Lean~4 Backbone}
+\label{sec:lean}
+
+To separate core algebraic invariants from empirical approximations with full formal certainty, we mechanized Theorems~\textbf{MMA.2} and~\textbf{MMA.2b} inside Lean~4 (\texttt{v4.33.0}, Mathlib \texttt{v4.33.0}) in the module \texttt{Vor.Gnomon.MomentMatchedAttention}, built as part of \texttt{Vor.Gnomon.All} ($2{,}014$ build jobs, exit code~$0$, $0$ warnings, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}). Every declaration was independently audited via \texttt{\#print axioms} and depends solely on the three standard Lean/Mathlib foundations \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[t]
+\centering
+\caption{Machine-verified Lean~4 declaration ledger for \texttt{Vor.Gnomon.MomentMatchedAttention} (compiled cleanly under Lean~\texttt{v4.33.0} / Mathlib~\texttt{v4.33.0}, zero \texttt{sorry}, standard axioms only). Paper-proved analytic theorems (\textbf{MMA.2c}, \textbf{MMA.2d}, \textbf{MMA.4b}, \textbf{MMA.8--MMA.11}, \textbf{MMA.10b}) are explicitly distinguished from machine-checked algebraic theorems.}
+\label{tab:lean_ledger}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Theorem} & \textbf{Lean~4 Declaration} & \textbf{Verified Formal Claim} \\
+\midrule
+MMA.2  & \texttt{crossCov\_finrank\_le} & $\operatorname{finrank}_\R(\im \widehat{C}) \le b - 1$ for any normalized $b$-slot cache \\
+MMA.2  & \texttt{mma\_virtual\_slot\_lower\_bound} & $\widehat{C} = C_{\mathrm{target}} \implies 1 + \rank(C_{\mathrm{target}}) \le b$ \\
+MMA.2b & \texttt{mma\_simplex\_anchor\_partition} & Bias $\gamma_j = \log Z_0 - \log b - q_0 \cdot k'_j \implies \widehat{Z}(q_0) = Z_0$ \\
+MMA.2b & \texttt{mma\_simplex\_anchor\_weights} & Same bias yields uniform anchor weights $\widehat{\pi}_j(q_0) = 1/b$ \\
+MMA.2b & \texttt{mma\_simplex\_weightedMean\_key} & Centered isotropic frame preserves weighted mean key $\bar{k}$ \\
+MMA.2b & \texttt{mma\_simplex\_weightedMean\_value} & Centered isotropic frame preserves weighted mean value $\bar{v}$ \\
+MMA.2b & \texttt{mma\_simplex\_crossCov} & Centered isotropic frame realizes $\widehat{C} = B_v B_k^\top$ exactly \\
+MMA.2b & \texttt{mma\_gauge\_invariance} & General $D \in \mathrm{GL}_r(\R)$ preserves $\bar{k}, \bar{v}, Z(q_0), \widehat{C}$ jointly \\
+MMA.2b & \texttt{mma\_diagonal\_scale\_invariance} & Diagonal scaling $\alpha_i \neq 0$ preserves all four anchor invariants \\
+\bottomrule
+\end{tabular}
+\end{table}

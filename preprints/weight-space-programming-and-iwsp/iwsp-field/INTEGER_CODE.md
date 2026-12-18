@@ -1,0 +1,5 @@
+# Secondary check, after accuracy, before fiber counts
+
+Add a deterministic exact replacement for the clipped text moment. Keep counts, weight the first three occurrences by position with weights 4,2,1 and all later positions by 0. This substitutes a different channel, with the same number of scalars and greater integer range. Predict exact recovery for every word via six fixed hinges. Falsify on any small-alphabet string of lengths 0 through 7 over four symbols, or any train or test instance. Default is exact by algebra on valid inputs, with no tolerance promised at half the lattice separation.
+
+For ternary counts, recover an endpoint from the 38 measurements via a fixed linear projection on the admissible 27 states, followed by a minimum over four entries and rounding. Check all 160,000 bins with exact integer remeasurement. Report endpoint-only and corrected histogram errors. For the text and ternary controls compare the canonical no-extra-transmission decoding with the direct trained head on test data, and the effect of the extra bits with identical frozen heads, using the same train inputs. This is diagnostic. It is not a new test of tuned accuracy.

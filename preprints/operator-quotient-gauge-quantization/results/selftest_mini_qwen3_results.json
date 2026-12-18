@@ -1,0 +1,87 @@
+{
+  "invariance_max_logit_diff": {
+    "stock_vo_gmd": 1.2814998626708984e-06,
+    "stock_vo_swiglu_perm": 1.3709068298339844e-06,
+    "stock_all_tied": 1.519918441772461e-06,
+    "stock_lm_head_still_tied": true,
+    "custom_paley_resid": 1.3634562492370605e-06,
+    "custom_paley_label": "Paley_H_20 (x) H_8"
+  },
+  "pyt_2d_kron_rel_err": 1.5187282352005818e-07,
+  "mode_constrained_scale_refit_fp16": {
+    "accepted": true,
+    "subspace_err_before": 0.1295831799507141,
+    "subspace_err_after": 0.00015598739264532924,
+    "subspace_err_reduction_x": 830.7285464111144,
+    "bulk_fro_ratio": 1.0754752383642137
+  },
+  "paired_vs_kfac_L00": {
+    "layer": 0,
+    "proj": "down_proj",
+    "D_paired": 2.209478738516582e-06,
+    "D_kfac": 2.1920774305265155e-06,
+    "chi_pair": 1.007938272502485,
+    "max_abs_x": 16.14457893371582,
+    "n_tokens": 256
+  },
+  "3bit_unseen_test": {
+    "rtn": {
+      "kl_div_per_tok": 0.045685,
+      "logit_mse": 0.091584,
+      "elapsed_s": 0.5
+    },
+    "pa_gptq_1d": {
+      "kl_div_per_tok": 0.025059,
+      "logit_mse": 0.05052,
+      "elapsed_s": 1.44
+    },
+    "stock_gqq_had": {
+      "kl_div_per_tok": 0.00552,
+      "logit_mse": 0.011105,
+      "elapsed_s": 1.24
+    },
+    "stock_gqq_gmd_asym": {
+      "kl_div_per_tok": 0.006267,
+      "logit_mse": 0.012584,
+      "elapsed_s": 7.88
+    },
+    "custom_gqq_paley": {
+      "kl_div_per_tok": 0.006392,
+      "logit_mse": 0.012791,
+      "elapsed_s": 5.39
+    }
+  },
+  "2bit_unseen_test": {
+    "rtn": {
+      "kl_div_per_tok": 0.077676,
+      "logit_mse": 0.156795,
+      "elapsed_s": 0.47
+    },
+    "pa_gptq_1d": {
+      "kl_div_per_tok": 0.055517,
+      "logit_mse": 0.112024,
+      "elapsed_s": 1.19
+    },
+    "stock_gqq_had": {
+      "kl_div_per_tok": 0.020521,
+      "logit_mse": 0.041231,
+      "elapsed_s": 1.27
+    },
+    "stock_gqq_gmd_asym": {
+      "kl_div_per_tok": 0.01874,
+      "logit_mse": 0.037556,
+      "elapsed_s": 4.47
+    },
+    "custom_gqq_paley": {
+      "kl_div_per_tok": 0.020529,
+      "logit_mse": 0.041404,
+      "elapsed_s": 4.41
+    }
+  },
+  "kv_hook_check": {
+    "shared_pa_am": 0.003272,
+    "eb_gqa_coupled_rms": 0.003295,
+    "eb_gqa_single_delete": 0.003053,
+    "eb_gqa_value_freeze": 0.019081
+  }
+}

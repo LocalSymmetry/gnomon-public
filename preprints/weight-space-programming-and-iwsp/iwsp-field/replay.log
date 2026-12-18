@@ -1,0 +1,35 @@
+Bundle checksums and four source blob IDs match
+9 cases verified against 5744 disjoint assignments
+support exact replay passed
+layouts exact replay passed
+lag 3 aggregate sensors [88, 648, 312, 624, 60, -136, 440] score counts [588, 272, 168, 40]
+lag 6 aggregate sensors [44, 324, 156, 312, 20, -68, 220] score counts [284, 136, 84, 20]
+checked six-hinge decoder, eight codes
+30 recovered -0.0823465381587824 direct -0.08234653815878476
+33 recovered 0.08050281028407286 direct 0.08050281028408006
+36 recovered -0.07496737971133027 direct -0.07496737971133122
+Finite text exhaustive check passed
+mnist_64 direct 9415 10000
+mnist_64 base 9351 10000
+mnist_64 five_products 9416 10000
+mnist_64 repaired 9415 10000
+mnist_27 direct 8891 10000
+mnist_27 base 8889 10000
+mnist_27 repaired 8891 10000
+trec direct 424 500
+trec bag 421 500
+trec base 414 500
+trec repaired 424 500
+trec shuffled 378 500
+banking77 direct 637 3080
+banking77 bag 647 3080
+banking77 base 641 3080
+banking77 repaired 637 3080
+banking77 shuffled 627 3080
+banking77_balanced direct 2150 3080
+banking77_balanced bag 2296 3080
+banking77_balanced base 2248 3080
+banking77_balanced repaired 2150 3080
+banking77_balanced shuffled 1946 3080
+PASS. Source data, clean and shifted totals, paired flips, noise bounds and finite checks match.
+Verified 22 files 952468 d0ca53e7b47bb8ab6c8480fe21bf20a5edadb8a4cc126956bf3c1e970290b947

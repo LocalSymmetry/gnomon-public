@@ -8,21 +8,25 @@
 
 | # | Preprint | Primary Books | Lean 4 Verification |
 |---|---|---|---|
-| 1 | [odd-characteristic-plane-distance](preprints/odd-characteristic-plane-distance/) | Book VII | **End-to-end Part A Lean 4.33.0 + Mathlib stack** (`TwoSignsCore/Geometry/Syzygy/Distance.lean`, `6,675` L, `EXIT=0`, Std 3 axioms: `plane_dual_min_weight_exact`, `plane_dual_two_symbols`) + `arxiv-2601.12451.R2.H1.lean` (`OMA.solution : H1`) + refereed Part B & `AllFlats.md` |
-| 2 | [single-leaf-erc](preprints/single-leaf-erc/) | Book VI-B | `OrdinaryIsolatedMark.lean` (`3,381` L pure Lean 4.36.0 end-to-end graph ERC proof!) + `ConsecutiveClosureAudit.lean` |
-| 3 | [althofer-two-player-3n1](preprints/althofer-two-player-3n1/) | Book IX | 15 pure-`Init` Lean 4.36.0 modules (`199` `.lean` files, `60.61%` cover, `29.90%` descent, `AlthoferTerras`, `AlthoferSeam`) |
-| 4 | [stable-dilworth-target-distance](preprints/stable-dilworth-target-distance/) | Books III–V | `Recovery.lean` (11 axiom-free Lean 4.36.0 theorems) + `Superposition.lean` (17 Lean 4.33.0 + Mathlib theorems) + `MAX-CUT` NP-hardness dichotomy |
-| 5 | [switching-reconstruction-4divn](preprints/switching-reconstruction-4divn/) | Book VII | `Deck.lean` (56 decls), `SwitchingMasks.lean` (28 decls), `opg-switching-reconstruction-conjecture.R3.H2.R1.lean` |
-| 6 | [erc-real-kernels-and-box2a](preprints/erc-real-kernels-and-box2a/) | Books I & VI-A | `BlocksCriterion.lean` (`3,450` L), `BlocksOrbitRigidity.lean` (`4,951` L), `Transfer/Cuts/Coupled/Orbit/Conditional/MarkedCard.lean` + refereed Box 1 high-core & common-bidegree papers |
-| 7 | [f97-cubics-and-koalabear-lemmas](preprints/f97-cubics-and-koalabear-lemmas/) | Books VII–VIII | `Five.lean`, `Count.lean`, `IntegerIncidence.lean`, `FilteredMinors.lean`, `Koala7078_Bridge511To4099Cert.lean`, `arxiv-2601.12451.R2.lean`, `LeanCerts_L_gct_199*.lean`, `Lgct199_Branch1Core.lean` |
-| 8 | [legal-probes](preprints/legal-probes/) | Books II–III | `Price.lean` (Dilworth partition price) |
-| 9 | [nonlinear-kernels](preprints/nonlinear-kernels/) | Books II–III | `Kernels.lean`, `Budget.lean`, `Signs.lean` |
-| 10 | [alternating-columns](preprints/alternating-columns/) | Book I | `Propagation.lean` (15 decls) |
-| 11 | [movable-isolates](preprints/movable-isolates/) | Book I | `BlankLift.lean` |
-| 12 | [invisible-tensors](preprints/invisible-tensors/) | Book I | `Filtered.lean` |
-| 13 | [three-vertex-types](preprints/three-vertex-types/) | Book VI-B | 11 Lean 4.33.0 + Mathlib modules |
-| 14 | [promptable-invariants](preprints/promptable-invariants/) | Books I–II | Interactive lab, moments & indexed triple geometry |
-| 15 | [edge-reconstruction-rank-three](preprints/edge-reconstruction-rank-three/) | Book VI | 197 pure-`Init` Lean 4.33.0 declarations |
+| 1 | [operator-quotient-gauge-quantization](preprints/operator-quotient-gauge-quantization/) | Book V | **33 Lean 4.33.0 + Mathlib theorems** (`OperatorQuotientQuant/Extras/V2.lean`, `2,174` L, `EXIT=0`, Std 3 axioms: `Q.2`, `L1`, `Q.3`/`Q.8` Balanced-Hadamard & GMD, `Q.9` cubic DeltaNet horizon, Mechanisms 1–5) + `Qwen3-4B` weight/KV ablations & `Qwen3.8-27B` audit |
+| 2 | [gauge-calibrated-kv-compaction](preprints/gauge-calibrated-kv-compaction/) | Book V | **9 Lean 4.33.0 + Mathlib declarations** (`MomentMatchedAttention.lean`, `MMA.2`/`MMA.2b`, `EXIT=0`, Std 3 axioms) + arXiv-ready Paper 2 (`GPT-2`/`Pythia-160M`/`Qwen3-4B` WT103 & QuALITY record) |
+| 3 | [neural-signal-discovery-and-info-theory](preprints/neural-signal-discovery-and-info-theory/) | Books IV–V | **27 Lean 4.33.0 + Mathlib theorems** (`EquivariantNullspace`, `GraphCutContrast`, `TargetErasureDistance`, `EXIT=0`, Std 3 axioms) + arXiv-ready Paper 1 (`N = 96` PhysioNet EEG confirmation) + full ML info-theory treatises |
+| 4 | [weight-space-programming-and-iwsp](preprints/weight-space-programming-and-iwsp/) | Books II–V | Circuit Engineering Guide v2.2, WSP field guide, admissible-input `iWSP` recovery & Farkas minimax decoder + field replay (linking Lean proofs in `nonlinear-kernels`, `legal-probes`, `stable-dilworth-target-distance`) |
+| 5 | [odd-characteristic-plane-distance](preprints/odd-characteristic-plane-distance/) | Book VII | **End-to-end Part A Lean 4.33.0 + Mathlib stack** (`TwoSignsCore/Geometry/Syzygy/Distance.lean`, `6,675` L, `EXIT=0`, Std 3 axioms: `plane_dual_min_weight_exact`, `plane_dual_two_symbols`) + `arxiv-2601.12451.R2.H1.lean` (`OMA.solution : H1`) + refereed Part B & `AllFlats.md` |
+| 6 | [single-leaf-erc](preprints/single-leaf-erc/) | Book VI-B | `OrdinaryIsolatedMark.lean` (`3,381` L pure Lean 4.36.0 end-to-end graph ERC proof!) + `ConsecutiveClosureAudit.lean` |
+| 7 | [althofer-two-player-3n1](preprints/althofer-two-player-3n1/) | Book IX | 15 pure-`Init` Lean 4.36.0 modules (`199` `.lean` files, `60.61%` cover, `29.90%` descent, `AlthoferTerras`, `AlthoferSeam`) |
+| 8 | [stable-dilworth-target-distance](preprints/stable-dilworth-target-distance/) | Books III–V | `Recovery.lean` (11 axiom-free Lean 4.36.0 theorems) + `Superposition.lean` (17 Lean 4.33.0 + Mathlib theorems) + `MAX-CUT` NP-hardness dichotomy |
+| 9 | [switching-reconstruction-4divn](preprints/switching-reconstruction-4divn/) | Book VII | `Deck.lean` (56 decls), `SwitchingMasks.lean` (28 decls), `opg-switching-reconstruction-conjecture.R3.H2.R1.lean` |
+| 10 | [erc-real-kernels-and-box2a](preprints/erc-real-kernels-and-box2a/) | Books I & VI-A | `BlocksCriterion.lean` (`3,450` L), `BlocksOrbitRigidity.lean` (`4,951` L), `Transfer/Cuts/Coupled/Orbit/Conditional/MarkedCard.lean` + refereed Box 1 high-core & common-bidegree papers |
+| 11 | [f97-cubics-and-koalabear-lemmas](preprints/f97-cubics-and-koalabear-lemmas/) | Books VII–VIII | `Five.lean`, `Count.lean`, `IntegerIncidence.lean`, `FilteredMinors.lean`, `Koala7078_Bridge511To4099Cert.lean`, `arxiv-2601.12451.R2.lean`, `LeanCerts_L_gct_199*.lean`, `Lgct199_Branch1Core.lean` |
+| 12 | [legal-probes](preprints/legal-probes/) | Books II–III | `Price.lean` (Dilworth partition price) |
+| 13 | [nonlinear-kernels](preprints/nonlinear-kernels/) | Books II–III | `Kernels.lean`, `Budget.lean`, `Signs.lean` |
+| 14 | [alternating-columns](preprints/alternating-columns/) | Book I | `Propagation.lean` (15 decls) |
+| 15 | [movable-isolates](preprints/movable-isolates/) | Book I | `BlankLift.lean` |
+| 16 | [invisible-tensors](preprints/invisible-tensors/) | Book I | `Filtered.lean` |
+| 17 | [three-vertex-types](preprints/three-vertex-types/) | Book VI-B | 11 Lean 4.33.0 + Mathlib modules |
+| 18 | [promptable-invariants](preprints/promptable-invariants/) | Books I–II | Interactive lab, moments & indexed triple geometry |
+| 19 | [edge-reconstruction-rank-three](preprints/edge-reconstruction-rank-three/) | Book VI | 197 pure-`Init` Lean 4.33.0 declarations |
 
 > **Editorial Note (Updated 18 December 2026):** `TwoSigns` Part A (the unconditional odd-characteristic plane dual-code minimum weight $d(\mathcal{C}_1(2, q)^\perp) = 2q - (q - p)/(p - 1)$ and two-symbol theorem at $q \ge p^2$) is now **machine-verified end-to-end in Lean `v4.33.0` + Mathlib** (`6,675` lines across `TwoSignsCore.lean`, `TwoSignsGeometry.lean`, `TwoSignsSyzygy.lean`, `TwoSignsDistance.lean`; `0` `sorryAx`, `[propext, Classical.choice, Quot.sound]`) in [odd-characteristic-plane-distance](preprints/odd-characteristic-plane-distance/) alongside Lean-verified `OMA.solution : H1` and refereed `TwoSigns.md` Part B & `AllFlats.md`. ERC Drafts `#24–#25` (`BOX1_SIGNED_CORES`, `COMMON_FDS_FALSIFIER`) passed independent hostile referee audits (`SOUND AFTER STATED FIXES`) and are published in [erc-real-kernels-and-box2a](preprints/erc-real-kernels-and-box2a/). See [NOVELTY_AND_PRIOR_ART.md](NOVELTY_AND_PRIOR_ART.md) for explicit prior-art credits and non-claims.
 
