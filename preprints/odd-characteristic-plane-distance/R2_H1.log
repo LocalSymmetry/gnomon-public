@@ -1,0 +1,4 @@
+﻿$ elan run leanprover/lean4:v4.33.0 lean arxiv-2601.12451.R2.H1.lean
+'UpperCylinder.lift_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

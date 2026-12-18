@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite as a working draft and give the Git revision used."
+title: "Odd-characteristic point-flat dual code distance, the two-sign theorem, and cylinder lift R2.H1"
+authors:
+  - name: "LocalSymmetry / Gnomon"
+version: "0.1.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/LocalSymmetry/gnomon-public"
+url: "https://github.com/LocalSymmetry/gnomon-public/tree/main/preprints/odd-characteristic-plane-distance"

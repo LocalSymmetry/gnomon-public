@@ -1,0 +1,11 @@
+q=3, weight=6, lines=13, empty lines of slope one=2
+q=9, weight=15, lines=91, empty lines of slope one=6
+q=5, weight=10, lines=31, empty lines of slope one=4
+q=25, weight=45, lines=651, empty lines of slope one=20
+q=7, weight=14, lines=57, empty lines of slope one=6
+q=49, weight=91, lines=2451, empty lines of slope one=42
+q=11, weight=22, lines=133, empty lines of slope one=10
+q=121, weight=231, lines=14763, empty lines of slope one=110
+q=27, weight=42, lines=757, empty lines of slope one=18
+q=125, weight=220, lines=15751, empty lines of slope one=100
+Parameter checks passed for 120 prime powers.
