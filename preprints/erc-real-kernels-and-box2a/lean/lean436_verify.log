@@ -1,0 +1,56 @@
+=== Transfer.lean (EXIT=0) ===
+'Boundary.measured_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.injective_case' depends on axioms: [propext]
+'Boundary.factor' depends on axioms: [propext, Quot.sound]
+'Boundary.product_lines' depends on axioms: [propext, Quot.sound]
+'Boundary.support_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Cuts.lean (EXIT=0) ===
+'CutCertificates.width4_3_7_13' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width4_3_7_13_14' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_5_10_20' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_7_24' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_12_23' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_13_21' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_13_22' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_13_23' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_3_13_28' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_7_15_27' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width5_7_15_27_29' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width6_7_25_43' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width6_7_27_43' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width6_7_27_45' depends on axioms: [propext, Quot.sound]
+'CutCertificates.width6_7_27_60' depends on axioms: [propext, Quot.sound]
+
+=== Coupled.lean (EXIT=0) ===
+'Coupled.ladder' depends on axioms: [propext, Quot.sound]
+'Coupled.binaryBag' depends on axioms: [propext, Quot.sound]
+
+=== Orbit.lean (EXIT=0) ===
+'Orbit.dominance' depends on axioms: [propext, Quot.sound]
+'Orbit.complementSign' depends on axioms: [propext, Quot.sound]
+
+=== Conditional.lean (EXIT=0) ===
+'Gnomon.binary_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.line_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.line_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.edge_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gnomon.recover_from_deck' depends on axioms: [propext]
+
+=== BlocksCriterion.lean (EXIT=0) ===
+'M1Blocks.blocks_coloring_criterion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Blocks.blocks_coloring_criterion_iff_Int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Blocks.erasure_symmetrize_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Blocks.signed_tensor_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Blocks.even_block_blocks_distinct_colorings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Blocks.odd_block_always_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== BlocksOrbitRigidity.lean (EXIT=0) ===
+'M1Orbit.no_C2_quotient_of_Sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Orbit.even_width_orbit_k_ge_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Orbit.even_width_orbit_exact_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Orbit.even_width_orbit_k_ge_r_Int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M1Orbit.even_width_orbit_exact_rigidity_Int' depends on axioms: [propext, Classical.choice, Quot.sound]
