@@ -11,10 +11,10 @@ checked-in figures, and no shell escape. It writes both PDFs beside their
 sources after both builds succeed, leaving auxiliary files outside the
 checkout.
 
-| Manuscript | Source | Generated PDF (beside the source) |
+| Manuscript | Source | PDF |
 | --- | --- | --- |
-| Gauge-Calibrated and Prior-Anchored Attention Compaction | [main.tex](../preprints/gauge-calibrated-kv-compaction/main.tex) · [theory appendix](../preprints/gauge-calibrated-kv-compaction/paper2_theory_backbone.tex) | `gauge-calibrated-kv-compaction.pdf` |
-| Target-Priced Neural Signal Acquisition | [main.tex](../preprints/neural-signal-discovery-and-info-theory/paper1/main.tex) | `target-priced-neural-signal-acquisition.pdf` |
+| Gauge-Calibrated and Prior-Anchored Attention Compaction | [main.tex](../preprints/gauge-calibrated-kv-compaction/main.tex) · [theory appendix](../preprints/gauge-calibrated-kv-compaction/paper2_theory_backbone.tex) | [PDF](../preprints/gauge-calibrated-kv-compaction/gauge-calibrated-kv-compaction.pdf) |
+| Target-Priced Neural Signal Acquisition | [main.tex](../preprints/neural-signal-discovery-and-info-theory/paper1/main.tex) | [PDF](../preprints/neural-signal-discovery-and-info-theory/paper1/target-priced-neural-signal-acquisition.pdf) |
 
 The remaining Markdown preprints are web editions. Building the PDFs checks
 the typesetting and references; it does not replay the math or experiments.

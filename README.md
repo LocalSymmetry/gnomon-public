@@ -10,6 +10,8 @@ Gnomon publishes machine-checked mathematics, research preprints, and experiment
 
 ## Research preprints
 
+**Read the PDFs:** [Target-Priced Neural Signal Acquisition](preprints/neural-signal-discovery-and-info-theory/paper1/target-priced-neural-signal-acquisition.pdf) · [Gauge-Calibrated KV Compaction](preprints/gauge-calibrated-kv-compaction/gauge-calibrated-kv-compaction.pdf)
+
 **Manuscript sources:** [Target-Priced Neural Signal Acquisition](preprints/neural-signal-discovery-and-info-theory/paper1/main.tex) · [Gauge-Calibrated KV Compaction](preprints/gauge-calibrated-kv-compaction/main.tex) · [Build the PDFs from LaTeX](docs/build-preprints.md)
 
 ### What survives compression?

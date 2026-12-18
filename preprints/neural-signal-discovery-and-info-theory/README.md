@@ -2,9 +2,11 @@
 
 **Working draft under review · LocalSymmetry / Gnomon · 18 December 2026**
 
-[Paper 1: Target-Priced Neural Signal Acquisition (`main.tex`)](paper1/main.tex) · [Paper 1 Figures](paper1/figures/) · [Signal Theory & Data Modeling Treatise](treatises/SIGNAL_THEORY_DATA_MODELING.md) · [Neural Signal Discovery Treatise](treatises/NEURAL_SIGNAL_DISCOVERY_THEORY.md) · [Attention Retrieval & Target-Distance Theorems (`T1.1–T1.6`, `MMA`)](treatises/THEOREM_MMA_AND_TARGET_DISTANCE.md) · [Lean 4 Stack (`27` Theorems)](lean/) · [Lean Axiom Audit](logs/VorGnomon_All_lean.log) · [Citation](CITATION.cff)
+[Read the PDF](paper1/target-priced-neural-signal-acquisition.pdf) · [Paper 1: Target-Priced Neural Signal Acquisition (`main.tex`)](paper1/main.tex) · [Paper 1 Figures](paper1/figures/) · [Signal Theory & Data Modeling Treatise](treatises/SIGNAL_THEORY_DATA_MODELING.md) · [Neural Signal Discovery Treatise](treatises/NEURAL_SIGNAL_DISCOVERY_THEORY.md) · [Attention Retrieval & Target-Distance Theorems (`T1.1–T1.6`, `MMA`)](treatises/THEOREM_MMA_AND_TARGET_DISTANCE.md) · [Lean 4 Stack (`27` Theorems)](lean/) · [Lean Axiom Audit](logs/VorGnomon_All_lean.log) · [Citation](CITATION.cff)
 
-This preprint gathers Gnomon's **machine-learning information theory, target-priced signal acquisition, and neural signal discovery** results — bridging the discrete missing-information foundations in [stable-dilworth-target-distance](../stable-dilworth-target-distance/), [nonlinear-kernels](../nonlinear-kernels/), and [legal-probes](../legal-probes/) to real-world differential EEG sensor networks (`Paper 1`, `N = 96` untouched PhysioNet EEGMMIDB volunteers), relational/invariant data modeling, and adaptive neural measurement construction.
+A sensor network can lose the ability to explain a fault before it loses the ability to recover the signal you care about. This project separates those two requirements and studies what each one costs. For electrode differences on a graph, one result connects recovery of a specified endpoint contrast to an endpoint min-cut.
+
+The Lean files address the mathematical model. The separate, preregistered EEG study evaluates a specified simulated fault after differencing, on recordings from 96 held-out volunteers. Its E3 balanced-accuracy result did not clear the conservative ties-as-loss sensitivity check. This is not evidence about all physical electrode faults or clinical deployment.
 
 ## Contents and verification status
 
