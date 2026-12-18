@@ -2,7 +2,7 @@
 
 **Working draft under review · LocalSymmetry / Gnomon · 17 December 2026**
 
-[Full paper](Althofer-Two-Player-3n1.md) · [Stochastic Collatz companion note](Stochastic-Collatz-Frontier.md) · [Core Lean 4 modules](lean/) · [Verification logs](logs/) · [Citation](CITATION.cff)
+[Full paper](Althofer-Two-Player-3n1.md) · [Adaptive incoming-image trie note](Adaptive-Terras-Note.md) · [Stochastic Collatz companion note](Stochastic-Collatz-Frontier.md) · [Core Lean 4 modules](lean/) · [Verification logs](logs/) · [Citation](CITATION.cff)
 
 In the two-player $3n \pm 1$ game introduced by Althöfer, Hartisch, and Zipproth (ACG 2023, LNCS 14528), players alternate moves on the positive odd integers $\mathbb{O} = \{1, 3, 5, \dots\}$ with terminal losing position $1 \in L$. From any odd $n \ge 3$, the active player chooses between the contracting move $S(n) = \operatorname{odd}(3n + \sigma(n)) < n$ and the expanding move $G(n) = (3n - \sigma(n))/2 > n$, where $\sigma(n) = +1$ for $n \equiv 1 \pmod 4$ and $\sigma(n) = -1$ for $n \equiv 3 \pmod 4$. Under Zermelo's retrograde partition $\mathbb{O} = W \sqcup L \sqcup D$, the open conjecture is that no draw positions exist ($D = \emptyset$).
 

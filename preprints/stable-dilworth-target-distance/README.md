@@ -17,6 +17,7 @@ The minimal 30-row two-error bank in [legal-probes](../legal-probes/) (`even30.j
 | EEG bipolar montage (`EEG.1`) & `EEGMMIDB` pilot (`120/120` vs `28/120`, edge faults) | [eeg_montage_pilot.py](eeg_montage_pilot.py) · [results_eeg_pilot.json](results_eeg_pilot.json) | Written theorem + real-data pilot (`S001–S010`; vertex-fault caveat noted) |
 | SwiGLU partial-parent binding leap (`-6c_2\alpha`) & unit-normalized gradient agreement (`28,498×`) | [neural_discovery_lab.py](neural_discovery_lab.py) · [results_neural_lab.json](results_neural_lab.json) | Written derivation + reproducible lab |
 | `SAFE` neural Pitman estimator & local `MMA.2–5, 7` + live GPT-2 L5/L10 `MMA.6` falsification | [construction_lab.py](construction_lab.py) · [results_track1.json](results_track1.json) | Reproducible lab + honest negative result |
+| Target-distance P vs. NP-Hardness dichotomy (`MAX-CUT` reduction), equivariant unification & multi-anchor `MMA` | [Target-Distance-Dichotomy-and-Unification.md](Target-Distance-Dichotomy-and-Unification.md) · [verify_maxcut_hardness.py](verify_maxcut_hardness.py) · [verify_maxcut_hardness.log](verify_maxcut_hardness.log) | **Proved theorems + 17/17 exact finite-field checks** |
 
 ## Reproduce
 

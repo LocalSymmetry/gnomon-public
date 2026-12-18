@@ -1,0 +1,18 @@
+K3     F_2: n=3 m=3 MaxCut=2 N= 39 max_zeros= 26 q_*= 13 == Ln+sm-MaxCut= 13 OK
+K3     F_3: n=3 m=3 MaxCut=2 N= 42 max_zeros= 26 q_*= 16 == Ln+sm-MaxCut= 16 OK
+K3     F_5: n=3 m=3 MaxCut=2 N= 42 max_zeros= 26 q_*= 16 == Ln+sm-MaxCut= 16 OK
+C4     F_2: n=4 m=4 MaxCut=4 N= 64 max_zeros= 44 q_*= 20 == Ln+sm-MaxCut= 20 OK
+C4     F_3: n=4 m=4 MaxCut=4 N= 68 max_zeros= 44 q_*= 24 == Ln+sm-MaxCut= 24 OK
+C4     F_5: n=4 m=4 MaxCut=4 N= 68 max_zeros= 44 q_*= 24 == Ln+sm-MaxCut= 24 OK
+C5     F_2: n=5 m=5 MaxCut=4 N= 95 max_zeros= 64 q_*= 31 == Ln+sm-MaxCut= 31 OK
+C5     F_3: n=5 m=5 MaxCut=4 N=100 max_zeros= 64 q_*= 36 == Ln+sm-MaxCut= 36 OK
+C5     F_5: n=5 m=5 MaxCut=4 N=100 max_zeros= 64 q_*= 36 == Ln+sm-MaxCut= 36 OK
+K2,3   F_2: n=5 m=6 MaxCut=6 N=111 max_zeros= 76 q_*= 35 == Ln+sm-MaxCut= 35 OK
+K2,3   F_3: n=5 m=6 MaxCut=6 N=117 max_zeros= 76 q_*= 41 == Ln+sm-MaxCut= 41 OK
+K2,3   F_5: n=5 m=6 MaxCut=6 N=117 max_zeros= 76 q_*= 41 == Ln+sm-MaxCut= 41 OK
+K4     F_2: n=4 m=6 MaxCut=4 N= 90 max_zeros= 60 q_*= 30 == Ln+sm-MaxCut= 30 OK
+K4     F_3: n=4 m=6 MaxCut=4 N= 96 max_zeros= 60 q_*= 36 == Ln+sm-MaxCut= 36 OK
+K4     F_5: n=4 m=6 MaxCut=4 N= 96 max_zeros= 60 q_*= 36 == Ln+sm-MaxCut= 36 OK
+K3     F_7: n=3 m=3 MaxCut=2 N= 42 max_zeros= 26 q_*= 16 == Ln+sm-MaxCut= 16 OK
+C4     F_7: n=4 m=4 MaxCut=4 N= 68 max_zeros= 44 q_*= 24 == Ln+sm-MaxCut= 24 OK
+ALL 17 EXACT MAX-CUT GADGET VERIFICATIONS PASSED.
