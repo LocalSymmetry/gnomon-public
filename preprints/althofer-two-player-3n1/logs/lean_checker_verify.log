@@ -1,0 +1,16 @@
+﻿lean.exe : warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+At line:1 char:263
++ ... n1"; $out = & lean -o AlthoferCertChecker.olean AlthoferCertChecker.l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: failed.../lean4:v4.36.0':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'AlthoferCert.propTriple_sound' depends on axioms: [propext]
+'AlthoferCert.checkEdge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.checkRefTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.verifyCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.coverTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.inCover_of_inCoverMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.countInRange_eq_coverCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.verifyPureDWCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.pureDWCoverTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

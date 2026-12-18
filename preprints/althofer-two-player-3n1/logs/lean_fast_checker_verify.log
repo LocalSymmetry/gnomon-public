@@ -1,0 +1,6 @@
+'AlthoferFast.getM_setM_eq' depends on axioms: [propext, Quot.sound]
+'AlthoferFast.getM_setM_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferFast.checkRefFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferFast.verifyCertFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferFast.coverTreeFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'

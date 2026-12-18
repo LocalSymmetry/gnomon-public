@@ -1,0 +1,87 @@
+=== AlthoferGame.lean (EXIT=0) ===
+'AlthoferGame.diamond_WW_forces_L' does not depend on any axioms
+'AlthoferGame.three_diamond_srow_rigidity' does not depend on any axioms
+'AlthoferGame.three_diamond_D_escalator' does not depend on any axioms
+'AlthoferGame.three_diamond_minD_trap' does not depend on any axioms
+'AlthoferGame.sdrop_trap_A' does not depend on any axioms
+'AlthoferGame.sdrop_trap_B' does not depend on any axioms
+'AlthoferGame.S_alt_lt' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.G_alt_injective' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.S_alt_not_div3' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.G_alt_not_div3' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.exact_commuting_iff' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.three_diamond_64k1' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.three_diamond_64k63' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k41' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k55' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k73' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k87' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_256k51' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_256k205' depends on axioms: [propext, Quot.sound]
+
+=== AlthoferTrichotomy.lean (EXIT=0) ===
+'AlthoferTrichotomy.diamond_neL_W_forces_L' does not depend on any axioms
+'AlthoferTrichotomy.double_S_L_barrier' does not depend on any axioms
+'AlthoferTrichotomy.double_S_blocks_D_parent' does not depend on any axioms
+'AlthoferTrichotomy.exact_SS_eq_SG_iff' depends on axioms: [propext, Quot.sound]
+'AlthoferTrichotomy.grand_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== AlthoferCertChecker.lean (EXIT=0) ===
+'AlthoferCert.propTriple_sound' depends on axioms: [propext]
+'AlthoferCert.checkEdge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.checkRefTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.verifyCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.coverTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.inCover_of_inCoverMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.countInRange_eq_coverCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.verifyPureDWCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferCert.pureDWCoverTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== AlthoferFastChecker.lean (EXIT=0) ===
+'AlthoferFast.getM_setM_eq' depends on axioms: [propext, Quot.sound]
+'AlthoferFast.getM_setM_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferFast.checkRefFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferFast.verifyCertFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferFast.coverTreeFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== AlthoferBackward.lean (EXIT=0) ===
+'AlthoferBackward.G_inv_exists' depends on axioms: [propext, Quot.sound]
+'AlthoferBackward.minD_forces_S_Ginv_L' depends on axioms: [propext, Quot.sound]
+'AlthoferBackward.escalator_pureDW_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.pureDW_non_escalator_implies_no_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.verifyCertFast3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.coverTree3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.countOddMod6_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.not_minD_of_inCoverMod6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== AlthoferTerras.lean (EXIT=0) ===
+'AlthoferTerras.verifyForcedDescFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.not_minD_of_forcedDesc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.verifyPureDWFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.verifyPureDGFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.forcedDescCover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.pureDWFastCover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.pureDGFastCover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferTerras.sumNat_odd_mul_mod_pow2' depends on axioms: [propext, Quot.sound]
+'AlthoferTerras.terrasTarget_pushforward_sum' depends on axioms: [propext, Quot.sound]
+'AlthoferTerras.terras_exact_one_step_contraction' depends on axioms: [propext, Quot.sound]
+'AlthoferTerras.terras_exponential_decay_bound' depends on axioms: [propext, Quot.sound]
+
+=== AlthoferSeam.lean (EXIT=0) ===
+'AlthoferSeam.S2_G_alt_lt' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.minD_forces_G_or_SG_DW' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.G_seam_5_27_pillar2' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.G_seam_11_21_pillar1' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.G_seam_escapes_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferSeam.G2_seam_11_21_escapes_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferSeam.G2_seam_reentry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferSeam.seam_5_27_forces_double_DW' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.seam_11_21_forces_DW_dichotomy' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.seam_5_27_not_minD_of_pureDW_SG_GG' depends on axioms: [propext, Quot.sound]
+'AlthoferSeam.not_minD_of_pureDW_G_SG' depends on axioms: [propext, Quot.sound]
+
+=== AlthoferMod9.lean (EXIT=0) ===
+'AlthoferMod9.verifyCertFast9_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMod9.coverTree9_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMod9.countOddMod18_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMod9.not_minD_of_inCoverMod18' depends on axioms: [propext, Classical.choice, Quot.sound]

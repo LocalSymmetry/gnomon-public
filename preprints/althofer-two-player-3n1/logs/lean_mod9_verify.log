@@ -1,0 +1,4 @@
+'AlthoferMod9.verifyCertFast9_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMod9.coverTree9_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMod9.countOddMod18_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMod9.not_minD_of_inCoverMod18' depends on axioms: [propext, Classical.choice, Quot.sound]

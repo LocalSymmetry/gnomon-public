@@ -1,0 +1,3 @@
+'AlthoferSixtyCover.exact_excluded_odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferSixtyCover.strictly_over_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferSixtyCover.not_minD_of_inCoverMod18_sixty' depends on axioms: [propext, Classical.choice, Quot.sound]

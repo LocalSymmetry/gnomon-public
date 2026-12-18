@@ -1,0 +1,20 @@
+Part 0: rc=0 in 123.12s
+Part 1: rc=0 in 122.67s
+Part 2: rc=0 in 127.61s
+Part 3: rc=0 in 121.51s
+Part 4: rc=0 in 135.65s
+Part 5: rc=0 in 135.15s
+Part 6: rc=0 in 99.07s
+Part 7: rc=0 in 101.66s
+Part 8: rc=0 in 99.67s
+Part 9: rc=0 in 101.76s
+Part10: rc=0 in 108.63s
+Part11: rc=0 in 108.26s
+
+'AlthoferMinDCover.fullCover_verified' depends on axioms: [propext]
+'AlthoferMinDCover.exact_excluded_residue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMinDCover.not_minD_of_inCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferMinDCover.not_minD_of_inCoverMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+MASTER_MIND_EXIT=0
+MASTER_SEC=6.86
+TOTAL_WALL_SEC=251.33

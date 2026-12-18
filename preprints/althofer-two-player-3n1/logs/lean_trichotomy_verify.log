@@ -1,0 +1,12 @@
+﻿lean.exe : warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+At line:1 char:263
++ ... n1"; $out = & lean -o AlthoferTrichotomy.olean AlthoferTrichotomy.lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: failed.../lean4:v4.36.0':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'AlthoferTrichotomy.diamond_neL_W_forces_L' does not depend on any axioms
+'AlthoferTrichotomy.double_S_L_barrier' does not depend on any axioms
+'AlthoferTrichotomy.double_S_blocks_D_parent' does not depend on any axioms
+'AlthoferTrichotomy.exact_SS_eq_SG_iff' depends on axioms: [propext, Quot.sound]
+'AlthoferTrichotomy.grand_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

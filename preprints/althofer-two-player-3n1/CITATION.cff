@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite as a working draft and give the Git revision used."
+title: "Local forcing, semigroup structure, and a 60.6% Lean-verified exclusion cover for the two-player 3n ± 1 game"
+authors:
+  - name: "LocalSymmetry / Gnomon"
+version: "0.1.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/LocalSymmetry/gnomon-public"
+url: "https://github.com/LocalSymmetry/gnomon-public/tree/main/preprints/althofer-two-player-3n1"

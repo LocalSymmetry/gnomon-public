@@ -1,0 +1,31 @@
+Part 0: rc=0 in 145.31s
+Part 1: rc=0 in 141.04s
+Part 2: rc=0 in 139.82s
+Part 3: rc=0 in 136.27s
+Part 4: rc=0 in 96.55s
+Part 5: rc=0 in 92.47s
+Part 6: rc=0 in 127.71s
+Part 7: rc=0 in 126.11s
+Part 8: rc=0 in 143.28s
+Part 9: rc=0 in 136.01s
+Part10: rc=0 in 149.06s
+Part11: rc=0 in 164.68s
+Part12: rc=0 in 94.58s
+Part13: rc=0 in 91.83s
+Part14: rc=0 in 68.05s
+Part15: rc=0 in 65.64s
+Part16: rc=0 in 124.75s
+Part17: rc=0 in 107.98s
+Part18: rc=0 in 105.37s
+Part19: rc=0 in 102.76s
+Part20: rc=0 in 95.46s
+Part21: rc=0 in 99.1s
+Part22: rc=0 in 45.04s
+Part23: rc=0 in 43.3s
+
+'AlthoferHalfCover.exact_excluded_odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferHalfCover.strictly_more_than_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferHalfCover.not_minD_of_inCoverMod6_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+MASTER_HALF_EXIT=0
+MASTER_SEC=9.49
+TOTAL_WALL_SEC=470.32

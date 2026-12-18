@@ -1,0 +1,15 @@
+lean : warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+At line:1 char:210
++ ... N_PATH="."; lean -o AlthoferBackward.olean AlthoferBackward.lean 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: failed.../lean4:v4.36.0':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'AlthoferBackward.G_inv_exists' depends on axioms: [propext, Quot.sound]
+'AlthoferBackward.minD_forces_S_Ginv_L' depends on axioms: [propext, Quot.sound]
+'AlthoferBackward.escalator_pureDW_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.pureDW_non_escalator_implies_no_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.verifyCertFast3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.coverTree3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.countOddMod6_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferBackward.not_minD_of_inCoverMod6' depends on axioms: [propext, Classical.choice, Quot.sound]

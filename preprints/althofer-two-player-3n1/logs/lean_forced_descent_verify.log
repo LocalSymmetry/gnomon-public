@@ -1,0 +1,6 @@
+'AlthoferForcedDescentCover.fullCover_verified' depends on axioms: [propext]
+'AlthoferForcedDescentCover.exact_forced_descent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferForcedDescentCover.strictly_over_one_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferForcedDescentCover.strictly_over_two_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferForcedDescentCover.forced_descent_of_inCoverMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferForcedDescentCover.not_minD_of_forcedDescentMod' depends on axioms: [propext, Classical.choice, Quot.sound]

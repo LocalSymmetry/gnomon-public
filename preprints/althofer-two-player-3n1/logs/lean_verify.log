@@ -1,0 +1,19 @@
+﻿'AlthoferGame.diamond_WW_forces_L' does not depend on any axioms
+'AlthoferGame.three_diamond_srow_rigidity' does not depend on any axioms
+'AlthoferGame.three_diamond_D_escalator' does not depend on any axioms
+'AlthoferGame.three_diamond_minD_trap' does not depend on any axioms
+'AlthoferGame.sdrop_trap_A' does not depend on any axioms
+'AlthoferGame.sdrop_trap_B' does not depend on any axioms
+'AlthoferGame.S_alt_lt' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.G_alt_injective' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.S_alt_not_div3' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.G_alt_not_div3' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.exact_commuting_iff' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.three_diamond_64k1' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.three_diamond_64k63' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k41' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k55' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k73' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_128k87' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_256k51' depends on axioms: [propext, Quot.sound]
+'AlthoferGame.not_minD_256k205' depends on axioms: [propext, Quot.sound]

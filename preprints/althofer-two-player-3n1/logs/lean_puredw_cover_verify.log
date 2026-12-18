@@ -1,0 +1,9 @@
+﻿lean.exe : warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+At line:4 char:8
++ $out = & lean -o AlthoferPureDWCover.olean AlthoferPureDWCover.lean 2 ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: failed.../lean4:v4.36.0':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+'AlthoferPureDWCover.exact_excluded_residue_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlthoferPureDWCover.forced_descent_of_inCoverMod' depends on axioms: [propext, Classical.choice, Quot.sound]
