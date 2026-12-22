@@ -1,6 +1,6 @@
 # What comes back on the next pass?
 
-[Read the eleven-page note](paper/Composition.pdf) · [Run the interactive notebook](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html) · [Chapter 18](https://localsymmetry.github.io/hidden-information-book/ch18.html#what-should-we-measure-on-each-pass) · [Research log](../../RESEARCH_LOG.md)
+[Read the twelve-page note](paper/Composition.pdf) · [Run the interactive notebook](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html) · [Chapter 18](https://localsymmetry.github.io/hidden-information-book/ch18.html#what-should-we-measure-on-each-pass) · [Research log](../../RESEARCH_LOG.md)
 
 On the first pass, which token should we watch? If we keep only the colon before the answer, we even get the direction of the effect wrong.
 
@@ -55,15 +55,24 @@ Fit the best mixture on the last-only path against clean. Now fit a mixture on t
 
 The average restores each view's sign after averaging the aligned clean margins, retains its original mass and leaves other tokens alone. Both mean losses weakly decrease for either orientation by convexity of $\phi$. Correctness still depends on the sign of the mean. The comparison gives no evidence of autonomous learning, cheaper inference or reliable transfer to new tasks.
 
+## Is there room for a different winner?
+
+For each aligned answer $k$ take the geometric mean $g_k$ of its conditional probabilities across the clean views of one group. Let $R=1-\sum_k g_k$. A common prediction $s$ protects the old mean conditional log loss on every key exactly when $s_k\ge g_k$ for all $k$. Equivalently $s=g+Ru$ for a probability vector $u$. This follows by comparing $-\log s_k$ with $-\log g_k$. The arithmetic mean bounds the geometric mean, so $R\ge0$.
+
+Let $a$ be the largest component. A proposed challenger $b$ can strictly win exactly when $g_a-g_b<R$. Give all of $R$ to $b$ to see both directions. Normalizing $g$ gives the [logarithmic pool](https://doi.org/10.1287/opre.2022.2414), which maximizes the minimum log-score gain. For two letters its log odds are the aligned mean margin.
+
+On all 64 main pairs the larger geometric mean exceeded one half. The smallest $\log(2g_a)$ was above 0.026988. No other **common** winner could meet this per-pair guarantee against clean. Seven fitting pairs allowed a different winner. One of the seven needed it. The feasibility test uses no arithmetic answer labels. The earlier switch compared different predictions on each view to a fitted last-only reference.
+
 ## Reproduce the central checks
 
-From this directory, use Python 3.10 or newer with assertions enabled. The first three numerical checks and the exporter use the standard library. The memory check uses NumPy. The optional controller replay and probe example use CPU PyTorch. No step downloads a model.
+From this directory, use Python 3.10 or newer with assertions enabled. The first four numerical checks and the exporter use the standard library. The memory check uses NumPy. The optional controller replay and probe example use CPU PyTorch. No step downloads a model.
 
 ```sh
 sha256sum -c SHA256SUMS
 python3 -B panel/compose_verification.py .
 python3 -B panel/mixture_verification.py .
 python3 -B code/chord.py
+python3 -B code/common_choice.py
 python3 -B code/book_export.py --output ouro.json
 python3 -B panel/memory_quotient.py data/memory.json.gz
 python3 -B instrument/replay.py

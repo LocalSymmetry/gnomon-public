@@ -46,7 +46,7 @@
 \fancyhead[R]{\sffamily\fontsize{8.6}{10}\selectfont\color{dim} RESEARCH NOTE \ \ \textbar\ \ DECEMBER 2026}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
 \fancyfoot[L]{\sffamily\fontsize{9}{10}\selectfont\color{dim}What comes back on the next pass?\hspace{9pt}\textcolor{line}{\textbar}\hspace{9pt}Working paper}
-\fancyfoot[R]{\sffamily\small\textcolor{teal}{\bfseries\thepage}\hspace{5pt}\textcolor{dim}{/ 11}}
+\fancyfoot[R]{\sffamily\small\textcolor{teal}{\bfseries\thepage}\hspace{5pt}\textcolor{dim}{/ 12}}
 \newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{plots/#1.pdf}\par}
 \newcommand{\sect}[3]{\clearpage\pdfbookmark[1]{#2}{#1}\tagline{#3}\titleline{#2}}
 \newcommand{\sm}[1]{{\color{dim}\sffamily\fontsize{9}{11}\selectfont #1}}
@@ -337,7 +337,42 @@ Correct out of 512 & 297 & 434 & 444 & 453 & \col{512}\\
 These are forced choices between A and B. If the output rule permits the clean average, use it here. It also wins on mean loss. The switch has to evaluate both paths to decide.
 
 \source{The 512 views come from 64 questions. Results use the whole group. The independent check in panel/mixture\_verification.py verifies the signs and the four counts. The retrospective comparison establishes no generalization to new tasks.}
-\sect{notes}{Where to check the claims}{10 \enspace / \enspace Sources and reproducibility}
+\sect{open}{Can the winner change?}{10 \enspace / \enspace Before looking up the correct letter}
+A question has two presentations. After lining up the answers, A has probability 0.80 in one and 0.45 in the other. We want a common prediction that does at least as well on mean conditional log loss whichever letter is right.
+
+\sub{Pay for each possible answer}
+If A is right, our old mean loss is $-\tfrac12(\log 0.80+\log 0.45)$. To do as well we must give it at least $\sqrt{0.80\cdot0.45}=0.60$. The same argument for B requires $\sqrt{0.20\cdot0.55}\approx0.332$.
+
+\begin{center}
+\begin{tikzpicture}[x=11.5cm,y=1cm]
+\fill[teal](0,0) rectangle (.6,.62);
+\fill[grape](.66834,0) rectangle (1,.62);
+\fill[gold](.6,0) rectangle (.66834,.62);
+\node[white,font=\sffamily\small\bfseries] at (.3,.31){A needs 0.600};
+\node[white,font=\sffamily\small\bfseries] at (.834,.31){B needs 0.332};
+\draw[ink](.634,.62)--(.634,.92);
+\node[above,font=\sffamily\small] at (.634,.92){0.068 left};
+\end{tikzpicture}
+\end{center}
+Even if B receives everything left, A still wins. We know this without knowing whether the larger number is printed beside A or B.
+
+\sub{A test for any number of choices}
+Let $p_i(k)>0$ be the aligned probability of answer $k$ on view $i$. Define
+\[
+ g_k=\exp(\Avg_i\log p_i(k)),\qquad R=1-\sum_k g_k .
+\]
+Arithmetic means dominate geometric means, so $R\ge0$. The possible common predictions are precisely $g+R u$ for any probability vector $u$. If $a$ is the unique largest component of $g$, give all remaining mass to a challenger $b$. This gives a sharp test.
+\[
+\boxed{\quad b\text{ can win outright}\quad\Longleftrightarrow\quad g_a-g_b<R .\quad}
+\]
+
+\boxtext{mist}{\col{When there are two letters,} the test becomes $g_a<1/2$. On the 64 main pairs the smallest $\log(2g_a)$ exceeded 0.026988. None could switch. On seven of the 32 fitting pairs the choice could change. One needed a correction.}
+
+Normalizing $g$ gives the \href{https://doi.org/10.1287/opre.2022.2414}{logarithmic pool}. Its mean loss changes by $\log\sum_k g_k$ for every key. To do strictly better for every key would require total mass above one.
+
+\source{Check code/common\_choice.py. This compares a common prediction with clean views within each pair. Page 10 allowed different predictions for different views and used the fitted last-only plan as the reference.}
+
+\sect{notes}{Where to check the claims}{11 \enspace / \enspace Sources and reproducibility}
 This note accompanies \href{https://localsymmetry.github.io/hidden-information-book/ch18.html}{Hidden Information, chapter 18}. We used the public Vor method in Gnomon. Nine AI reviewers proposed formulations, searched for counterexamples and checked algebra and numerical records. The files below let you check the central claims independently.
 
 \sub{Related work}
