@@ -4,6 +4,7 @@ Gnomon publishes machine-checked mathematics, research preprints, and experiment
 
 ## Start here
 
+- **[Research log](RESEARCH_LOG.md)** · [What comes back on the next pass?](results/loop-composition/) Follow a shared low-rank update through 72 token positions and compare it with a clean average.
 - **Try an example:** [Download the interactive explainer](https://raw.githubusercontent.com/LocalSymmetry/gnomon-public/main/docs/gnomon.html) and open it in a browser. Evaluate a seven-input circuit one step at a time.
 - **See the connections:** [The Elements of Gnomon](ELEMENTS_OF_GNOMON.md) is the full research guide. The [prior-art charter](NOVELTY_AND_PRIOR_ART.md) explains how we credit existing work.
 - **Replay a result:** Start with the Lean file, build log, or experiment receipt on the linked preprint page. The [P vs NP proof archive](results/p-vs-np/) and [Left to Solve filings](results/left-to-solve/) are separate records.

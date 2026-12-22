@@ -1,0 +1,5 @@
+'Composition.Timer.repetition' depends on axioms: [propext]
+'Composition.Timer.twoSymbols' depends on axioms: [propext]
+'Composition.Timer.stateOnly' depends on axioms: [propext]
+'Composition.Timer.waitThenFire' does not depend on any axioms
+'Composition.Timer.alternate' does not depend on any axioms

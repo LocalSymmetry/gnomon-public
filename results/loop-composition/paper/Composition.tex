@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[left=.92in,right=.92in,top=.92in,bottom=.90in,headheight=24pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{booktabs,array,tabularx,fancyhdr}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{001A20}
+\definecolor{body}{HTML}{18373C}
+\definecolor{teal}{HTML}{085550}
+\definecolor{grape}{HTML}{6840A5}
+\definecolor{mist}{HTML}{EFF6F5}
+\definecolor{haze}{HTML}{F6F0FF}
+\definecolor{gold}{HTML}{E9B808}
+\definecolor{sand}{HTML}{FCF5DB}
+\definecolor{line}{HTML}{BDCFD0}
+\definecolor{dim}{HTML}{4C6369}
+\usepackage{graphicx}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=grape,pdftitle={What comes back on the next pass?},pdfsubject={How to measure composition in a looped low-rank adapter},pdfauthor={Hidden Information research notebook}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5pt}
+\linespread{1.065}
+\arrayrulecolor{line}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\prj}{\textcolor{teal}{\textbf{Project}}}
+\newcommand{\rfl}{\textcolor{grape}{\textbf{Reflect}}}
+\newcommand{\tagline}[1]{{\color{teal}\sffamily\bfseries\fontsize{9}{11}\selectfont\MakeUppercase{#1}}\par}
+\newcommand{\titleline}[1]{{\color{ink}\bfseries\fontsize{25.5}{29}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{ink}\bfseries\fontsize{14}{16}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\smallnote}[1]{\par{\sffamily\fontsize{9.5}{12.5}\selectfont\color{dim}#1\par}}
+\newcommand{\boxtext}[2]{\par\vspace{1pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\setlength{\parskip}{4pt}#2}}\endgroup\par}
+\newcommand{\brand}{\begin{tikzpicture}[x=.93pt,y=.93pt,baseline=2pt]\fill[teal](0,0)rectangle(6,6)(7,7)rectangle(13,13);\fill[grape](0,7)rectangle(6,13);\fill[gold](7,0)rectangle(13,6);\fill[white](3,3)circle(1.1)(10,10)circle(1.1);\end{tikzpicture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\brand\hspace{6pt}\color{teal}\bfseries\large Hidden Information}
+\fancyhead[R]{\sffamily\fontsize{8.6}{10}\selectfont\color{dim} RESEARCH NOTE \ \ \textbar\ \ DECEMBER 2026}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{10}\selectfont\color{dim}What comes back on the next pass?\hspace{9pt}\textcolor{line}{\textbar}\hspace{9pt}Working paper}
+\fancyfoot[R]{\sffamily\small\textcolor{teal}{\bfseries\thepage}\hspace{5pt}\textcolor{dim}{/ 11}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{plots/#1.pdf}\par}
+\newcommand{\sect}[3]{\clearpage\pdfbookmark[1]{#2}{#1}\tagline{#3}\titleline{#2}}
+\newcommand{\sm}[1]{{\color{dim}\sffamily\fontsize{9}{11}\selectfont #1}}
+\newcommand{\col}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\gen}[1]{\textcolor{grape}{\textbf{#1}}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Avg}{\operatorname{mean}}
+\newcommand{\source}[1]{\par\vfill{\color{line}\hrule height .6pt}\vspace{2pt}\smallnote{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\color{body}
+\pdfbookmark[1]{What comes back on the next pass?}{start}
+\tagline{Looped transformers \enspace / \enspace a working note on composition}
+{\color{ink}\bfseries\fontsize{31.5}{34}\selectfont What comes back on\\the next pass?\par}
+\vspace{3pt}
+{\large A model reads a question four times. A small change to a weight matrix can steer each pass. By pass four, the model has helped create the very input the matrix is about to read.\par}
+
+Try a question you can answer by inspection. Which number is larger, 16 or 25? Put 16 beside A and 25 beside B. Now swap them. The model sees two different prompts. You still want the same number.
+
+\sub{Three measurements for one decision}
+\boxtext{mist}{\col{Where did the effect come from?} The last token on the first pass points toward B. Add the other seventeen tokens and the whole pass points toward A. Page 2 shows every contribution.}
+
+\boxtext{haze}{\gen{Did the changes help together?} Changing the order of the numbers changes the correct letter. Turning on another write cannot change the correct number. Page 3 uses that distinction to get a sharper bound on the loss.}
+
+\boxtext{sand}{\textbf{What could we do at the output alone?} On 64 pairs, switching between two adapter schedules gave 453 correct choices out of 512. Averaging eight aligned scores from the unedited model got all 512. See pages 7 to 10 for the comparison and its cost.}
+
+\sub{What we measure}
+The margin $m=z_A-z_B$ is the log odds of A against B. Answer mass $M=P_A+P_B$ counts their probability among all 49,152 tokens. The other tokens compete with both answers through
+\[
+D=\log\!\sum_{j\notin\{A,B\}}\exp(z_j)-(z_A+z_B)/2,\qquad
+M=\frac{2\cosh(m/2)}{2\cosh(m/2)+e^D}.
+\]
+Can two readings summarize everything that will matter on the next pass? Try erasing their changes twice. The final answer can still flip. Pages 4 to 6 show how to look for what survived.
+
+\source{Ouro-1.4B. Four forced passes through 24 blocks. The shared adapter changes the last down projection by a rank-one matrix. The reset experiment uses a separate intervention on normalized exits. Open the \href{https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html}{interactive notebook} for the recorded examples.}
+
+\sect{instrument}{A probe you can put on a shared row}{01 \enspace / \enspace Work through one question}
+Set all four gates to half strength at the last down projection in block 24. How much does each token contribute to the final margin derivative?
+
+\fig{signed}
+\smallnote{Each cell is a signed read times the response to that write. Darker colors are larger within one row. Compare passes by their sums at the right. The last pass has only one nonzero entry because no later operation mixes positions.}
+
+For a write $g_s u(v^\top x_{si})$ at position $i$ on pass $s$, multiply the read $v^\top x_{si}$ by the final score's sensitivity to motion along $u$. Sum over all positions. When one gate controls all four passes, add the four sums.
+
+The last token on pass one gives $-0.01507$. All 18 positions together give $+0.04350$. Even the \emph{sign} would be wrong if we recorded only the position where we read the answer.
+
+\begin{center}\sffamily\small
+\begin{tabularx}{\linewidth}{Yrrrrr}
+\toprule
+\textbf{Final score} & \textbf{Pass 1} & \textbf{Pass 2} & \textbf{Pass 3} & \textbf{Pass 4} & \textbf{Tied}\\
+\midrule
+Margin & $+.04350$ & $+.00756$ & $-.01456$ & $+.61420$ & $+.65069$\\
+Outside sum & $-.01513$ & $+.00097$ & $+.00008$ & $+.01890$ & $+.00483$\\
+Log answer mass & $+.00236$ & $-.00085$ & $+.00095$ & $-.04792$ & $-.04545$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\sub{Run a second calculation}
+Hold all 72 writes fixed. Differentiate later reads and the final score against these pulses. Restoring feedback by triangular substitution gives a tied slope of 0.65069258. Direct differentiation gives 0.65069264.
+
+\boxtext{mist}{The two calculations estimate the \emph{same} derivative. Agreement checks that the return path was included. Adding them would count that path twice.}
+
+\source{The file instrument/example.py checks both methods against centered differences. See results/instrument.json for the actual 72 positions.}
+
+
+
+\sect{charge}{What has to survive from pass one?}{02 \enspace / \enspace Compose the final-pass proof}
+Suppose we add a write on pass one and check its effect on the final answer. We do the same after adding a write on pass three. Can we add the two worst cases?
+
+Take the question with 16 and 25. Present it four ways, by swapping the numbers, reversing the question, or both. Multiply the final A minus B margin by $\chi=(1,-1,-1,1)$ in those four views. Now a positive value always favors the same orientation of the underlying comparison.
+
+\begin{center}\sffamily\small
+\begin{tabularx}{\linewidth}{Y*{4}{>{\centering\arraybackslash}p{.082\linewidth}}r}
+\toprule
+\textbf{Test} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{Step in aligned mean}\\
+\midrule
+Reference & 0 & 0 & 0 & 0 & \\
+Enable 1 & 1 & 0 & 0 & 0 & \col{$+0.00873083$}\\
+Enable 3 & 1 & 0 & 1 & 0 & \gen{$-0.00258648$}\\
+Enable 4 & 1 & 0 & 1 & $1/2$ & \gen{$-0.00534420$}\\
+\rowcolor{mist}Total & & & & & $+0.00080016$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\smallnote{Each row is a complete four-pass run. The right column measures the last margin, even when the last write is off. All entries use the same shared factors.}
+
+Write $d_{jg}$ for the change at step $j$ in group $g$. Let $C$ be the change in the mean label-independent term, either $\phi(m)=\log(2\cosh(m/2))$ or $\phi(m)-\log M$. For orientation $\tau_g\in\{-1,1\}$, subtract $\tau_g\chi_i m_i/2$ from that common term on view $i$. Averaging over $G$ equally sized groups gives a contribution of $-\tau_g d_{jg}/(2G)$ for this step. Thus
+\[
+\underbrace{C+\frac1{2G}\sum_g\left|\sum_jd_{jg}\right|}_{\text{one key per group}}
+\quad\le\quad
+\underbrace{C+\frac1{2G}\sum_{j,g}|d_{jg}|}_{\text{one key at every step}} .
+\]
+
+To see why the left side is exact, add the changes with a fixed key. Each intermediate value cancels. Choose $\tau_g$ opposite in sign to the total for that group. This attains the bound simultaneously in all groups, including any for which the total is zero.
+
+On 32 fitting groups the full-loss change is about $-609.9$ millionths of a nat on the left and $+74.4$ on the right. Separate worst cases let the answer change between steps.
+
+\boxtext{sand}{\textbf{One bit can settle it.} Remember that the first increment on 16 and 25 exceeded $1/400$. The next falls below $-1/400$. Together they save at least $1/(400\cdot32)$, or 78.125 millionths, whatever the last write does. That alone changes the verdict.}
+
+\source{The check in panel/compose\_verification.py covers both mean losses from $1/4$ through $1/2$ with the flag. This counts retained information after observing the trial outputs. It excludes the cost of those trials.}
+
+\sect{memory}{After two resets, the answer flips}{03 \enspace / \enspace An experiment with the hidden state}
+Which number is larger, B 89 or A 91? The correct answer is A. Change only the last position at each exit.
+
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\item After pass one, leave the margin alone and raise the relative outside log sum $D$ by 0.2. This reduces both answer probabilities.
+\item After pass two, restore both answer probabilities to the clean readings at this depth. Run the transformer again.
+\item After pass three, restore both once more. Leave pass four untouched.
+\end{enumerate}
+\fig{reset}
+\smallnote{Each cell shows the two probabilities fed forward or, at exit four, read out. Underlining marks the more probable letter. Reset values here agree to five decimals.}
+
+The clean final margin was $-0.002681$. The intervened margin was $+0.000256$. Both are near ties. The displayed intermediate probabilities cannot tell us which letter the fourth pass chose.
+
+\sub{How often did this happen?}
+Across 256 prompts we tried changes of $\pm0.2$ in either the first margin or first outside log sum. At the two resets, the largest probability error was below $2.22\times10^{-8}$. At the output, two of the 1,024 paths changed the chosen letter. The largest margin change was 0.007438. Both flips survived a second implementation using the entire sequence.
+
+For a monitor given only the question and both reset pairs to five places, the smallest possible worst margin error on this table is 0.006922. On each set of indistinguishable observations the best estimate is the midpoint of the extreme margins. A monitor with exact real observations could in principle detect small residual differences.
+
+\boxtext{haze}{\textbf{What else came through?} The resets leave many hidden coordinates free. Repeat with small independent changes and record every later response.}
+
+\source{The second flip was on 70 and 73. The maximum final-margin discrepancy on 49 full-sequence replays was below $4.54\times10^{-6}$.}
+
+\sect{matrix}{The table a J-space probe should return}{04 \enspace / \enspace Inject at the column, read at the row}
+Use two directions $U$ on the last normalized state. The first changes $m$ at unit rate. The second holds $m$ fixed and lowers $D$. Let the injected coefficients be $p_s$, with $h_s^+=h_s^-+Up_s$, and let $y_t=(m_t,D_t)$ be the readings after the local write. Keep later coefficients externally fixed. Measure the signed blocks
+\[
+ S_{ts}=\frac{\partial y_t}{\partial p_s},\qquad
+ S_{ss}=\begin{pmatrix}1&0\\ \bar\ell_s&-\bar k_s\end{pmatrix},
+ \qquad T_{ts}=S_{ts}S_{ss}^{-1}.
+\]
+Here $\bar\ell_s$ and $-\bar k_s$ are the two directional derivatives of $D$. On these records $\bar k_s>0$, so $S_{ss}$ is invertible. Multiplying by its inverse makes the diagonal blocks of $T$ identities.
+\fig{history}
+\smallnote{One component of the table on 89 and 91. Each entry is the response of the later margin to a unit change in the earlier relative outside log sum, at fixed earlier margin. The two outlined cells link exit one to exit four.}
+
+\sub{The experiment with resets}
+Let $v_s=S_{ss}\delta p_s$. Collect all changes in time order. Causality gives
+\[
+ \delta y=Tv,\qquad B=I-T^{-1},\qquad
+ \boxed{\quad \delta y_t=v_t+\sum_{s<t}B_{ts}\delta y_s.\quad}
+\]
+Force the readings on intervening exits back to baseline. The remaining effect of the source readings is $B_{ts}$, the right table. In particular,
+\[
+ B_{41}=T_{41}-T_{43}T_{31}-T_{42}T_{21}+T_{43}T_{32}T_{21}.
+\]
+The last term restores the path counted twice. With the resets the derivative from $D_1$ to $m_4$ is 0.01234. Multiplying by 0.2 gives 0.00247. The actual change was 0.00294. That small difference matters near the tie.
+
+\source{The tables are first derivatives. For post-normalization writes on the last position, earlier positions stay unchanged by causality. The original matrix edit on page 2 acts on every position.}
+
+\sect{rank}{How many numbers must survive?}{05 \enspace / \enspace A minimal linear predictor}
+The current pair alone suffices for the next prediction exactly when every nonadjacent $B_{ts}$ vanishes. Indeed the invertible matrix $T$ lets us choose the full observation history independently. A term from an older exit cannot be reconstructed from a current observation held fixed.
+
+\sub{Count what the future can still see}
+After exit $t$, keep the current pair. Put $P=1,\ldots,t-1$ and $F=t+1,\ldots,4$. The least additional linear memory needed for all future readings is
+\[
+ d_t=\rank B_{F,P}=\rank S_{t:4,1:t}-2 .
+\]
+At a fixed current reading the older observations affect future outputs by $(I-B_{F,F})^{-1}B_{F,P}$. Its rank gives the lower bound. A basis of the independent rows of $B_{F,P}$ holds all the older information still needed. Eliminating the invertible block at the cut gives the second equality. For four passes write the update out explicitly.
+
+\begin{center}\sffamily\small
+\begin{tabularx}{\linewidth}{cYl}
+\toprule
+\textbf{Exit}&\textbf{Predicted pair}&\textbf{Extra memory after this exit}\\
+\midrule
+1&$\delta y_1=v_1$&None\\
+\rowcolor{mist}2&$\delta y_2=v_2+B_{21}\delta y_1$&$h_2=\delta y_1$\\
+\rowcolor{haze}3&$\delta y_3=v_3+B_{32}\delta y_2+B_{31}h_2$&$h_3=B_{41}h_2+B_{42}\delta y_2$\\
+4&$\delta y_4=v_4+B_{43}\delta y_3+h_3$&None\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The minimum widths including the pair are \col{2, 4, 4, 2} on all 256 stored derivative tables. Keeping the previous pair at exit three would omit $B_{41}h_2$. Keep the predicted future effect instead.
+\fig{predict}
+\smallnote{Relative RMS errors across 256 prompts. The left experiment used opposite signed pulses of size 0.02. The right used larger changes from an earlier adapter test. The all-path error in the outside log sum rose from 0.046\% to 39.6\%.}
+
+\source{The file proofs/Memory.lean checks the recurrence. The rank statement requires all independent inputs and the stream of outputs. A single fixed terminal prediction can require less memory. These widths count stored scalars.}
+
+\sect{twoheads}{One last state, two predictions}{06 \enspace / \enspace A different output operation}
+Ask which number is smaller, B 41 or A 48. Write on passes one and three. Keep the state that reaches the last projection. Read the output distribution once with the final write off and once with it fully on. Can we combine them to do better than a write at half strength?
+
+\fig{chord_figure}
+\smallnote{The purple curve joins 17 single-strength measurements. The green line contains all mixtures of the two endpoint distributions. At the same horizontal position the lower point gives more probability to both answers.}
+
+Let $M=P_A+P_B$ be answer mass, $q=P_A/M$ the conditional share of A and $H=1/M$. Put weight $\lambda$ on the full-strength probability vector. Among samples that produce a letter, the fraction from that vector is
+\[
+t=\frac{\lambda M_1}{(1-\lambda)M_0+\lambda M_1}.
+\]
+Then $q=(1-t)q_0+tq_1$ and $H=(1-t)H_0+tH_1$. That is why a mixture traces a straight line in this plot.
+
+\sub{Find the mixing weight}
+Choose the target share, here the one produced by the half-strength gate. Compute
+\[
+t=\frac{q-q_0}{q_1-q_0},\qquad
+\lambda=\frac{tM_0}{(1-t)M_1+tM_0}.
+\]
+
+\boxtext{sand}{Both methods still favor A. The correct answer is B. We improved the full loss without changing the conditional probability of either letter.}
+
+\source{Mix the complete probability vectors before scoring. Averaging logits or selecting one head at random gives a different calculation. This view is the eighth presentation of pair 59, with the second option printed first.}
+
+\sect{chordproof}{What makes the curve bend?}{07 \enspace / \enspace The missing J-space measurement}
+When the margin moves monotonically, use it as the coordinate along the last write. Express every vocabulary logit relative to the midpoint of the two answers. Put
+\[
+r_j=z_j-(z_A+z_B)/2,\quad B=\log\sum_j e^{r_j},\quad q=\sigma(m).
+\]
+Since $\log H=B-\phi(m)$, the first derivative is $B_m-(q-1/2)$. Differentiate again and use $q_{mm}/q_m=1-2q$. The terms linear in $B_m$ cancel.
+\[
+\boxed{\frac{H_{qq}\,q_m^2}{H}=B_{mm}+B_m^2-\tfrac14
+      =\sum_j P_j\left(r_{j,mm}+r_{j,m}^2-\tfrac14\right).}
+\]
+The two answer terms vanish. Their relative logits are $m/2$ and $-m/2$.
+
+\sub{Measure through the normalizations}
+Take a pulse $u$ along the final column. If $m_u$ stays away from zero, measure
+\[
+r_{j,m}=\frac{r_{j,u}}{m_u},\qquad
+r_{j,mm}=\frac{r_{j,uu}-r_{j,m}m_{uu}}{m_u^2}.
+\]
+Only the weighted sum in the box has to be negative. Here we can check a stronger condition on every outside token.
+
+\boxtext{mist}{On \textbf{8,448 recorded inputs} to the last write and all final strengths from zero through one, our bound for
+$\lvert r_{j,mm}\rvert+r_{j,m}^2$ over the 49,150 outside rows is strictly below \textbf{0.207901}, hence below $1/4$. Each scalar read is nonzero. The margin derivative per unit pulse exceeds 4.52589.}
+
+Therefore $H$ is strictly concave in $q$. Every interior point lies above the endpoint chord. Any mixture of strengths also lies on or above it, because its coordinates average with weights proportional to answer mass. The endpoints supply the greatest possible mass at each attainable conditional share.
+
+We also have $|r_{j,m}|<1/2$ outside the answers. Thus $B_m$, an average of slopes including both answer slopes, lies strictly between $-1/2$ and $1/2$. This makes $P_A$ increase and $P_B$ decrease as $m$ rises.
+
+\sub{When would this fail?}
+With three relative logits $(m/2,-m/2,m)$ the remaining term is positive. The chord then loses. A low-rank update by itself imposes no sign on this curvature.
+
+\source{The 34 fitting histories and four histories on the transfer sets use the same factors. The numerical proof starts at bounds derived from rounded states. See code/chord.py and proofs/Endpoint.lean.}
+
+\sect{prices}{Two prices choose the predictions}{08 \enspace / \enspace Find the best mixture for one question}
+Repeat the four views on page 3 with B printed first. We have eight views and one unknown answer. Give each presentation its own mixture. Can we improve both losses under either possible answer? We can solve this with two numbers shared by the eight views.
+
+\sub{Give each segment a common coordinate}
+Within each view put the answer for the positive orientation first. Call the two probabilities $P,Q$ and set $x=\log(P/Q)$. The two probabilities move in opposite directions. On the line through the endpoints, $Q+hP=b$ for positive $b,h$. It follows that
+\[
+P=\frac{b e^x}{1+h e^x},\qquad Q=\frac{b}{1+h e^x}.
+\]
+Each view supplies an interval of possible $x$. Its conditional and full common loss terms are
+\[
+\phi(x)=\log(2\cosh(x/2)),\qquad
+F(x)=\log(e^{-x/2}+h e^{x/2})-\log b .
+\]
+Let $C,B$ be their mean changes relative to a fixed prediction. Use its actual losses even if it lies off this line. Let $d$ be the mean change in $x$. By page 3 the worst of the four changes is
+\[
+J=\max(C,B)+|d|/2.
+\]
+Both common terms have slopes strictly between $-1/2$ and $1/2$. Move any free coordinate toward the reference total. The penalty falls faster than either cost can rise. Thus we want the reference total clipped to the achievable range.
+
+\sub{Choose the prices}
+Assign weight $z\in[0,1]$ to full loss. At fixed total the weighted sum is strictly convex. Choose a price $r$ so that the following solutions, clipped to their intervals, add to that total.
+\[
+(1-z)\sigma(x_i)+z\sigma(x_i+\log h_i)=r+1/2.
+\]
+Increasing $z$ lowers or preserves $B-C$ at this optimum. Add the two minimizing inequalities at the old and new weights to see why. If $C\ge B$ at $z=0$, use zero. If $B\ge C$ at $z=1$, use one. Otherwise bisect until they agree. The weighted cost now equals the maximum, proving optimality.
+
+\boxtext{mist}{\textbf{Check the answer.} For $|r|\le1/2$, $J\ge (1-z)C+zB-rd$. Take the tangent to the right side at the proposal and minimize it on the box. This needs one endpoint choice per view. Evaluating the proposal gives the upper bound.}
+
+\source{See instrument/mixture.py for the solver and panel/mixture\_verification.py for the interval checks. The prices are per group. Each view still has its own mixing weight.}
+
+\sect{choice}{Which early writes should we keep?}{09 \enspace / \enspace Four questions about the same 64 pairs}
+Start with two plans fitted against the clean predictions. One uses the last write alone. The other also writes on passes one and three. Both mix the two final predictions on each of eight views.
+
+\fig{chord_counts}
+\smallnote{Each square is a pair of numbers. Teal means yes. The gold dot marks 41 and 48. A direct win requires a decrease in both mean losses for either answer key.}
+
+\sub{Read from left to right}
+\textbf{37} pairs give the loop a direct win with the two plans as fitted. On \textbf{43}, we can win by fitting the loop to beat the stored last-only plan. On \textbf{45}, the loop has the lower optimal worst loss change against clean. On \textbf{53}, even refitting the last-only mixture cannot match the stored loop on all four criteria.
+
+\boxtext{haze}{\textbf{Use the second test to decide.} Switch all eight views to the refitted loop only when the checked upper bound is negative. Keep the last-only prediction on the other 21 pairs. With different comparison words this same rule switched \textbf{0 of 16} pairs.}
+
+\sub{A simple control beats the switch}
+Average the eight aligned clean margins. Restore each view's sign and keep its original answer mass. Both orientations keep their linear terms on average. Both losses change by $\phi(\bar x)-\Avg_i\phi(x_i)\le0$. Here every mean points to the correct number.
+
+\begin{center}\sffamily\small
+\begin{tabularx}{\linewidth}{Yrrrrr}
+\toprule
+& \textbf{Clean} & \textbf{Last only} & \textbf{Loop} & \textbf{Switch} & \textbf{Clean average}\\
+\midrule
+Correct out of 512 & 297 & 434 & 444 & 453 & \col{512}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+These are forced choices between A and B. If the output rule permits the clean average, use it here. It also wins on mean loss. The switch has to evaluate both paths to decide.
+
+\source{The 512 views come from 64 questions. Results use the whole group. The independent check in panel/mixture\_verification.py verifies the signs and the four counts. The retrospective comparison establishes no generalization to new tasks.}
+\sect{notes}{Where to check the claims}{10 \enspace / \enspace Sources and reproducibility}
+This note accompanies \href{https://localsymmetry.github.io/hidden-information-book/ch18.html}{Hidden Information, chapter 18}. We used the public Vor method in Gnomon. Nine AI reviewers proposed formulations, searched for counterexamples and checked algebra and numerical records. The files below let you check the central claims independently.
+
+\sub{Related work}
+\col{Measuring an effect.} \href{https://arxiv.org/abs/2607.15495}{Gurnee et al.} introduce the J-space construction. See also \href{https://arxiv.org/abs/1703.01365}{Sundararajan, Taly and Yan} on integrated gradients, \href{https://arxiv.org/abs/1805.12233}{Dhamdhere et al.} on paths through hidden units and \href{https://arxiv.org/abs/2603.13792}{Cui et al.} on low-rank adapters. Here we ask which signed effects are needed for a specified output claim.
+
+\col{Loops and low rank.} \href{https://arxiv.org/abs/2610.10623}{Wang et al.} study cross-loop interactions of shared parameters. See \href{https://arxiv.org/abs/2106.09685}{Hu et al.} for LoRA. \href{https://doi.org/10.5281/zenodo.24660822}{Gahlot} examines looped adapters with strong baselines. \href{https://arxiv.org/abs/2604.02051}{Jaber and Jaber} and \href{https://arxiv.org/abs/2611.27823}{Luo et al.} give related examples of modulation and recurrence. Reusing a low-rank update is already an established question.
+
+\col{Memory and decision geometry.} See \href{https://arxiv.org/abs/2302.04515}{Pernet et al.} on matrix structure, \href{https://arxiv.org/abs/2311.08998}{Aspeel et al.} on information across a cut, \href{https://arxiv.org/abs/0906.5462}{Rauh, Kahle and Ay} on exponential families and \href{https://web.stanford.edu/~boyd/cvxbook/}{Boyd and Vandenberghe} on convex duality. These connections establish overlap. Priority remains open.
+
+\sub{What the public record contains}
+\begin{center}\sffamily\small
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\textbf{Start here} & \textbf{What you can check}\\
+\midrule
+\href{https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html}{Interactive notebook} & Inspect the measured tokens, resets, curves and decisions.\\
+\href{https://github.com/LocalSymmetry/gnomon-public/tree/main/results/loop-composition}{Public research record} & Follow the protocol and find input digests and commands.\\
+instrument/ & Run the signed probe and replay 160 decisions.\\
+code/ and panel/ & Check the finite losses, memory ranks and interval bounds.\\
+proofs/ & Check selected algebraic identities with Lean.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The interval proofs start at the recorded scalar coefficients and envelopes. Repeating the original transformer passes would also require the fitted factors, checkpoint and early states. A uniform bound across continuously varying earlier writes remains open.
+
+\source{Checkpoint \href{https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1}{ByteDance/Ouro-1.4B, revision 574fa66}. Both answer tokens include a leading space. All comparisons in this note are retrospective.}
+\end{document}

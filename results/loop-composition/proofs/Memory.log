@@ -1,0 +1,3 @@
+'Composition.Memory.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Memory.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Memory.resetFourth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Composition.threeReturns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.fourDefects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.mixedSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.everyFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.pairDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.paired' depends on axioms: [propext, Classical.choice, Quot.sound]

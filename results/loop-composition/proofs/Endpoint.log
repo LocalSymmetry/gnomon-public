@@ -1,0 +1,8 @@
+'Composition.Endpoint.oneKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.oneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.equalAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.mixedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.mixedShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Endpoint.twoPrices' depends on axioms: [propext, Classical.choice, Quot.sound]

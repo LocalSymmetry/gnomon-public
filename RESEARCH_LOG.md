@@ -1,0 +1,21 @@
+# Gnomon research log
+
+[Research guide](ELEMENTS_OF_GNOMON.md) · [Prior work](NOVELTY_AND_PRIOR_ART.md) · [Hidden Information](https://localsymmetry.github.io/hidden-information-book/)
+
+## 22 December 2026 · What comes back on the next pass?
+
+Ask a model whether 16 or 25 is larger. Let it read the question four times. Put the same small change to a weight matrix on each pass. On the first pass the token just before the answer points one way. Add the other seventeen tokens and the sign flips.
+
+[Inspect all 72 contributions](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#signed) · [Read the illustrated note](results/loop-composition/paper/Composition.pdf) · [Replay the evidence](results/loop-composition/)
+
+[![Four passes by eighteen token positions. The last position contributes minus 0.01507 on the first pass. The sum is plus 0.04350.](results/loop-composition/Hidden-Information-J-space.png)](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#signed)
+
+**The calculation that changed our conclusion.** Each time we enable another write, we run the model to the end. The right answer to the question stays the same between runs. Taking a fresh worst case at every step lets the answer change. On 32 fitting pairs, that gave a bound of about **+74.4** millionths of a nat per view at half strength on the last pass. Adding the signed changes first gave **−609.9**. Negative means lower loss.
+
+**What the final pass can already do.** On 8,448 stored inputs to the last write, mixing the two endpoint predictions can keep the A/B odds of any interior strength and increase both answer probabilities. In [one example](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#chord) this improves full log loss while leaving the preferred answer wrong.
+
+**What won.** We gave both the last-only and early-write schedules that mixing option. On 43 of 64 pairs a refitted loop improved both mean losses under either answer orientation against the stored last-only plan. Keeping the last-only plan elsewhere gave 453 correct A/B choices in 512 presentations. A simpler control took the unedited scores, aligned the eight versions of each question, then averaged them. It got **512 of 512**. With different comparison words the switch used the loop on **0 of 16** pairs.
+
+The 512 presentations are 64 groups. This retrospective experiment on Ouro-1.4B requires multiple presentations and both candidate paths for the switch. It leaves open whether feedback can help on a new question when the model has to produce the useful information itself.
+
+[Chapter 18](https://localsymmetry.github.io/hidden-information-book/ch18.html#what-should-we-measure-on-each-pass) · [Try the two resets](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#memory) · [See when the switch fires](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#switchTest)

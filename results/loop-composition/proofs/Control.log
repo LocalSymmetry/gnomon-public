@@ -1,0 +1,6 @@
+'Composition.Control.compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Control.readDropsOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Control.marginTermDropsOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Control.redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Control.splitDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.Control.sameCost' depends on axioms: [propext, Classical.choice, Quot.sound]
