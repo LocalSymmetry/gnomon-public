@@ -18,7 +18,7 @@ These are retrospective measurements on [ByteDance/Ouro-1.4B at 574fa66](https:/
 
 Present each comparison unchanged, with the numbers swapped, with the question reversed, and with both changes. Align by $\chi=(1,-1,-1,1)$. Repeat those signs when B prints first. Let $m=z_A-z_B$, $M=P_A+P_B$ and $\phi(m)=\log(2\cosh(m/2))$. The correct sign in view $i$ of group $g$ is $\tau_g\chi_i$, where the unknown orientation $\tau_g$ is fixed for all runs. Let $d_{jg}$ be the change in that group's mean aligned final margin at step $j$.
 
-For conditional loss take $C$ to be the change in mean $\phi$. For full loss take the change in mean $\phi-\log M$. In both cases the remaining term is linear in the key. Add it across steps, then choose each group's worst orientation. The exact worst change in mean loss is
+For conditional loss take $C$ to be the change in mean $\phi$. For full loss take the change in mean $\phi-\log M$. In both cases the remaining term is linear in the key by [Patrini et al., Table 1](https://proceedings.mlr.press/v48/patrini16.pdf#page=3). Add it across steps, then choose each group's worst orientation. The exact worst change in mean loss is
 
 $$
 W=C+\frac{1}{2G}\sum_g \left|\sum_j d_{jg}\right|.
@@ -59,7 +59,7 @@ The average restores each view's sign after averaging the aligned clean margins,
 
 For each aligned answer $k$ take the geometric mean $g_k$ of its conditional probabilities across the clean views of one group. Let $R=1-\sum_k g_k$. A common prediction $s$ protects the old mean conditional log loss on every key exactly when $s_k\ge g_k$ for all $k$. Equivalently $s=g+Ru$ for a probability vector $u$. This follows by comparing $-\log s_k$ with $-\log g_k$. The arithmetic mean bounds the geometric mean, so $R\ge0$.
 
-Let $a$ be the largest component. A proposed challenger $b$ can strictly win exactly when $g_a-g_b<R$. Give all of $R$ to $b$ to see both directions. Normalizing $g$ gives the [logarithmic pool](https://doi.org/10.1287/opre.2022.2414), which maximizes the minimum log-score gain. For two letters its log odds are the aligned mean margin.
+Let $a$ index the unique largest component. A proposed challenger $b$ can strictly win exactly when $g_a-g_b<R$. This is an [interval dominance](https://arxiv.org/pdf/1807.01846v3#page=5) comparison. Giving all of $R$ to $b$ simultaneously maximizes its share and minimizes all the others. At equality it can only tie. Normalizing $g$ gives the [logarithmic pool](https://doi.org/10.1287/opre.2022.2414), which maximizes the minimum log-score gain. For two letters its log odds are the aligned mean margin.
 
 On all 64 main pairs the larger geometric mean exceeded one half. The smallest $\log(2g_a)$ was above 0.026988. No other **common** winner could meet this per-pair guarantee against clean. Seven fitting pairs allowed a different winner. One of the seven needed it. The feasibility test uses no arithmetic answer labels. The earlier switch compared different predictions on each view to a fitted last-only reference.
 
@@ -113,4 +113,8 @@ python3 -B instrument/example.py
 
 ## Prior work and scope
 
-[Hu et al.](https://arxiv.org/abs/2106.09685) introduced LoRA. [Gurnee et al.](https://arxiv.org/abs/2607.15495) give the J-space construction. [Sundararajan, Taly and Yan](https://arxiv.org/abs/1703.01365) study integrated gradients. [Wang et al.](https://arxiv.org/abs/2610.10623) examine interactions across loops, and [Gahlot](https://doi.org/10.5281/zenodo.24660822) compares looped adapters with strong controls. The illustrated note gives additional connections. Our question is which signed responses and which restrictions on the answer key suffice to check a particular composition. Priority remains open.
+[Hu et al.](https://arxiv.org/abs/2106.09685) introduced LoRA. [Gurnee et al.](https://arxiv.org/pdf/2607.15495v1#page=7) build a lens from averaged Jacobians and define J-space using sparse combinations of lens vectors. Our probe measures directional derivatives on a particular run. [Sundararajan, Taly and Yan](https://arxiv.org/abs/1703.01365) study integrated gradients. [Wang et al.](https://arxiv.org/abs/2610.10623) examine interactions across loops, and [Gahlot](https://doi.org/10.5281/zenodo.24660822) compares looped adapters with strong controls.
+
+[Loog, equations (9) and (10)](https://arxiv.org/pdf/1503.00269v2#page=10), compares two fits under the same unknown labels. We keep one sign per group through a sequence of runs. For the last write, put $x=P_A/P_B$ and $U(x)=1/P_B$. Then $H(q)=(1-q)U(q/(1-q))$ is a [perspective](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=103). The relative logit inequality tests its curvature on the incoming states.
+
+[Chun and Shachter, Example 2](https://arxiv.org/pdf/1202.3710v1#page=5), give the logarithmic pool and its equal gain for every answer. We ask how much probability remains available to change the winner after protecting both mean losses. The [attribution notes for Chapter 18](https://github.com/LocalSymmetry/hidden-information-book/tree/main/labs/chapter18) trace these steps to earlier work. We leave priority for the specific formulations open.

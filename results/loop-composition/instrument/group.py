@@ -65,7 +65,7 @@ def change(start,end):
     return Channels(_common(y)-_common(x),_group(y[:,:,0]-x[:,:,0]))
 
 def slope(at,velocity):
-    """Derivative of the fixed-key channels. Feed it live J-space slopes."""
+    """Derivative of the fixed-key channels. Use the signed slopes from the live run."""
     x,v=_require(at),_require(velocity)
     if x.shape!=v.shape:raise ValueError('Match groups and their slopes.')
     m=x[:,:,0]

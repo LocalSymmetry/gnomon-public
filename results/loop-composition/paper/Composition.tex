@@ -135,7 +135,7 @@ Enable 4 & 1 & 0 & 1 & $1/2$ & \gen{$-0.00534420$}\\
 \end{center}
 \smallnote{Each row is a complete four-pass run. The right column measures the last margin, even when the last write is off. All entries use the same shared factors.}
 
-Write $d_{jg}$ for the change at step $j$ in group $g$. Let $C$ be the change in the mean label-independent term, either $\phi(m)=\log(2\cosh(m/2))$ or $\phi(m)-\log M$. For orientation $\tau_g\in\{-1,1\}$, subtract $\tau_g\chi_i m_i/2$ from that common term on view $i$. Averaging over $G$ equally sized groups gives a contribution of $-\tau_g d_{jg}/(2G)$ for this step. Thus
+Write $d_{jg}$ for the change in aligned mean at step $j$ in group $g$. In the \href{https://proceedings.mlr.press/v48/patrini16.pdf\#page=3}{logistic loss split of Patrini et al.}, let $C$ be the change in the mean term independent of the key, either $\phi(m)=\log(2\cosh(m/2))$ or $\phi(m)-\log M$. For orientation $\tau_g\in\{-1,1\}$, subtract $\tau_g\chi_i m_i/2$ from that common term on view $i$. With $G$ equal groups and independent keys the contribution is $-\tau_g d_{jg}/(2G)$ for this step. Thus
 \[
 \underbrace{C+\frac1{2G}\sum_g\left|\sum_jd_{jg}\right|}_{\text{one key per group}}
 \quad\le\quad
@@ -172,7 +172,7 @@ For a monitor given only the question and both reset pairs to five places, the s
 
 \source{The second flip was on 70 and 73. The maximum final-margin discrepancy on 49 full-sequence replays was below $4.54\times10^{-6}$.}
 
-\sect{matrix}{The table a J-space probe should return}{04 \enspace / \enspace Inject at the column, read at the row}
+\sect{matrix}{Which earlier writes can a later pass read?}{04 \enspace / \enspace Inject at the column, read at the row}
 Use two directions $U$ on the last normalized state. The first changes $m$ at unit rate. The second holds $m$ fixed and lowers $D$. Let the injected coefficients be $p_s$, with $h_s^+=h_s^-+Up_s$, and let $y_t=(m_t,D_t)$ be the readings after the local write. Keep later coefficients externally fixed. Measure the signed blocks
 \[
  S_{ts}=\frac{\partial y_t}{\partial p_s},\qquad
@@ -246,10 +246,10 @@ t=\frac{q-q_0}{q_1-q_0},\qquad
 
 \boxtext{sand}{Both methods still favor A. The correct answer is B. We improved the full loss without changing the conditional probability of either letter.}
 
-\source{Mix the complete probability vectors before scoring. Averaging logits or selecting one head at random gives a different calculation. This view is the eighth presentation of pair 59, with the second option printed first.}
+\source{The coordinates $(q,H)$ are a \href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf\#page=53}{linear-fractional map} of $(P_A,P_B)$. Mix the complete vectors before scoring. This view is the eighth presentation of pair 59, with the second option printed first.}
 
-\sect{chordproof}{What makes the curve bend?}{07 \enspace / \enspace The missing J-space measurement}
-When the margin moves monotonically, use it as the coordinate along the last write. Express every vocabulary logit relative to the midpoint of the two answers. Put
+\sect{chordproof}{What makes the curve bend?}{07 \enspace / \enspace The effect of the other tokens}
+When the margin derivative never vanishes, use the margin as a coordinate along the last write. Express every vocabulary logit relative to the midpoint of the two answers. Put
 \[
 r_j=z_j-(z_A+z_B)/2,\quad B=\log\sum_j e^{r_j},\quad q=\sigma(m).
 \]
@@ -278,7 +278,7 @@ We also have $|r_{j,m}|<1/2$ outside the answers. Thus $B_m$, an average of slop
 \sub{When would this fail?}
 With three relative logits $(m/2,-m/2,m)$ the remaining term is positive. The chord then loses. A low-rank update by itself imposes no sign on this curvature.
 
-\source{The 34 fitting histories and four histories on the transfer sets use the same factors. The numerical proof starts at bounds derived from rounded states. See code/chord.py and proofs/Endpoint.lean.}
+\source{The 34 fitting histories and four histories on the transfer sets use the same factors. The numerical check starts at bounds from rounded states. See code/chord.py, proofs/Endpoint.lean and the \href{https://localsymmetry.github.io/hidden-information-book/ch18.html\#theorem-18-6}{perspective proof in Chapter 18}.}
 
 \sect{prices}{Two prices choose the predictions}{08 \enspace / \enspace Find the best mixture for one question}
 Repeat the four views on page 3 with B printed first. We have eight views and one unknown answer. Give each presentation its own mixture. Can we improve both losses under either possible answer? We can solve this with two numbers shared by the eight views.
@@ -361,14 +361,14 @@ Let $p_i(k)>0$ be the aligned probability of answer $k$ on view $i$. Define
 \[
  g_k=\exp(\Avg_i\log p_i(k)),\qquad R=1-\sum_k g_k .
 \]
-Arithmetic means dominate geometric means, so $R\ge0$. The possible common predictions are precisely $g+R u$ for any probability vector $u$. If $a$ is the unique largest component of $g$, give all remaining mass to a challenger $b$. This gives a sharp test.
+Arithmetic means dominate geometric means, so $R\ge0$. The possible common predictions are precisely $g+R u$ for any probability vector $u$. If $a$ is the unique largest component of $g$, give all remaining mass to a challenger $b$. This attains every rival's minimum at once, making the \href{https://arxiv.org/pdf/1807.01846v3\#page=5}{interval dominance} test exact.
 \[
 \boxed{\quad b\text{ can win outright}\quad\Longleftrightarrow\quad g_a-g_b<R .\quad}
 \]
 
 \boxtext{mist}{\col{When there are two letters,} the test becomes $g_a<1/2$. On the 64 main pairs the smallest $\log(2g_a)$ exceeded 0.026988. None could switch. On seven of the 32 fitting pairs the choice could change. One needed a correction.}
 
-Normalizing $g$ gives the \href{https://doi.org/10.1287/opre.2022.2414}{logarithmic pool}. Its mean loss changes by $\log\sum_k g_k$ for every key. To do strictly better for every key would require total mass above one.
+Normalizing $g$ gives the logarithmic pool. \href{https://arxiv.org/pdf/1202.3710v1\#page=5}{Chun and Shachter} give its change in mean loss, $\log\sum_k g_k$ for every key. \href{https://doi.org/10.1287/opre.2022.2414}{Neyman and Roughgarden} prove its optimal worst-case guarantee.
 
 \source{Check code/common\_choice.py. This compares a common prediction with clean views within each pair. Page 10 allowed different predictions for different views and used the fitted last-only plan as the reference.}
 
@@ -419,14 +419,14 @@ Fitting pairs allowing a different winner &7&0&0&0\\
 \source{These are hypothetical reductions applied to recorded outputs. Only 25 versus 36 survives at 95\%. The integer bounds in code/mass\_room.py cover every setting in \href{https://localsymmetry.github.io/hidden-information-book/ch18.html\#fig-mass_room}{Figure 18.5}.}
 
 \sect{notes}{Where to check the claims}{12 \enspace / \enspace Sources and reproducibility}
-This note accompanies \href{https://localsymmetry.github.io/hidden-information-book/ch18.html}{Hidden Information, chapter 18}. We used the public Vor method in Gnomon. Nine AI reviewers proposed formulations, searched for counterexamples and checked algebra and numerical records. The files below let you check the central claims independently.
+This note accompanies \href{https://localsymmetry.github.io/hidden-information-book/ch18.html}{Hidden Information, chapter 18}. We used the public Vor method in Gnomon. Nine AI reviewers proposed formulations, searched for counterexamples and checked algebra and numerical records. See the \href{https://github.com/LocalSymmetry/hidden-information-book/tree/main/labs/chapter18}{source notes and seven checks}.
 
 \sub{Related work}
-\col{Measuring an effect.} \href{https://arxiv.org/abs/2607.15495}{Gurnee et al.} introduce the J-space construction. See also \href{https://arxiv.org/abs/1703.01365}{Sundararajan, Taly and Yan} on integrated gradients, \href{https://arxiv.org/abs/1805.12233}{Dhamdhere et al.} on paths through hidden units and \href{https://arxiv.org/abs/2603.13792}{Cui et al.} on low-rank adapters. Here we ask which signed effects are needed for a specified output claim.
+\col{Measuring an effect.} \href{https://arxiv.org/pdf/2607.15495v1\#page=7}{Gurnee et al.} use averaged Jacobians to build their lens and define J-space. Here we measure directional derivatives on a single run. See also \href{https://arxiv.org/abs/1703.01365}{Sundararajan, Taly and Yan} on integrated gradients, \href{https://arxiv.org/abs/1805.12233}{Dhamdhere et al.} on paths through hidden units and \href{https://arxiv.org/abs/2603.13792}{Cui et al.} on low-rank adapters.
 
 \col{Loops and low rank.} \href{https://arxiv.org/abs/2610.10623}{Wang et al.} study cross-loop interactions of shared parameters. See \href{https://arxiv.org/abs/2106.09685}{Hu et al.} for LoRA. \href{https://doi.org/10.5281/zenodo.24660822}{Gahlot} examines looped adapters with strong baselines. \href{https://arxiv.org/abs/2604.02051}{Jaber and Jaber} and \href{https://arxiv.org/abs/2611.27823}{Luo et al.} give related examples of modulation and recurrence. Reusing a low-rank update is already an established question.
 
-\col{Memory and decision geometry.} See \href{https://arxiv.org/abs/2302.04515}{Pernet et al.} on matrix structure, \href{https://arxiv.org/abs/2311.08998}{Aspeel et al.} on information across a cut, \href{https://arxiv.org/abs/0906.5462}{Rauh, Kahle and Ay} on exponential families and \href{https://web.stanford.edu/~boyd/cvxbook/}{Boyd and Vandenberghe} on convex duality. These connections establish overlap. Priority remains open.
+\col{Memory and decision geometry.} See \href{https://arxiv.org/abs/2302.04515}{Pernet et al.} on matrix structure, \href{https://arxiv.org/abs/2311.08998}{Aspeel et al.} on information across a cut, \href{https://arxiv.org/abs/0906.5462}{Rauh, Kahle and Ay} on exponential families and \href{https://web.stanford.edu/~boyd/cvxbook/}{Boyd and Vandenberghe} on convex duality. We leave priority for the specific formulations open.
 
 \sub{What the public record contains}
 \begin{center}\sffamily\small
