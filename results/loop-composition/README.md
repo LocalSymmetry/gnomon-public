@@ -1,6 +1,6 @@
 # What comes back on the next pass?
 
-[Read the twelve-page note](paper/Composition.pdf) · [Run the interactive notebook](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html) · [Chapter 18](https://localsymmetry.github.io/hidden-information-book/ch18.html#what-should-we-measure-on-each-pass) · [Research log](../../RESEARCH_LOG.md)
+[Read the illustrated note](paper/Composition.pdf) · [Run the interactive notebook](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html) · [Chapter 18](https://localsymmetry.github.io/hidden-information-book/ch18.html#what-should-we-measure-on-each-pass) · [Research log](../../RESEARCH_LOG.md)
 
 On the first pass, which token should we watch? If we keep only the colon before the answer, we even get the direction of the effect wrong.
 
@@ -63,9 +63,32 @@ Let $a$ be the largest component. A proposed challenger $b$ can strictly win exa
 
 On all 64 main pairs the larger geometric mean exceeded one half. The smallest $\log(2g_a)$ was above 0.026988. No other **common** winner could meet this per-pair guarantee against clean. Seven fitting pairs allowed a different winner. One of the seven needed it. The feasibility test uses no arithmetic answer labels. The earlier switch compared different predictions on each view to a fitted last-only reference.
 
+## What if the edit also lowers answer mass?
+
+On each view let $M_i$ and $M'_i$ denote total probability assigned to the answer set before and after the edit. Require both the original mean conditional and full log losses to be protected for every aligned key. Use a common conditional prediction $s$ after the edit and let
+
+$$
+Z=\sum_k g_k,\qquad
+\rho=\min\left(1,\exp\left(\operatorname{mean}_i\log\frac{M'_i}{M_i}\right)\right).
+$$
+
+For answer $k$ the conditional change is $\log(g_k/s_k)$. Subtract the mean log mass ratio for the full change. The larger change is $\log(g_k/(\rho s_k))$. Thus a candidate passes exactly when $\rho s_k\ge g_k$ for all $k$. Some common prediction works exactly when $Z\le\rho$. A challenger $b$ can beat the original leader $a$ exactly when $g_a-g_b<\rho-Z$. Both tests are sharp by assigning any remaining probability to $b$.
+
+For a proposed common $s$ the worst change over losses and keys is $\log(Z/\rho)+D_\infty(g/Z\Vert s)$, where $D_\infty(p\Vert s)=\max_k\log(p_k/s_k)$. The best possible value is $\log(Z/\rho)$, attained at $s=g/Z$. This separates the cost of losing answer mass from the cost of changing the pooled prediction.
+
+**A stress test using the recorded scores.** Suppose each view retains the same fraction of its clean A/B mass. These are hypothetical probability changes, with no new inference.
+
+| Fraction retained | 100% | 99% | 95% | 90% |
+|---|---:|---:|---:|---:|
+| Main pairs with any feasible common choice, out of 64 | 64 | 38 | 1 | 0 |
+| Fitting pairs with any feasible common choice, out of 32 | 32 | 13 | 0 | 0 |
+| Fitting pairs admitting a new winner | 7 | 0 | 0 | 0 |
+
+At 95% retention only 25 versus 36 remains possible among the main pairs. Its threshold is about 94.5314%. In the binary case, $\log Z=\phi(\bar m)-\operatorname{mean}_i\phi(m_i)$ using the aligned margins. The [integer check](code/mass_room.py) uses this identity at all 101 retention settings on all 160 pairs. [Try the 64 main pairs in Figure 18.5](https://localsymmetry.github.io/hidden-information-book/ch18.html#fig-mass_room).
+
 ## Reproduce the central checks
 
-From this directory, use Python 3.10 or newer with assertions enabled. The first four numerical checks and the exporter use the standard library. The memory check uses NumPy. The optional controller replay and probe example use CPU PyTorch. No step downloads a model.
+From this directory, use Python 3.10 or newer with assertions enabled. The first five numerical checks and the exporter use the standard library. The memory check uses NumPy. The optional controller replay and probe example use CPU PyTorch. No step downloads a model.
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -73,6 +96,7 @@ python3 -B panel/compose_verification.py .
 python3 -B panel/mixture_verification.py .
 python3 -B code/chord.py
 python3 -B code/common_choice.py
+python3 -B code/mass_room.py
 python3 -B code/book_export.py --output ouro.json
 python3 -B panel/memory_quotient.py data/memory.json.gz
 python3 -B instrument/replay.py

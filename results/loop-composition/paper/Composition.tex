@@ -46,7 +46,7 @@
 \fancyhead[R]{\sffamily\fontsize{8.6}{10}\selectfont\color{dim} RESEARCH NOTE \ \ \textbar\ \ DECEMBER 2026}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
 \fancyfoot[L]{\sffamily\fontsize{9}{10}\selectfont\color{dim}What comes back on the next pass?\hspace{9pt}\textcolor{line}{\textbar}\hspace{9pt}Working paper}
-\fancyfoot[R]{\sffamily\small\textcolor{teal}{\bfseries\thepage}\hspace{5pt}\textcolor{dim}{/ 12}}
+\fancyfoot[R]{\sffamily\small\textcolor{teal}{\bfseries\thepage}\hspace{5pt}\textcolor{dim}{/ 13}}
 \newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{plots/#1.pdf}\par}
 \newcommand{\sect}[3]{\clearpage\pdfbookmark[1]{#2}{#1}\tagline{#3}\titleline{#2}}
 \newcommand{\sm}[1]{{\color{dim}\sffamily\fontsize{9}{11}\selectfont #1}}
@@ -372,7 +372,53 @@ Normalizing $g$ gives the \href{https://doi.org/10.1287/opre.2022.2414}{logarith
 
 \source{Check code/common\_choice.py. This compares a common prediction with clean views within each pair. Page 10 allowed different predictions for different views and used the fitted last-only plan as the reference.}
 
-\sect{notes}{Where to check the claims}{11 \enspace / \enspace Sources and reproducibility}
+\sect{retention}{How much answer mass can we lose?}{11 \enspace / \enspace Conditional and full loss together}
+
+Suppose an edit takes A and B from 80\% of the vocabulary probability to 76\%. They retain $76/80=95\%$ of their original mass. Can we still find a split between A and B that protects both losses for either answer?
+
+\sub{The comparison of 25 and 36}
+Line up eight presentations by which number would be larger. Their two geometric means are $0.40957$ and $0.53575$, rounded. They add to $0.94531$ before rounding. Dividing by $0.95$ leaves the common prediction just enough room. Dividing by $0.94$ asks for more than one unit of probability.
+
+\begin{center}
+\begin{tikzpicture}[x=8.95cm,y=1cm]
+\foreach \y/\ratio/\label/\status in {1.2/.95/95/99.51,0/.94/94/100.57}{
+  \node[anchor=east,font=\sffamily\small] at (-.025,\y+.275){Keep \label\%};
+  \fill[teal](0,\y) rectangle ({.40956612/\ratio},\y+.55);
+  \fill[grape]({.40956612/\ratio},\y) rectangle ({.94531421/\ratio},\y+.55);
+  \node[text=white,font=\sffamily\bfseries\small] at (.214,\y+.275){25};
+  \node[text=white,font=\sffamily\bfseries\small] at (.708,\y+.275){36};
+  \node[anchor=west,font=\sffamily\small] at (1.035,\y+.275){\status\% needed};
+}
+\draw[ink,line width=.85pt](1,-.16)--(1,1.94) node[above,font=\sffamily\small]{100\%};
+\end{tikzpicture}
+\end{center}
+
+\sub{One adjustment to the previous test}
+Let $M_i$ and $M'_i$ be the old and new answer masses. Put
+\[
+ \rho=\min\{1,\exp(\Avg_i\log(M'_i/M_i))\},\qquad Z=\sum_k g_k .
+\]
+For key $k$ the conditional loss changes by $\log(g_k/s_k)$. The full change subtracts the mean log mass ratio. The larger change is $\log(g_k/(\rho s_k))$. Therefore we need $\rho s_k\ge g_k$ for all $k$. Summing gives the first test. Spending all the rest on $b$ gives the second.
+
+\boxtext{mist}{\col{A feasible prediction exists} exactly when $\rho\ge Z$.\\[3pt]
+\gen{A strict win for $b$ over $a$} is possible exactly when $g_a-g_b<\rho-Z$.}
+
+\sub{Try reducing the mass in every view}
+\begin{center}\sffamily\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Fraction retained & 100\% & 99\% & 95\% & 90\%\\
+\midrule
+Main pairs with a feasible prediction, out of 64 &64&38&1&0\\
+Fitting pairs with a feasible prediction, out of 32 &32&13&0&0\\
+Fitting pairs allowing a different winner &7&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\source{These are hypothetical reductions applied to recorded outputs. Only 25 versus 36 survives at 95\%. The integer bounds in code/mass\_room.py cover every setting in \href{https://localsymmetry.github.io/hidden-information-book/ch18.html\#fig-mass_room}{Figure 18.5}.}
+
+\sect{notes}{Where to check the claims}{12 \enspace / \enspace Sources and reproducibility}
 This note accompanies \href{https://localsymmetry.github.io/hidden-information-book/ch18.html}{Hidden Information, chapter 18}. We used the public Vor method in Gnomon. Nine AI reviewers proposed formulations, searched for counterexamples and checked algebra and numerical records. The files below let you check the central claims independently.
 
 \sub{Related work}
