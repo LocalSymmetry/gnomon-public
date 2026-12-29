@@ -1,6 +1,6 @@
 # Gnomon research log
 
-[Research guide](ELEMENTS_OF_GNOMON.md) · [Prior work](NOVELTY_AND_PRIOR_ART.md) · [Hidden Information](https://localsymmetry.github.io/hidden-information-book/)
+[Researcher guide](docs/researcher-guide.md) · [The Elements of Gnomon](ELEMENTS_OF_GNOMON.md) · [Prior work](NOVELTY_AND_PRIOR_ART.md) · [Hidden Information](https://localsymmetry.github.io/hidden-information-book/)
 
 ## 22 December 2026 · What comes back on the next pass?
 
@@ -23,5 +23,7 @@ Ask a model whether 16 or 25 is larger. Let it read the question four times. Put
 **Which parts were already known?** [Patrini et al.](https://proceedings.mlr.press/v48/patrini16.pdf#page=3) give the logistic loss split. The curve uses a [perspective transformation](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=103). [Chun and Shachter](https://arxiv.org/pdf/1202.3710v1#page=5) give the equal gain from logarithmic pooling, and [Denœux](https://arxiv.org/pdf/1807.01846v3#page=5) describes interval dominance. We worked out how to apply these results when one answer key stays fixed, other tokens affect the last write, and an edit can change answer mass. The [Chapter 18 source notes](https://github.com/LocalSymmetry/hidden-information-book/tree/main/labs/chapter18) give the reductions and dated records for all seven statements.
 
 The 512 presentations are 64 groups. This retrospective experiment on Ouro-1.4B requires multiple presentations and both candidate paths for the switch. It leaves open whether feedback can help on a new question when the model has to produce the useful information itself.
+
+**Follow the experiment in the [Research companion to *Hidden Information*](https://localsymmetry.github.io/hidden-information-book/companion.html).** [Study 13](https://localsymmetry.github.io/hidden-information-book/study13.html) follows the 72 writes through two resets. [Study 14](https://localsymmetry.github.io/hidden-information-book/study14.html#the-control-that-won) compares the edit with an unedited average. You can [check which answers changed](docs/consumer-compute-guide.md#replay-the-decisions) on a laptop.
 
 [Chapter 18](https://localsymmetry.github.io/hidden-information-book/ch18.html#what-should-we-measure-on-each-pass) · [Try the two resets](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#memory) · [See when the switch fires](https://localsymmetry.github.io/hidden-information-book/labs/loop-returns.html#switchTest)

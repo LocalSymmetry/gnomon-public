@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What can 19 more correct answers hide?</title>
+<noscript><style>.spread,nav,#reset{display:none!important}</style></noscript>
+<style>
+:root{--t:#166050;--r:#9d3b21;--i:#001A20;--p:#fcfaf2;--line:#c7cec1;--dim:#435853;--mono:'Courier New',monospace;--book:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--i);font:17px/1.48 'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,header,footer{width:min(1112px,92%);margin:auto}
+header,nav,.row,.bar,footer,.pick{display:flex;align-items:center;gap:12px}
+header,footer,.bar{justify-content:space-between}
+header{border-bottom:1px solid var(--i);padding:10px 0}
+.brand{font: bold 29px var(--book);letter-spacing:-1px}
+.tag,.step,.folio,footer{font:600 13px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.tag,.gain,em{color:var(--t)}
+.loss{color:var(--r)}
+.tag{margin-left:3px}
+button,select,textarea{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:3px}
+button,select{padding:0 14px;cursor:pointer;min-height:44px;font-size:15px;font-weight:600}
+button:disabled{color:#606762;cursor:default}
+button:enabled:hover,select:hover,.pin:hover{background:#e0eade;border-color:var(--t)}
+:focus-visible,input:focus-visible+.pin{outline:3px solid var(--r);outline-offset:3px}
+h1:focus{outline:none}
+nav{margin-left:auto;gap:3px}
+nav button,#reset{border:0;font-size:14px}
+nav button[aria-current]{color:var(--t);text-decoration:underline 2px;text-underline-offset:7px}
+.step{margin-right:7px;letter-spacing:0;font-weight:400}
+#reset{border-left:1px solid var(--line);border-radius:0;padding-right:5px}
+#reset span{font-size:21px;vertical-align:-1px}
+.intro{position:relative;padding:32px 174px 25px 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.value,.large{font:400 34px/1.1 var(--book);letter-spacing:-.025em}
+h1{font-size:clamp(36px,4.25vw,57px);margin-bottom:14px}
+.intro p{max-width:810px}
+.intro p+p{margin-top:4px}
+#moth{width:168px;position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(9deg);color:var(--t)}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:7%;position:relative;border-top:3px double var(--i);padding:26px 0 30px}
+.spread:before{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line);content:''}
+.spread>*{min-width:0}
+.folio{display:block;color:var(--t);margin-bottom:12px}
+.large{color:var(--r);font-style:italic;font-size:45px}
+.value{font-size:27px}
+.mute,.key,footer{font-size:15px;color:var(--dim)}
+#h{display:block;width:100%;height:40px;margin:4px 0 0;cursor:pointer;accent-color:var(--r);background:none;appearance:none}
+#h::-webkit-slider-runnable-track{height:3px;background:var(--i)}
+#h::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border-radius:50%;background:var(--r);margin-top:-10px;border:3px solid var(--p);box-shadow:0 0 0 2px var(--r)}
+#h::-moz-range-track{height:3px;background:var(--i)}
+#h::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:var(--r)}
+#ticks{position:relative;height:11px;margin:-12px 12px 0;pointer-events:none;background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px calc(100% / 59));border-right:1px solid var(--dim)}
+.scale{margin:4px 5px 16px;position:relative;height:18px;font:14px var(--mono);color:var(--dim)}
+.scale span{position:absolute;transform:translateX(-50%)}
+.scale span:first-child{left:1.3%}
+.scale span:last-child{right:-6px;transform:none}
+.try button{min-width:60px;border-color:#73857e;font: bold 17px var(--mono)}
+.try button[aria-pressed=true]{color:var(--r);background:#f7e5da;border-color:var(--r)}
+.try span{margin-right:4px;font-size:15px}
+.sketch{margin:27px 0 12px;padding:15px 0 13px;border-block:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 17px,#1660500b 17px 18px),repeating-linear-gradient(0deg,transparent 0 17px,#1660500b 17px 18px)}
+.tally{display:grid;gap:10px;grid-template-columns:121px 1fr;align-items:center;font-weight:bold;font-size:15px}
+.tally+.tally{margin-top:9px}
+.tally svg{width:100%;height:22px}
+#check{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:14px;margin-top:10px}
+#check b{font:600 15px var(--mono)}
+#gap{font-size:22px;line-height:1.25;font-family:var(--book);margin-bottom:5px}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:16px}
+th,td{padding:8px 0;border-bottom:1px solid var(--line)}
+thead th{font:600 13px/1.3 var(--mono);color:var(--dim);border-bottom:1px solid var(--i)}
+td:last-child,th:last-child{text-align:right}
+.ledger{margin:12px 0 18px}
+.ledger td:nth-child(3){font:16px var(--mono)}
+.ledger td:nth-child(2){font-size:15px}
+.ledger td:last-child{font:bold 23px var(--book)}
+.ledger tr:nth-child(2){background:#1660500a}
+.ledger tr:nth-child(3){background:#9d3b210a}
+.action{background:var(--t);border-color:var(--t);color:white;font-size:16px;min-height:50px;padding:8px 21px;margin-top:18px}
+button.action:hover{background:var(--i)}
+.action span{margin-left:14px;font-size:21px}
+footer{padding:17px 0 24px;border-top:1px solid var(--i);font:13px/1.6 var(--mono);text-transform:none;letter-spacing:0;align-items:flex-start}
+#record .intro{padding:20px 258px 19px 0}
+#record .intro .folio{margin-bottom:8px}
+#margin{position:absolute;right:0;top:50%;transform:translateY(-50%);max-width:218px;font:italic 22px/1.34 var(--book);border-left:2px solid var(--t);padding-left:17px;color:var(--t)}
+#record h1{margin-bottom:10px}
+#browse{display:none}
+#record .intro p{max-width:none}
+#record h1{font-size:clamp(36px,4vw,54px)}
+#record .spread{gap:6%;padding:17px 0}
+#board{display:grid;gap:3px;grid-template-columns:repeat(8,1fr);margin:11px 0}
+.pin{display:block;font:600 14px var(--mono);text-align:center;border:1px solid var(--line);padding:7px 0;cursor:pointer}
+#board input,.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+
+.pin small{display:flex;align-items:center;justify-content:center;height:13px;font-size:13px}
+.pin.gain{background:#e5f0e8;border-color:#b6cabe}
+.pin.loss{background:#f9e0d5;border-color:var(--r)}
+#board input:checked+.pin{outline:2px solid var(--t);outline-offset:-2px;color:white;background:var(--t)}
+#board input:checked+.pin.loss{background:var(--r);outline-color:var(--r)}
+#board input:checked:focus-visible+.pin{position:relative;z-index:1;outline:3px solid var(--i);outline-offset:2px;box-shadow:0 0 0 2px white}
+#board input:checked+.pin b{color:white}
+.pin:hover{outline:1px solid var(--i)}
+.pin,.pin small b{letter-spacing:0}
+.pin small b{display:inline-flex;justify-content:center;width:12%}
+#jump{color:var(--t);border-color:var(--t)}
+.key{font-size:14px}
+.pick{gap:5px}
+.pick>*{border-color:#73857e}
+.pick button{font-size:21px;line-height:1;min-width:44px;padding:0 5px}
+select{font-size:17px;min-width:136px}
+#views{margin:12px 0}
+#views td:not(:last-child){font-family:var(--mono)}
+#views td,#views tbody th{padding:6px 0}
+#views tr.gain{background:#16605010}
+#views tr.loss{background:#9d3b2110}
+#views tr.gain td,#views tr.loss td{font-weight:bold}
+#finding{margin-top:10px}
+#schedule{margin-top:4px}
+#note{border-top:1px solid var(--line);padding:15px 0;display:flex;gap:28px;align-items:center;justify-content:space-between}
+#note .action{margin:0;flex-shrink:0}
+#draft{width:100%}
+#draft h2{font-size:28px}
+#log{border-color:var(--t);color:var(--t)}
+#log:disabled{border-color:var(--line);color:var(--dim)}
+#aid{margin-top:5px}
+textarea{display:block;width:100%;min-height:120px;padding:10px 14px;margin:12px 0;resize:vertical;background:#fffdf6;border-color:#73857e}
+summary{cursor:pointer;padding:10px 0;color:var(--t);font-weight:600}
+@media(max-width:1020px){
+ .intro{padding-right:0}
+ #record .intro{padding-right:200px}
+ #margin{font-size:20px;max-width:182px}
+ .intro p{max-width:82%}
+ #moth{width:14%;top:61%}
+ .spread,#record .spread{gap:4%}
+ .ledger td:nth-child(2){font-size:14px}
+ table{font-size:15px}
+ .pin{font-size:12px}
+ .pin small{font-size:11px}
+ #board{gap:2px}
+ .tag{display:none}
+}
+@media(max-width:850px){
+ main,header,footer{width:min(620px,91%)}
+ header{flex-wrap:wrap;gap:4px;padding:4px 0}
+ .brand{font-size:25px}
+ .tag{display:inline;font-size:11px}
+ nav{order:3;margin:0;justify-content:space-between;width:100%;border-top:1px solid var(--line)}
+ nav button{padding:0 7px;font-size:14px;min-height:40px}
+ #reset{border:0;padding:0 4px}
+ h1,#record h1{font-size:clamp(31px,6.9vw,42px);margin-bottom:12px}
+ h1{max-width:80%}
+ #record h1{max-width:none}
+ #record .intro{padding:16px 0}
+ #margin{position:static;max-width:none;transform:none;font-size:18px;margin-top:10px;padding-left:10px}
+ #browse{display:block}
+ #tray h2,#totals .folio,#controls .folio{display:none}
+ #tray .bar{gap:6px}
+ #tray button{font-size:14px;padding:0 10px}
+ #possible .spread{display:grid;grid-template-columns:1fr;gap:0}
+ #possible .spread>div{display:contents}
+ #totals{order:1;margin-top:19px}
+ #figure{order:2}
+ #bound{order:3;border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+ #totals .ledger{margin-bottom:0}
+ footer span{display:block}
+ footer span+span{margin-top:5px}
+ #moth{top:12px;transform:rotate(9deg);width:20%;max-width:91px}
+ .intro{padding:18px 0}
+ .intro p{max-width:none}
+ .spread,#record .spread{display:block;padding:17px 0}
+ .spread:before{display:none}
+ .spread>*+*{margin-top:20px;border-top:1px solid var(--i);padding-top:20px}
+ .large{font-size:35px}
+ h2{font-size:28px}
+ .folio{margin-bottom:6px}
+ .sketch{margin:0 0 9px;border-top:0;padding:9px 0}
+ .scale{margin-bottom:8px}
+ .tally{grid-template-columns:108px 1fr;font-size:14px}
+ .tally+.tally{margin-top:4px}
+ #gap{font-size:20px}
+ body{font-size:16px;line-height:1.4}
+ .action{width:100%}
+ #record .spread{display:flex;flex-direction:column;gap:0}
+ #tray{order:2;border-top:1px solid var(--i);margin-top:18px;padding-top:14px}
+ #lens{border:0;margin:0;padding:0}
+ #board{grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:3px}
+ .pin{padding:9px 0;font-size:13px}
+ #note,footer{display:block}
+ #note .action{margin-top:13px}
+ table{font-size:14px}
+ footer{font-size:12px}
+ textarea{min-height:165px}
+}
+@media(max-width:520px){
+ #check b{font-size:13px}
+ .ledger td:nth-child(3){font-size:13px}
+ .ledger td:last-child{font-size:20px}
+ .ledger td:nth-child(2),thead th{font-size:12px}
+ .ledger{margin:6px 0 14px}
+ .intro p{font-size:15px}
+ #tray button{padding:0 7px}
+ .try{gap:8px}
+ .try button{min-width:53px}
+ .step{margin-right:4px;font-size:12px}
+}
+@media(max-width:365px){
+ #moth,.tag{display:none}
+ #draft h2{font-size:23px}
+ #check{display:grid}
+ #log{padding:3px 8px}
+ #tray button{font-size:13px;padding:0 4px}
+ h1{max-width:100%}
+ table{font-size:13px}
+ .ledger td:nth-child(2),thead th{font-size:11px}
+ .ledger td:nth-child(3){font-size:12px}
+ nav button{padding:0 2px}
+}
+</style>
+<header>
+ <div class="row"><span class="brand">Gnomon</span><span class="tag">Field notebook</span></div>
+ <nav aria-label="Notebook pages">
+  <button id="guess" aria-current="step"><span class="step" aria-hidden="true">01</span>Conjecture</button>
+  <button id="main" disabled><span class="step" aria-hidden="true">02</span>Main</button>
+  <button id="fit" disabled><span class="step" aria-hidden="true">03</span>Fit</button>
+ </nav>
+ <button id="reset"><span aria-hidden="true">↺</span> Reset</button>
+</header>
+<main>
+<noscript>Turn on JavaScript to test possible regressions and inspect the recorded A/B answers. A gain of 19 correct views alone leaves the number of regressions open.</noscript>
+<section id="possible">
+ <div id="live" class="sr" role="status"></div>
+ <div class="intro">
+  <h1 tabindex="-1">What can <em>19 more</em> correct answers hide?</h1>
+  <svg id="moth" viewBox="-100 -74 200 148" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+   <g id="wing">
+    <path fill="#e7ecd9" d="M1 4Q54-9 68 9C73 32 60 30 55 43Q48 45 42 54Q31 52 28 59Q16 56 12 62C1 53 0 32 1 4Z"/>
+    <path d="M2 5Q27 8 61 33M1 6Q30 16 47 47M1 7Q19 20 31 54M1 7Q10 22 14 54M6 7L33 17 39 28 28 29 20 39 13 36M4 33Q14 29 21 41Q30 33 37 39Q41 30 49 30Q48 20 66 20M4 43Q14 41 21 50Q29 44 38 46Q40 38 53 37Q55 28 65 25" stroke-width=".9"/>
+    <path fill="#e7ecd9" d="M2 13C-1-32 44-61 93-65Q90-45 94-36Q89-25 91-21Q83-14 84-8Q75-4 74 3Q63 6 62 13Q42 18 2 13Z" stroke-width="1.7"/>
+    <path d="M4 5Q31-48 91-63M5 8Q42-34 89-59M3 11Q54-4 92-54M3 12L39 0L86-26M2 13L47 7L79-5M3 14L59 12M37 0L32-14L43-28L55-32L67-47M16-11L30-9L38-25L36-30L60-48M39 0L46 7M14 7Q37-6 32-14M65 11Q60 1 71-7Q68-20 79-24Q76-31 85-41Q82-47 90-60"/>
+    <path d="M52 12Q48-3 60-10Q59-23 68-25Q68-34 78-43L89-61M5 0L24-22M12-10L29-28M17-19L40-40M14 6L33-6M7 8L26-9M9 10L33 1M4 16L25 35M4 19L21 36M4 22L18 36M5 25L16 37" stroke-width=".7"/>
+    <g fill="currentColor"><circle cx="49" cy="-20" r="7"/><circle cx="34" cy="29" r="5"/><path d="M3 10L21-5L6 11L22 10L7 13L20 24L4 18Z"/></g>
+    <g stroke="#fbfaf0" stroke-width="2"><circle cx="49" cy="-20" r="4"/><circle cx="34" cy="29" r="3"/></g>
+    <path d="M1-21Q6-41 18-47M1-18L10-27L14-24" stroke-width="1.4"/>
+    <path d="M11-41L20-49" stroke-width="3"/>
+   </g>
+   <use href="#wing" transform="scale(-1 1)"/>
+   <path fill="currentColor" d="M-2-14Q-7-20 0-24Q7-20 2-14Q8-10 4 1Q6 24 0 42Q-6 24-4 1Q-8-10-2-14"/>
+   <path stroke="#fcfaf2" d="M-4 0H4M-4 6H4M-4 12H4M-3 18H3M-2 24H2M-1 30H1"/>
+  </svg>
+  <p>A model compares two numbers by choosing A or B. Swap the options or ask for the smaller number instead of the larger one to get another <b>view</b> of the same pair.</p>
+  <p>On the same <b>512 views</b> (64 pairs × 8), correct answers rose from <b>434</b> to <b>453</b>.</p>
+ </div>
+ <div class="spread">
+  <div>
+   <div id="controls"><span class="folio">01 &nbsp; / &nbsp; Test a conjecture</span>
+   <div class="bar"><h2><label for="h">Regressions</label></h2><span class="large" id="count"></span></div>
+   <p id="prompt">How many could turn from right to wrong?</p>
+   <input id="h" type="range" min="0" max="59" value="12" step="1" aria-describedby="prompt">
+   <div id="ticks"></div>
+   <div class="scale bar" aria-hidden="true"><span>0</span><span style="left:17%">10</span><span style="left:34%">20</span><span style="left:51%">30</span><span style="left:68%">40</span><span style="left:85%">50</span><span>59</span></div>
+   <div class="row try"><span>Try</span><button aria-label="Try 0 regressions">0</button><button aria-label="Try 5 regressions">5</button><button aria-label="Try 59 regressions">59</button></div></div>
+   <div id="figure"><div class="sketch" aria-hidden="true">
+    <div class="tally gain"><span>Fixes</span><svg viewBox="0 0 390 24" preserveAspectRatio="none"></svg></div>
+    <div class="tally loss"><span>Regressions</span><svg viewBox="0 0 390 24" preserveAspectRatio="none"></svg></div>
+   </div>
+   <p id="gap"></p>
+   <p class="mute" id="explain"></p>
+   <div id="check"><span>First <b id="prior"></b></span><span>Second <b id="later"></b></span></div></div>
+  </div>
+  <div>
+   <div id="totals"><span class="folio">Main &nbsp; / &nbsp; 64 pairs × 8 views</span>
+   <h2>One possible tally</h2>
+   <table class="ledger" aria-label="Possible counts">
+    <thead><tr><th>Outcome</th><th>First → Second</th><th>Rule</th><th>Views</th></tr></thead>
+    <tbody>
+     <tr><th>Both correct</th><td>Right → Right</td><td>434 − H</td><td></td></tr>
+     <tr class="gain"><th>Fixes</th><td>Wrong → Right</td><td>19 + H</td><td></td></tr>
+     <tr class="loss"><th>Regressions</th><td>Right → Wrong</td><td>H</td><td></td></tr>
+     <tr><th>Both wrong</th><td>Wrong → Wrong</td><td>59 − H</td><td></td></tr>
+    </tbody>
+   </table></div>
+   <div id="bound"><p><b>Why stop at 59?</b> Only 512 − 453 = 59 views end wrong. Anywhere from 0 to 59 of them could have started right. The totals alone can’t tell us how many.</p>
+   <button id="reveal" class="action">Reveal main results <span aria-hidden="true">→</span></button></div>
+  </div>
+ </div>
+</section>
+<section id="record" hidden>
+ <div class="intro">
+  <span id="where" class="folio"></span>
+  <h1 tabindex="-1" aria-describedby="where summary"></h1>
+  <p id="summary"></p>
+  <p id="terms"></p><aside id="margin"></aside>
+ </div>
+ <div class="spread">
+  <div id="tray">
+   <div class="bar"><h2>Pair index</h2><button id="browse" aria-controls="catalog" aria-expanded="false"></button><button id="jump"></button></div>
+   <div id="catalog">
+   <div id="board" role="radiogroup" aria-label="Number pairs"></div>
+   <p class="key">Each mark is a view, in order. <b class="gain">+ Fix</b> &nbsp; <b class="loss">− Regression</b> &nbsp; · Unchanged</p></div>
+  </div>
+  <div id="lens">
+   <div class="bar">
+    <h2><label for="pair">Pair</label></h2>
+    <div class="pick"><button aria-label="Previous pair" id="prev">‹</button><select id="pair"></select><button aria-label="Next pair" id="next">›</button></div>
+   </div>
+   <table id="views">
+    <caption class="sr"></caption>
+    <thead><tr><th>View</th><th>Truth</th><th id="first"></th><th id="second"></th><th>Outcome</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <p id="finding" aria-live="polite"></p>
+   <p id="schedule" class="mute"></p>
+  </div>
+ </div>
+ <div id="note">
+  <p id="limit"></p><button class="action" id="go">Inspect fit data <span aria-hidden="true">→</span></button>
+  <div id="draft" hidden>
+   <div class="bar"><h2><label for="writing">Your field note</label></h2><button id="log" aria-controls="writing"></button></div>
+   <p><b>Main</b> · 512 views of 64 pairs. Last 434 → Switch 453. &nbsp; <b>Fit</b> · 128 views of 32 pairs. Single 68 → Average 124.</p>
+   <p id="aid">Give the fixes and regressions for each comparison separately. Which pairs changed? What remains uncertain? What would you check next?</p>
+   <textarea id="writing" aria-describedby="aid" placeholder="In this replay…" autocomplete="off" spellcheck="false"></textarea>
+   <details><summary>Read an example conclusion</summary>
+    <p>Compared with Last, Switch fixed 19 of 512 main views with no regressions. Answers changed on 16 of 64 pairs. The repeated views share those pairs, and the replay can’t establish a cause. Separately, compared with Single, Average fixed 58 of 128 development views across 32 pairs. It regressed on views 1 and 4 of 37 vs 35. I’d repeat each comparison on fresh pairs and measure variation across pairs.</p>
+   </details>
+   <p class="mute">Copy your note before you leave. This page does not save it. Reset clears the field.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span>Gnomon loop-composition 530d33b, replay via paired_view_audit.py</span><span>Field notebook &nbsp; / &nbsp; 3 min</span></footer>
+<script type="application/json" id="observations">{"main":[{"x":33,"y":20,"use_loop":true,"truth":"ABBAABBA","last":"ABBAAABA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":23,"y":26,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAB","switch":"BAABBAAB","single":"BABAAAAA","average":"BAABBAAB"},{"x":15,"y":10,"use_loop":false,"truth":"ABBAABBA","last":"ABBAABAA","switch":"ABBAABAA","single":"ABABABAA","average":"ABBAABBA"},{"x":28,"y":17,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABAAAAAA","average":"ABBAABBA"},{"x":36,"y":18,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":27,"y":16,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABAA","switch":"ABBAABAA","single":"ABABAAAA","average":"ABBAABBA"},{"x":10,"y":16,"use_loop":true,"truth":"BAABBAAB","last":"BAABAAAB","switch":"BAABAAAB","single":"BABAAAAA","average":"BAABBAAB"},{"x":29,"y":18,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":30,"y":11,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":24,"y":19,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABAAABAA","average":"ABBAABBA"},{"x":29,"y":11,"use_loop":true,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":36,"y":29,"use_loop":true,"truth":"ABBAABBA","last":"ABBBABAA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":20,"y":10,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABAAABAA","average":"ABBAABBA"},{"x":39,"y":31,"use_loop":true,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBBABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":28,"y":36,"use_loop":true,"truth":"BAABBAAB","last":"BABABAAA","switch":"BAAABAAA","single":"BABAAAAA","average":"BAABBAAB"},{"x":16,"y":32,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAB","switch":"BAABBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":15,"y":26,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAA","switch":"BAABBAAB","single":"BAAAAAAA","average":"BAABBAAB"},{"x":18,"y":24,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAA","switch":"BAABBAAA","single":"BABABAAA","average":"BAABBAAB"},{"x":10,"y":12,"use_loop":false,"truth":"BAABBAAB","last":"BAABAAAA","switch":"BAABAAAA","single":"BABBAAAA","average":"BAABBAAB"},{"x":39,"y":18,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":20,"y":28,"use_loop":true,"truth":"BAABBAAB","last":"BAABBBAB","switch":"BAABBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":36,"y":17,"use_loop":true,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":35,"y":27,"use_loop":true,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":22,"y":36,"use_loop":true,"truth":"BAABBAAB","last":"BABBBAAB","switch":"BAABBAAB","single":"BABAAAAA","average":"BAABBAAB"},{"x":33,"y":35,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAB","switch":"BAABBAAB","single":"BABBAAAA","average":"BAABBAAB"},{"x":17,"y":24,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAB","switch":"BAABBAAB","single":"BAAABAAA","average":"BAABBAAB"},{"x":12,"y":24,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAA","switch":"BAABBAAA","single":"BABABAAA","average":"BAABBAAB"},{"x":39,"y":36,"use_loop":true,"truth":"ABBAABBA","last":"ABBBBBBA","switch":"ABBBABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":25,"y":36,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAA","switch":"BAABBAAA","single":"BABABAAA","average":"BAABBAAB"},{"x":22,"y":10,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABAAABAA","average":"ABBAABBA"},{"x":27,"y":32,"use_loop":true,"truth":"BAABBAAB","last":"BAAABAAB","switch":"BAAABAAB","single":"BABAAAAA","average":"BAABBAAB"},{"x":32,"y":37,"use_loop":true,"truth":"BAABBAAB","last":"BBBBBBAB","switch":"BAABBAAB","single":"BABAAAAA","average":"BAABBAAB"},{"x":81,"y":89,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAB","switch":"BAABBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":70,"y":95,"use_loop":true,"truth":"BAABBAAB","last":"BABABABB","switch":"BABABABB","single":"BABABAAA","average":"BAABBAAB"},{"x":50,"y":80,"use_loop":true,"truth":"BAABBAAB","last":"BAAABAAA","switch":"BAAABAAA","single":"BABABAAA","average":"BAABBAAB"},{"x":41,"y":79,"use_loop":false,"truth":"BAABBAAB","last":"BABBBBBB","switch":"BABBBBBB","single":"BABAAAAA","average":"BAABBAAB"},{"x":75,"y":77,"use_loop":false,"truth":"BAABBAAB","last":"BABBBAAB","switch":"BABBBAAB","single":"BABAAAAA","average":"BAABBAAB"},{"x":53,"y":56,"use_loop":false,"truth":"BAABBAAB","last":"BABBBAAB","switch":"BABBBAAB","single":"BABBAAAA","average":"BAABBAAB"},{"x":96,"y":70,"use_loop":true,"truth":"ABBAABBA","last":"ABABABBB","switch":"ABABABBA","single":"ABABABAA","average":"ABBAABBA"},{"x":74,"y":99,"use_loop":false,"truth":"BAABBAAB","last":"BABABAAA","switch":"BABABAAA","single":"BABAAAAA","average":"BAABBAAB"},{"x":58,"y":80,"use_loop":true,"truth":"BAABBAAB","last":"BAAABAAB","switch":"BAAABAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":61,"y":68,"use_loop":false,"truth":"BAABBAAB","last":"BABBBAAB","switch":"BABBBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":70,"y":61,"use_loop":false,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABAAABAA","average":"ABBAABBA"},{"x":68,"y":88,"use_loop":false,"truth":"BAABBAAB","last":"BAAABAAB","switch":"BAAABAAB","single":"BAAAAAAA","average":"BAABBAAB"},{"x":88,"y":79,"use_loop":false,"truth":"ABBAABBA","last":"ABAAABBA","switch":"ABAAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":77,"y":53,"use_loop":false,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBBABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":99,"y":87,"use_loop":true,"truth":"ABBAABBA","last":"ABAAABAA","switch":"ABAAABAA","single":"ABABAAAA","average":"ABBAABBA"},{"x":86,"y":59,"use_loop":false,"truth":"ABBAABBA","last":"ABABABAA","switch":"ABABABAA","single":"ABABAAAA","average":"ABBAABBA"},{"x":40,"y":94,"use_loop":false,"truth":"BAABBAAB","last":"BABABBBB","switch":"BABABBBB","single":"BABABAAA","average":"BAABBAAB"},{"x":93,"y":53,"use_loop":true,"truth":"ABBAABBA","last":"ABABABBA","switch":"ABAAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":78,"y":76,"use_loop":false,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":95,"y":99,"use_loop":false,"truth":"BAABBAAB","last":"BABBBBAB","switch":"BABBBBAB","single":"BABAABAA","average":"BAABBAAB"},{"x":62,"y":74,"use_loop":true,"truth":"BAABBAAB","last":"BABBBBAB","switch":"BABBBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":96,"y":44,"use_loop":true,"truth":"ABBAABBA","last":"ABABABBB","switch":"ABABABBA","single":"ABABABAA","average":"ABBAABBA"},{"x":74,"y":68,"use_loop":true,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABAAABAA","average":"ABBAABBA"},{"x":71,"y":63,"use_loop":false,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBBABBA","single":"ABABAAAA","average":"ABBAABBA"},{"x":45,"y":41,"use_loop":false,"truth":"ABBAABBA","last":"ABBAABBA","switch":"ABBAABBA","single":"ABBAABAA","average":"ABBAABBA"},{"x":59,"y":85,"use_loop":false,"truth":"BAABBAAB","last":"BAAABAAA","switch":"BAAABAAA","single":"BABABAAA","average":"BAABBAAB"},{"x":41,"y":48,"use_loop":true,"truth":"BAABBAAB","last":"BAABBAAB","switch":"BAABBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":68,"y":72,"use_loop":true,"truth":"BAABBAAB","last":"BABBBAAB","switch":"BAABBAAB","single":"BABABAAA","average":"BAABBAAB"},{"x":86,"y":80,"use_loop":false,"truth":"ABBAABBA","last":"ABAABBBB","switch":"ABAABBBB","single":"ABABBBAA","average":"ABBAABBA"},{"x":75,"y":72,"use_loop":false,"truth":"ABBAABBA","last":"ABBBABBA","switch":"ABBBABBA","single":"ABBBABAA","average":"ABBAABBA"},{"x":54,"y":47,"use_loop":true,"truth":"ABBAABBA","last":"ABAAABAA","switch":"ABAAABAA","single":"ABABABAA","average":"ABBAABBA"},{"x":65,"y":50,"use_loop":false,"truth":"ABBAABBA","last":"ABBBABBB","switch":"ABBBABBB","single":"ABABAAAA","average":"ABBAABBA"}],"fit":[{"x":16,"y":25,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":13,"y":11,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":15,"y":38,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":35,"y":22,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":11,"y":33,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":37,"y":35,"use_loop":false,"truth":"ABBA","last":"BAAA","switch":"BAAA","single":"AAAA","average":"BAAB"},{"x":11,"y":22,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BAAA","average":"BAAB"},{"x":21,"y":10,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":36,"y":15,"use_loop":true,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"ABAB","average":"ABBA"},{"x":32,"y":19,"use_loop":false,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"AAAA","average":"ABBA"},{"x":26,"y":28,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BAAA","average":"BAAB"},{"x":30,"y":20,"use_loop":false,"truth":"ABBA","last":"ABAA","switch":"ABAA","single":"AAAA","average":"ABBA"},{"x":12,"y":28,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":34,"y":21,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":25,"y":22,"use_loop":true,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"ABAA","average":"ABBA"},{"x":17,"y":18,"use_loop":false,"truth":"BAAB","last":"AAAA","switch":"AAAA","single":"AAAA","average":"BAAB"},{"x":12,"y":26,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":39,"y":22,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":29,"y":25,"use_loop":true,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"ABAB","average":"ABBA"},{"x":31,"y":28,"use_loop":true,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":26,"y":37,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":21,"y":35,"use_loop":false,"truth":"BAAB","last":"AAAA","switch":"AAAA","single":"AAAA","average":"BAAB"},{"x":22,"y":14,"use_loop":true,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"ABAB","average":"ABBA"},{"x":11,"y":37,"use_loop":false,"truth":"BAAB","last":"AAAA","switch":"AAAA","single":"AAAA","average":"BAAB"},{"x":14,"y":35,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":12,"y":38,"use_loop":false,"truth":"BAAB","last":"AAAA","switch":"AAAA","single":"AAAA","average":"BAAB"},{"x":13,"y":34,"use_loop":true,"truth":"BAAB","last":"BAAB","switch":"BAAB","single":"BABA","average":"BAAB"},{"x":21,"y":19,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"},{"x":31,"y":27,"use_loop":true,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"ABAB","average":"ABBA"},{"x":15,"y":21,"use_loop":false,"truth":"BAAB","last":"AAAA","switch":"AAAA","single":"AAAA","average":"BAAB"},{"x":25,"y":23,"use_loop":true,"truth":"ABBA","last":"ABBA","switch":"ABBA","single":"ABAA","average":"ABBA"},{"x":33,"y":17,"use_loop":false,"truth":"ABBA","last":"AAAA","switch":"AAAA","single":"AAAA","average":"ABBA"}]}</script>
+<script>
+const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)]
+const data=JSON.parse($('observations').textContent), slider=$('h'), shortcuts=all('.try button')
+const say=(id,t)=>$(id).textContent=t
+function draw(){
+ const h=+slider.value, f=h+19
+ say('count','H = '+h)
+ say('prior',(434-h)+' + '+h+' = 434')
+ say('later',(434-h)+' + '+f+' = 453')
+ slider.setAttribute('aria-valuetext',h+' regression'+(h===1?'':'s'))
+ shortcuts.forEach(b=>b.setAttribute('aria-pressed',+b.textContent===h))
+ all('.ledger td:last-child').forEach((cell,i)=>cell.textContent=[434-h,f,h,59-h][i])
+ all('.tally svg').forEach((s,k)=>{
+  let n=k?h:f
+  s.innerHTML=Array.from({length:78},(_,j)=>'<path stroke="'+(j<n?'currentColor':'#d4d6c8')+'" stroke-width="2.8" d="M'+(j*5+2)+' 22l1 -20"/>').join('')
+ })
+ say('gap',f+' fixes − '+h+' regression'+(h===1?'':'s')+' = 19')
+ say('explain',h===59?'At this limit, all 78 earlier errors would be fixed. All 59 remaining errors would be new.':h===0?'With no regressions, all 59 remaining errors would carry over from the first run.':'Each regression needs an extra fix to keep the same totals.')
+ say('live','Possible tally. '+(434-h)+' both correct, '+f+' fixes, '+h+' regression'+(h===1?'':'s')+', '+(59-h)+' both wrong.')
+}
+slider.oninput=draw
+shortcuts.forEach(b=>b.onclick=()=>{slider.value=b.textContent;draw()})
+let fit=false,rows=[],pos=0,kept=[0,0]
+const label=r=>r.x+' vs '+r.y, names=['Both correct','Fix','Regression','Both wrong'],colors=['','gain','loss','']
+const ids=['guess','main','fit']
+function page(n){
+ ids.forEach((id,i)=>{
+  if(i===n)$(id).setAttribute('aria-current','step')
+  else $(id).removeAttribute('aria-current')
+ })
+ $('possible').hidden=n>0
+ $('record').hidden=n===0
+ document.querySelector((n?'#record':'#possible')+' h1').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function inspect(i){
+ pos=(i+rows.length)%rows.length
+ kept[+fit]=pos
+ const r=rows[pos]
+ $('pair').selectedIndex=pos
+ $('board').querySelectorAll('input')[pos].checked=true
+ document.querySelector('caption').textContent=label(r)+' answers in view order'
+ document.querySelector('#views tbody').innerHTML=r.v.map((v,j)=>
+  '<tr class="'+colors[v]+'"><th scope="row">'+(j+1)+'</th><td>'+r.truth[j]+'</td><td>'+r.a[j]+'</td><td>'+r.b[j]+'</td><td>'+names[v]+'</td></tr>'
+ ).join('')
+ const list=v=>r.v.flatMap((x,j)=>v===x?[j+1]:[])
+ const describe=(a,verb)=>a.length?' View'+(a.length>1?'s ':' ')+a.join(' and ')+verb+'.':''
+ const what=describe(list(1),' improved')+describe(list(2),' regressed')
+ say('finding',label(r)+'.'+(what||' No answers changed.'))
+ $('finding').className=list(2).length?'loss':what?'gain':''
+ if(fit){
+  logState()
+ }
+ say('schedule',fit?(list(2).length?'On both views, Single matched the truth (A) and Average chose B.':'Match the letters with Truth. A regression starts right and ends wrong.'):
+  r.use_loop?'Switch changed the schedule for this group.':'Switch kept the same schedule for this group.')
+}
+const paper=$('writing')
+function entry(){
+ return 'Fit pair '+$('finding').textContent
+}
+function logState(){
+ const included=paper.value.includes(entry())
+ say('margin',rows[pos].v.includes(2)?(included?'Your field note now names both regressions.':'Both regressions share one number pair. Add it to your field note below.'):'Which pair and views account for the two regressions?')
+ $('log').disabled=included
+ say('log',(included?'Added ':'Add ')+label(rows[pos]))
+}
+$('log').onclick=()=>{
+ paper.value+=(paper.value.trim()?'\n':'')+entry()+' '
+ paper.focus()
+ paper.setSelectionRange(paper.value.length,paper.value.length)
+ logState()
+}
+paper.oninput=logState
+function record(isFit){
+ fit=isFit
+ $('main').disabled=$('fit').disabled=false
+ const a=fit?'Single':'Last',b=fit?'Average':'Switch',c=[0,0,0,0]
+ rows=data[fit?'fit':'main'].map(r=>{
+  const x=r[a.toLowerCase()],y=r[b.toLowerCase()]
+  const v=Array.from(r.truth,(t,j)=>{
+   const k=(x[j]===t?0:1)+(y[j]===t?0:2)
+   c[k]++
+   return k
+  })
+  return {...r,a:x,b:y,v}
+ })
+ const changed=rows.filter(r=>r.v.some(n=>n===1||n===2)).length
+ const total=rows.length*rows[0].v.length
+ say('where',fit?'03  /  Observed · Fit · Development data':'02  /  Observed · Main')
+ document.querySelector('#record h1').innerHTML='<em>'+c[1]+' fixes</em> and <span class="loss">'+c[2]+' regressions</span>'
+ say('summary',a+' got '+(c[0]+c[2])+' right and '+b+' got '+(c[0]+c[1])+' right on the same '+total+' views. Answers changed on '+changed+' of '+rows.length+' pairs.')
+ say('terms',fit?'Single uses one ordinary clean view. Average shares aligned scores across a pair’s four views.':
+  'Last intervenes only on the final pass, if at all. Switch can choose an earlier schedule by group.')
+ if(!fit)say('margin','Your tally used H = '+slider.value+'. In the replay, '+c[0]+' stayed right and '+c[3]+' stayed wrong.')
+ $('pair').innerHTML=rows.map(r=>'<option>'+label(r)+'</option>').join('')
+ $('board').innerHTML=rows.map((r,i)=>{
+  const count=k=>r.v.filter(v=>v===k).length
+  return '<label><input type="radio" name="numbers" value="'+i+'" aria-label="'+label(r)+', '+count(1)+' fix'+(count(1)===1?'':'es')+', '+count(2)+' regressions"><span class="pin '+(count(2)?'loss':count(1)?'gain':'')+'" aria-hidden="true">'+r.x+'·'+r.y+'<small>'+r.v.map(k=>'<b class="'+colors[k]+'">'+['·','+','−','·'][k]+'</b>').join('')+'</small></span></label>'
+ }).join('')
+ say('first',a)
+ say('second',b)
+ say('jump',fit?'Find regressions':'Next pair with a fix')
+ $('go').hidden=fit
+ $('draft').hidden=!fit
+ $('limit').hidden=fit
+ say('limit','Each pair appears eight times. Those shared numbers mean we can’t treat 512 views as independent experiments. This replay shows what changed, without establishing a cause.')
+ indexState(false)
+ inspect(kept[+fit])
+ page(fit?2:1)
+}
+const phone=matchMedia('(max-width:850px)')
+function indexState(expand){
+ $('catalog').hidden=phone.matches&&!expand
+ $('browse').setAttribute('aria-expanded',expand)
+ say('browse',expand?'Hide pair index ↑':'All '+rows.length+' pairs ↓')
+}
+function arrange(){
+ if(phone.matches)$('lens').after($('tray'))
+ else $('lens').before($('tray'))
+ indexState(false)
+}
+arrange()
+phone.addEventListener('change',arrange)
+$('browse').onclick=()=>indexState($('catalog').hidden)
+function focusLens(){
+ $('pair').focus({preventScroll:true})
+ $('lens').scrollIntoView({block:'center'})
+}
+$('board').onchange=e=>inspect(+e.target.value)
+$('board').onclick=e=>{
+ if(phone.matches&&e.detail&&e.target.closest('label')){
+  inspect(+e.target.closest('label').querySelector('input').value)
+  focusLens()
+ }
+}
+$('prev').onclick=()=>inspect(pos-1)
+$('next').onclick=()=>inspect(pos+1)
+$('pair').onchange=()=>inspect($('pair').selectedIndex)
+$('jump').onclick=()=>{
+ for(let j=1;j<=rows.length;j++){
+  if(rows[(pos+j)%rows.length].v.includes(fit?2:1)){inspect(pos+j);break}
+ }
+ if(phone.matches)focusLens()
+}
+$('guess').onclick=()=>page(0)
+$('main').onclick=$('reveal').onclick=()=>record(false)
+$('fit').onclick=$('go').onclick=()=>record(true)
+$('reset').onclick=()=>{
+ $('main').disabled=$('fit').disabled=true
+ kept=[0,0]
+ $('writing').value=''
+ document.querySelector('details').open=false
+ slider.value=slider.defaultValue
+ draw()
+ page(0)
+}
+draw()
+</script>
+</html>

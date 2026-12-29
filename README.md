@@ -2,9 +2,14 @@
 
 Gnomon publishes machine-checked mathematics, research preprints, and experiments under [LocalSymmetry](https://github.com/LocalSymmetry). We ask a recurring question: **if a measurement throws information away, which distinctions can we still recover?**
 
+## [Want to join us in open source research?](docs/researcher-guide.md)
+
+The [researcher guide](docs/researcher-guide.md) takes you from a first question to a check someone else can repeat. Try a [five-minute exercise](docs/researcher-guide.md#start-with-one-question), give an [agent a bounded task](docs/research-agent-brief.md) or [choose an experiment on a small budget](docs/researcher-guide.md#research-on-a-small-budget). See [how to contribute](CONTRIBUTING.md).
+
 ## Start here
 
-- **[Research on ordinary hardware](docs/consumer-compute-guide.md):** a practical guide to free and low-cost compute, reproducible GPU experiments, and ways to contribute without a GPU.
+- **[AI research on ordinary hardware](docs/consumer-compute-guide.md)** · Check a result on paper, [inspect the paired answers](docs/paired-view-lab.html) or replay them with Python. Write a research note. Find [compute programs](docs/research-compute-access.md) and plan a safe, reproducible experiment.
+- **[Hidden Information · Research companion](https://localsymmetry.github.io/hidden-information-book/companion.html)** · A second volume for researchers with 14 studies. Try [counting independent trials](https://localsymmetry.github.io/hidden-information-book/study02.html#are-fifteen-pairs-fifteen-trials) or [testing a learned edit against averaging](https://localsymmetry.github.io/hidden-information-book/study14.html#the-control-that-won). The [book](https://localsymmetry.github.io/hidden-information-book/) introduces the ideas.
 - **[Research log](RESEARCH_LOG.md)** · [What comes back on the next pass?](results/loop-composition/) Follow a shared low-rank update through 72 token positions and compare it with a clean average.
 - **Try an example:** [Download the interactive explainer](https://raw.githubusercontent.com/LocalSymmetry/gnomon-public/main/docs/gnomon.html) and open it in a browser. Evaluate a seven-input circuit one step at a time.
 - **See the connections:** [The Elements of Gnomon](ELEMENTS_OF_GNOMON.md) is the full research guide. The [prior-art charter](NOVELTY_AND_PRIOR_ART.md) explains how we credit existing work.
