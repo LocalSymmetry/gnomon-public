@@ -2,7 +2,26 @@
 
 **Want to join us in open source research?** Start by checking one claim. A counterexample, a replication, an overlooked citation or a clearer test can each change what we know. You can begin with a pencil. You need no institutional affiliation, paid account or GPU for the exercises here.
 
-[Try a five-minute check](#start-with-one-question) · [Give your agent a task](#work-with-an-agent) · [Choose an experiment](#choose-an-experiment) · [Find low-cost compute](#research-on-a-small-budget) · [Contribute a result](#bring-back-a-result)
+[Try a five-minute check](#start-with-one-question) · [Give your agent a task](#work-with-an-agent) · [Choose an experiment](#choose-an-experiment) · [Find compute and grants](research-compute-access.md) · [Research on a small budget](#research-on-a-small-budget) · [Contribute a result](#bring-back-a-result)
+
+## Returning to research? Start with access, not a grant application
+
+You do not need to be employed by a university to start doing useful research. If you are returning after a career break, working independently, teaching, or maintaining an open-source project, choose the smallest test that can answer your question and then find a route that supports it.
+
+**[Explore the research compute access directory →](research-compute-access.md)**  
+**Last updated: 30 December 2026 · Provider terms last checked: 29 December 2026.**
+
+| What you need | Where to start |
+|---|---|
+| A GPU or TPU you can run your own code on | [Hardware access](research-compute-access.md#hardware-access) |
+| Institutional or national research resources | [Research allocations](research-compute-access.md#research-allocations) |
+| Funding for an open-source project | [Open-source and maintainer programs](research-compute-access.md#open-source-and-maintainers) |
+| General cloud credits | [Cloud programs](research-compute-access.md#cloud-programs) |
+| Model calls, coding assistants, or a public demo | [Hosted inference](research-compute-access.md#hosted-inference) · [Coding tools](research-compute-access.md#research-and-coding-tools) · [Demos and teaching](research-compute-access.md#demos-and-teaching) |
+
+**Match the resource to the experiment.** A grant can cover the wrong service, and a funded account can have zero GPU quota. Check eligibility, covered services, capacity, expiry, payment requirements and publication terms before committing. The directory includes a [sample application](research-compute-access.md#what-to-put-in-a-request) and an [award checklist](research-compute-access.md#before-accepting-an-award). Offers change: read the provider's current terms before applying.
+
+Not ready to apply? Begin with the paper exercise below, or [replay a saved experiment on ordinary hardware](consumer-compute-guide.md). These are real ways to contribute while you build a research record.
 
 ## Start with one question
 

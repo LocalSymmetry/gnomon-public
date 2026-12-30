@@ -1,6 +1,13 @@
 # Finding compute for AI research
 
-*A companion to [AI research on ordinary hardware](consumer-compute-guide.md) · Public terms checked 29 December 2026*
+**Last updated: 30 December 2026**  
+**Provider terms last checked: 29 December 2026.** This editorial update elevates the directory as a research companion resource; it does not reverify every provider.
+
+*A living companion to [AI research on ordinary hardware](consumer-compute-guide.md) and [Hidden Information](https://localsymmetry.github.io/hidden-information-book/companion.html).*
+
+If you are returning to research after time away, or working without institutional access, start here. We distinguish resources that pay for model calls or coding tools from access to hardware you can program, and grants from an actual allocation. You can contribute to open research before obtaining any of them.
+
+[Hardware](#hardware-access) · [Open source](#open-source-and-maintainers) · [Research allocations](#research-allocations) · [Cloud credits](#cloud-programs) · [Hosted inference](#hosted-inference) · [Coding tools](#research-and-coding-tools) · [Application template](#what-to-put-in-a-request) · [Award checklist](#before-accepting-an-award)
 
 **What must the experiment let you control?** To test whether two prompt wordings give the same answer, a hosted model might suffice. To alter a model's internal layers or measure its device memory, you need access to the model and compatible hardware. For a [paired audit of saved predictions](consumer-compute-guide.md#replay-the-decisions), a laptop suffices.
 

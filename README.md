@@ -6,6 +6,12 @@ Gnomon publishes machine-checked mathematics, research preprints, and experiment
 
 The [researcher guide](docs/researcher-guide.md) takes you from a first question to a check someone else can repeat. Try a [five-minute exercise](docs/researcher-guide.md#start-with-one-question), give an [agent a bounded task](docs/research-agent-brief.md) or [choose an experiment on a small budget](docs/researcher-guide.md#research-on-a-small-budget). See [how to contribute](CONTRIBUTING.md).
 
+## Research access and funding
+
+**[Research compute access directory →](docs/research-compute-access.md)** · Last updated **30 December 2026** (provider terms checked 29 December 2026).
+
+Returning to academia, doing independent research, or building open-source tools? Find routes for accelerators, institutional allocations, API credits, cloud accounts and coding tools. The directory explains what each route actually covers, who can apply and what to check before spending. Start with [research on ordinary hardware](docs/consumer-compute-guide.md) if you do not yet have an allocation.
+
 ## Start here
 
 - **[AI research on ordinary hardware](docs/consumer-compute-guide.md)** · Check a result on paper, [inspect the paired answers](docs/paired-view-lab.html) or replay them with Python. Write a research note. Find [compute programs](docs/research-compute-access.md) and plan a safe, reproducible experiment.
