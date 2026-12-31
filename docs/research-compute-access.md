@@ -1,7 +1,7 @@
 # Finding compute for AI research
 
-**Last updated: 30 December 2026**  
-**Provider terms last checked: 29 December 2026.** This editorial update elevates the directory as a research companion resource; it does not reverify every provider.
+**Last updated: 31 December 2026**  
+**Directory-wide provider terms last checked: 29 December 2026.** Templar's grant call was checked separately on 31 December 2026; other provider terms have not been rechecked.
 
 *A living companion to [AI research on ordinary hardware](consumer-compute-guide.md) and [Hidden Information](https://localsymmetry.github.io/hidden-information-book/companion.html).*
 
@@ -23,7 +23,7 @@ If you are returning to research after time away, or working without institution
 | A demonstration for other people | [Demos and teaching](#demos-and-teaching) | Public visibility, who pays for visitors and how to stop it |
 | General cloud credits | [Cloud programs](#cloud-programs) | Covered services, device quota, expiry and conversion to paid usage |
 
-**No institutional affiliation?** Start with the local exercise, an eligible notebook, a small hosted inference allowance, [AMD hardware](#hardware-access) or [Modal for Builders](https://modal.com/builders). Maintainers can also check the open-source routes below. Only claim an affiliation or maintainer role you hold.
+**No institutional affiliation?** Start with the local exercise, an eligible notebook, a small hosted inference allowance, [AMD hardware](#hardware-access) or [Modal for Builders](https://modal.com/builders). For a time-limited open-research call, see [Templar Community Grants](https://www.tplr.ai/grants) (**15 January 2027 deadline**). Maintainers can also check the open-source routes below. Only claim an affiliation or maintainer role you hold.
 
 This is a selected directory. An application link means the provider described a route when checked. Acceptance, remaining funds, country coverage, support for your institution and hardware availability can change independently. Prices and credit amounts are in USD. No account, application or quota was tested. [Check data permissions](consumer-compute-guide.md#decide-what-to-share) before using any service or disclosing your project in an application.
 
@@ -35,6 +35,7 @@ Ask your institution's research computing office whether you can join an existin
 |---|---|---|
 | [AMD Developer Cloud](https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html) | The FAQ includes independent developers and open-source contributors. [Join the AMD AI Developer Program](https://www.amd.com/en/registration/ai-dev-program-sign-up-form.html) and select Instinct Developer Cloud in the [credit chooser](https://developer.amd.com/cloud-credit/). Describe a specific job. | Eligible applicants can receive an initial $100 for MI300X GPUs. The FAQ counts 30 days from deposit. The chooser counts from activation. Confirm the actual expiry in the award and account. Check ROCm compatibility. Attached volumes, object storage and backups are excluded. Powered-off instances still bill. Export first, then destroy only your disposable instance. A payment method can be charged after credits run out. Without one you risk losing data. |
 | [Modal for Builders](https://modal.com/builders) | Individuals with a specific AI project can apply for compute including GPUs. Give a workload estimate and a planned demo or report. | A small number are selected. The stated typical range is $1,000–$5,000, sometimes staged. Verify award terms and [net spend limits](https://modal.com/docs/guide/budgets). |
+| [Templar Community Grants](https://www.tplr.ai/grants) · **Apply by 15 January 2027** (checked 31 December 2026) | Independent researchers and small teams can propose a specific, unfunded project in LLM training or inference. [Apply here](https://www.tplr.ai/grants/apply); disclose related funding and explain its scope. Open findings, including negative results, are expected; awardees and projects are public. | Up to $20,000 in provider compute credits, not cash, covering eligible A100/H100 rentals and serverless endpoints. Review is rolling until the deadline. Confirm device capacity, covered services, expiry, geographic eligibility, card requirements and overage treatment in the award before launching. [GPU rental docs](https://docs.tplr.ai/cli/gpu-rentals). |
 | [Modal for Academics](https://modal.com/academics) | Graduate students, postdocs or professors in academic labs targeting selected conferences. | A payment method is required. Check the conference list and expiry when results are finalized. Credits cannot cover plan subscription fees. Protect against paid continuation. |
 | [Google TPU Research Cloud](https://sites.research.google/trc/faq/) | Open research worldwide, with no university sponsor required. The [interest form](https://forms.gle/uwWjUewyxZ5okL3W7) said **oversubscribed** when checked. Plan for possible future placement only. | A TPU is a different accelerator. Check software support. Temporary TPU VM quota leaves storage and networking on a billing-enabled project. Participants are expected to share results and give feedback. |
 
