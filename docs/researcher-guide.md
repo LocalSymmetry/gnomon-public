@@ -9,7 +9,7 @@
 You do not need to be employed by a university to start doing useful research. If you are returning after a career break, working independently, teaching, or maintaining an open-source project, choose the smallest test that can answer your question and then find a route that supports it.
 
 **[Explore the research compute access directory →](research-compute-access.md)**  
-**Last updated: 30 December 2026 · Provider terms last checked: 29 December 2026.**
+**Directory last updated: 31 December 2026 · Directory-wide provider terms last checked: 29 December 2026.** Templar's grant call was checked 31 December; see the directory for individual dates.
 
 | What you need | Where to start |
 |---|---|
