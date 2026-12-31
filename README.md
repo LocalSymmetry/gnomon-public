@@ -8,7 +8,7 @@ The [researcher guide](docs/researcher-guide.md) takes you from a first question
 
 ## Research access and funding
 
-**[Research compute access directory →](docs/research-compute-access.md)** · Last updated **30 December 2026** (provider terms checked 29 December 2026).
+**[Research compute access directory →](docs/research-compute-access.md)** · Last updated **31 December 2026** (directory-wide terms checked 29 December; Templar checked 31 December).
 
 Returning to academia, doing independent research, or building open-source tools? Find routes for accelerators, institutional allocations, API credits, cloud accounts and coding tools. The directory explains what each route actually covers, who can apply and what to check before spending. Start with [research on ordinary hardware](docs/consumer-compute-guide.md) if you do not yet have an allocation.
 
