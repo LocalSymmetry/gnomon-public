@@ -64,6 +64,82 @@ For a second pass, review the script and explicitly choose the local replay in t
 
 On GitHub, use **Download raw file** on the HTML lab and open the saved file in a browser. It works offline with JavaScript. For a paper exercise, [start here](consumer-compute-guide.md#check-a-claim-on-paper).
 
+### How many answers could a better choice recover?
+
+Suppose two models answer the same 4,096 questions. The first gets 952 right. The second gets 916 right, including 50 that the first missed. If you knew the answer key, could you get **1,010** right just by choosing between their answers?
+
+The numbers come from a Gnomon experiment on Muse Glimmer 1.5 30B. We wanted a model to give a spreadsheet cell the right integer while changing its responses to writing requests as little as possible. **U** was the ordinary training control, a rank-four [LoRA](https://arxiv.org/abs/2106.09685) on the feed-forward output matrix in block 20, counting from zero. To build **P** we adjusted U’s input factor to preserve its linear action on 20 arithmetic examples and suppress it on 16 writing examples. We used activations from the last prompt position. The adapter still acts at every position. **C** compressed P into a 98,560-byte attachment.
+
+| Setting | Official Q4_K hits | Writing drift | Gnomon KL hits | Writing drift |
+|---|---:|---:|---:|---:|
+| Original | 93 | 0 | 86 | 0 |
+| U | 952 | 0.586235 | 802 | 0.748572 |
+| P | 927 | 0.292962 | 801 | 0.491777 |
+| C | 916 | 0.293243 | 797 | 0.492999 |
+
+We drew 4,096 problems from 20 templates. The entire answer had to be the canonical integer and stop within 16 token decisions. Even U missed over three quarters. Writing drift estimates the mean total variation distance from each original model’s distribution of openings. We sampled one opening per request on 2,048 other requests, stopping at an end token or eight decisions. Both models saw the same questions and requests. We did not grade prose quality.
+
+<details>
+<summary>Check the ceiling and see what protection cost</summary>
+
+On official Q4_K, switching from U to C repaired 50 answers and spoiled 86. Keep every U success and add the 50 repairs. The ceiling is **1,002**. You can check from the other side with 916 + 86. On KL, C repaired 66 and spoiled 71, giving **868**. A new intervention might supply a third answer.
+
+C cut estimated writing drift relative to U by about 50% on official and 34% on KL. P and C each passed a joint test against U on both models after Holm correction across twelve claims. We required evidence of improvement over the original, an observed improvement of at least three percentage points, less than two points of **net** loss against U and more than 10% lower drift. On official, 86 lost answers alone exceed two points. The 50 gains matter.
+
+These are aggregate results from a private study. You can check the arithmetic here. Repeating the model runs would require the underlying files.
+
+</details>
+
+<details>
+<summary>Try writing a rule in weights</summary>
+
+Here is a small [weight-space programming (WSP)](../preprints/weight-space-programming-and-iwsp/guides/GNOMON_WSP_FIELD_GUIDE.md) exercise. Can a linear map give these outputs?
+
+| Input (x, y, z) | Required output |
+|---|---:|
+| (1, 0, 0) | 2 |
+| (0, 1, 0) | 1 |
+| (1, 0, 1) | 0 |
+| (0, 1, 1) | 0 |
+
+Subtract row two from row one and row four from row three. The same input difference would need two outputs, 1 and 0. A single nonlinear unit `max(0, 2x + y − 2z)` works on all four rows.
+
+Now keep only `a = 2x + y − z`. Rows two and three both report 1 but demand different answers. With only a and identical available history, no rule can guarantee both. One extra bit, z, lets `(1 − z)a` work on the four rows. The [iWSP recovery check](../preprints/weight-space-programming-and-iwsp/README.md#core-principles) asks which distinctions survive. We built this little circuit by hand. We fitted U from examples.
+
+Change the requirement. Demand linearity on all signed combinations of the first two rows, and separately on all signed combinations of the last two. The shared input `(1, −1, 0)` now requires both 1 and 0. Even a nonlinear map outside those spans cannot satisfy both demands.
+
+</details>
+
+<details>
+<summary>Can two changes that tie at 51 out of 64 help each other?</summary>
+
+In a separate experiment on Loop-29 without U, four different digits repeat. Which digit appears at position n? Before seeing either layout of the digits, a fitted reader predicted the slot `(n − 1) mod 4` correctly on all 32 questions. We tried two layouts per question.
+
+We doubled a query offset at semantic block 43, counting from zero. Applying the final readout there put the right digit ahead of the other nine on all 64 layouts. A non-digit won all 64 over the full vocabulary. We then changed only the last prompt position and reran the remaining layers. Semantic blocks 47 and 48 are physical blocks 48 and 49 in Loop.
+
+| After the doubled offset | Right among digits /64 | Right over all tokens /64 | Both layouts right over all tokens /32 |
+|---|---:|---:|---:|
+| Continue normally | 41 | 27 | 7 |
+| Redirect two heads at 47 | 61 | 51 | 22 |
+| Skip attention at 47 and both updates at 48 | 55 | 51 | 20 |
+
+For redirection we supplied the four digit positions. In each of heads 20 and 5 we moved the entire attention mass on those positions to the predicted slot. On ten of the thirteen misses, the right digit still led among digits but the word `The` won. We scored the first token only. The heads and the best of 16 skip patterns were selected on this panel. Replacing the position number with the predicted slot before inference already gave **61 unrestricted hits**.
+
+Each of the actions scoring 51 got five layouts right that the other missed. With the key, choosing per layout reaches **56**. One question needs opposite choices across layouts. Requiring one action per question leaves **55**. Now suppose a rule sees only the predicted slot. For each slot it must choose one action for all eight questions.
+
+| Slot | Redirect hits | Skip hits | Redirect complete pairs | Skip complete pairs |
+|---|---:|---:|---:|---:|
+| 0 | 10 | 12 | 4 | 4 |
+| 1 | 14 | 14 | 6 | 6 |
+| 2 | 13 | 11 | 6 | 4 |
+| 3 | 14 | 14 | 6 | 6 |
+
+Take the larger hit count at each slot and add. The best of the 16 possible rules gives **53**. For complete pairs, we counted 24 questions where the two actions together cover both layouts. One requires opposite choices. Optimizing this score under the three rules gives **24, 23 and 22** out of 32. Each is a retrospective upper bound. We have yet to show a learner can find a good rule without the key.
+
+</details>
+
+**Bring back a test.** Pick the information a selector may use, then freeze the rule before trying fresh questions. Compare with each fixed action, number replacement and a deliberately shifted slot. For an adaptive rule, score both layouts before updating. Compare against the frozen starting rule. Report unrestricted first choices, complete answers, losses and effects on unrelated requests. [Study 14](https://localsymmetry.github.io/hidden-information-book/study14.html) explains why a lead among digits can be misleading.
+
 ### Find the guides and research
 
 - **[Hidden Information · Research companion](https://localsymmetry.github.io/hidden-information-book/companion.html)** is the research compendium. Its **14 studies** connect proofs, assumptions and experimental controls to the [21 chapters](https://localsymmetry.github.io/hidden-information-book/). Check the [experiments](https://localsymmetry.github.io/hidden-information-book/records.html), [failed predictions](https://localsymmetry.github.io/hidden-information-book/negative-results.html) and [scope of formal verification](https://localsymmetry.github.io/hidden-information-book/theorems.html#what-lean-checks).
